@@ -81,7 +81,7 @@ export function PrepListPanel() {
               <Brain className="h-5 w-5 text-primary" />
               <span className="text-lg font-semibold text-foreground">AI-Generated Prep List</span>
             </CardTitle>
-            <p className="text-sm text-muted-foreground">Based on historical data & forecasting</p>
+            <p className="text-sm text-muted-foreground">Generated at 5:00 AM EST using historical data & forecasting</p>
           </div>
           <Button
             onClick={() => regenerateMutation.mutate()}

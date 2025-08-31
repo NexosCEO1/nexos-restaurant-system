@@ -144,7 +144,7 @@ export function SyncStatusPanel() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-semibold text-foreground">End-of-Day Closure</p>
-                <p className="text-sm text-muted-foreground">Automated at 11:30 PM</p>
+                <p className="text-sm text-muted-foreground">Automated at 2:00 AM EST</p>
               </div>
               <Button 
                 onClick={() => manualCloseMutation.mutate()}

@@ -47,7 +47,7 @@ export function Header({ dashboardData, isConnected }: HeaderProps) {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-bold text-foreground">Operations Dashboard</h2>
-          <p className="text-muted-foreground">Real-time sync between Toast POS and Rosnet</p>
+          <p className="text-muted-foreground">Real-time data bridge feeding Toast POS data into Rosnet</p>
         </div>
         <div className="flex items-center space-x-4">
           <div className="flex items-center space-x-2">

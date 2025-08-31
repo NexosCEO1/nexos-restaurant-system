@@ -47,8 +47,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   };
 
-  // Schedule automated end-of-day closure at 11:30 PM
-  cron.schedule('30 23 * * *', async () => {
+  // Schedule automated end-of-day closure at 2:00 AM EST (7:00 AM UTC)
+  cron.schedule('0 7 * * *', async () => {
     console.log('Running automated end-of-day closure...');
     try {
       const stores = await storage.getStores();
@@ -72,8 +72,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Schedule daily prep list generation at 10 PM
-  cron.schedule('0 22 * * *', async () => {
+  // Schedule daily prep list generation at 5:00 AM EST (10:00 AM UTC)
+  cron.schedule('0 10 * * *', async () => {
     console.log('Generating daily prep lists...');
     try {
       const stores = await storage.getStores();
