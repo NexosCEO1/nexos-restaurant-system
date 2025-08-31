@@ -419,6 +419,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Advanced Labor Projection Routes
+  app.post('/api/schedule/advanced/:storeId', async (req, res) => {
+    try {
+      const { storeId } = req.params;
+      const { startDate, horizon } = req.body;
+      
+      const result = await schedulingService.generateAdvancedSchedule(
+        storeId, 
+        new Date(startDate),
+        horizon
+      );
+      
+      res.json(result);
+    } catch (error) {
+      console.error('Error generating advanced schedule:', error);
+      res.status(500).json({ error: 'Failed to generate advanced schedule' });
+    }
+  });
+
   // Periodic broadcast of sync status
   setInterval(async () => {
     try {

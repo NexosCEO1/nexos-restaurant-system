@@ -3,6 +3,7 @@ import {
   InsertShift, InsertTimeOffRequest, InsertShiftSwapRequest
 } from '@shared/schema';
 import { IStorage } from '../storage';
+import { LaborProjectionService, LaborProjection } from './laborProjectionService';
 
 export interface SchedulingService {
   generateAISchedule(storeId: string, weekStarting: Date): Promise<{
@@ -11,13 +12,42 @@ export interface SchedulingService {
     laborCostProjection: number;
     complianceIssues: string[];
   }>;
+  generateAdvancedSchedule(storeId: string, startDate: Date, horizon: 'week' | 'two_weeks' | 'month'): Promise<{
+    schedules: WeeklySchedule[];
+    projections: LaborProjection[];
+    profitOptimization: ProfitAnalysis;
+    totalLaborCost: number;
+    projectedRevenue: number;
+    profitMargin: number;
+  }>;
   processTimeOffRequest(requestId: string): Promise<{ approved: boolean; reason?: string }>;
   processShiftSwapRequest(requestId: string): Promise<{ approved: boolean; reason?: string }>;
   validateLaborCompliance(storeId: string, shifts: Shift[]): Promise<string[]>;
 }
 
+export interface WeeklySchedule {
+  weekStarting: Date;
+  shifts: Shift[];
+  totalHours: number;
+  totalCost: number;
+  projectedSales: number;
+  laborPercentage: number;
+}
+
+export interface ProfitAnalysis {
+  currentProfitMargin: number;
+  optimizedProfitMargin: number;
+  potentialSavings: number;
+  efficiencyGains: number;
+  recommendedActions: string[];
+}
+
 export class AISchedulingService implements SchedulingService {
-  constructor(private storage: IStorage) {}
+  private laborProjectionService: LaborProjectionService;
+
+  constructor(private storage: IStorage) {
+    this.laborProjectionService = new LaborProjectionService(storage);
+  }
 
   async generateAISchedule(storeId: string, weekStarting: Date) {
     console.log(`Generating AI schedule for store ${storeId} week starting ${weekStarting.toISOString()}`);
@@ -30,6 +60,14 @@ export class AISchedulingService implements SchedulingService {
       this.storage.getComplianceRules(storeId),
       this.storage.getShiftsByStoreAndWeek(storeId, weekStarting)
     ]);
+
+    // Use advanced labor projection service for demand prediction
+    const laborProjections = await this.laborProjectionService.generateLaborProjections(
+      storeId, 
+      'week', 
+      weekStarting
+    );
+    const weekProjection = laborProjections[0];
 
     // AI-powered demand prediction based on historical data
     const demandPrediction = this.predictWeeklyDemand(salesHistory);
@@ -62,6 +100,220 @@ export class AISchedulingService implements SchedulingService {
       budgetCompliance,
       laborCostProjection,
       complianceIssues
+    };
+  }
+
+  async generateAdvancedSchedule(
+    storeId: string, 
+    startDate: Date, 
+    horizon: 'week' | 'two_weeks' | 'month'
+  ) {
+    console.log(`Generating advanced ${horizon} schedule for store ${storeId}`);
+
+    // Get labor projections for the specified horizon
+    const projections = await this.laborProjectionService.generateLaborProjections(
+      storeId, 
+      horizon, 
+      startDate
+    );
+
+    // Get employees and compliance rules
+    const [employees, complianceRules] = await Promise.all([
+      this.storage.getEmployeesByStore(storeId),
+      this.storage.getComplianceRules(storeId)
+    ]);
+
+    // Generate optimized schedules for each week
+    const schedules: WeeklySchedule[] = [];
+    
+    for (const projection of projections) {
+      const weeklySchedule = await this.generateOptimizedWeeklySchedule(
+        storeId,
+        projection,
+        employees,
+        complianceRules
+      );
+      schedules.push(weeklySchedule);
+    }
+
+    // Calculate overall profit optimization
+    const profitOptimization = this.calculateProfitOptimization(schedules, projections);
+
+    // Calculate totals
+    const totalLaborCost = schedules.reduce((sum, week) => sum + week.totalCost, 0);
+    const projectedRevenue = projections.reduce((sum, proj) => sum + proj.projectedSales, 0);
+    const profitMargin = ((projectedRevenue - totalLaborCost) / projectedRevenue) * 100;
+
+    return {
+      schedules,
+      projections,
+      profitOptimization,
+      totalLaborCost,
+      projectedRevenue,
+      profitMargin
+    };
+  }
+
+  private async generateOptimizedWeeklySchedule(
+    storeId: string,
+    projection: LaborProjection,
+    employees: Employee[],
+    complianceRules: ComplianceRule[]
+  ): Promise<WeeklySchedule> {
+    // Use projection data to create optimal staffing
+    const shifts: Shift[] = [];
+    let totalHours = 0;
+    let totalCost = 0;
+
+    // Generate shifts for each day of the week using projection data
+    for (let dayOffset = 0; dayOffset < 7; dayOffset++) {
+      const currentDate = new Date(projection.weekStarting);
+      currentDate.setDate(currentDate.getDate() + dayOffset);
+      
+      const dailyShifts = await this.generateDailyShiftsFromProjection(
+        storeId,
+        currentDate,
+        projection,
+        employees
+      );
+      
+      shifts.push(...dailyShifts);
+      totalHours += dailyShifts.reduce((sum, shift) => 
+        sum + this.calculateShiftHours(shift.startTime, shift.endTime), 0
+      );
+      totalCost += dailyShifts.reduce((sum, shift) => 
+        sum + (this.calculateShiftHours(shift.startTime, shift.endTime) * parseFloat(shift.hourlyRate)), 0
+      );
+    }
+
+    const laborPercentage = (totalCost / projection.projectedSales) * 100;
+
+    return {
+      weekStarting: projection.weekStarting,
+      shifts,
+      totalHours,
+      totalCost,
+      projectedSales: projection.projectedSales,
+      laborPercentage
+    };
+  }
+
+  private async generateDailyShiftsFromProjection(
+    storeId: string,
+    date: Date,
+    projection: LaborProjection,
+    employees: Employee[]
+  ): Promise<Shift[]> {
+    const shifts: Shift[] = [];
+    const dayOfWeek = date.toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
+    
+    // Use projection's optimal staffing levels
+    const staffingLevels = projection.optimalStaffingLevels;
+    
+    for (const [position, levels] of Object.entries(staffingLevels)) {
+      const eligibleEmployees = employees.filter(emp => 
+        emp.position.toLowerCase().includes(position.toLowerCase()) ||
+        (emp.skills && emp.skills.includes(position))
+      );
+      
+      if (eligibleEmployees.length === 0) continue;
+      
+      // Determine staffing level based on projected demand
+      const requiredStaff = this.getDynamicStaffingLevel(position, levels, date, projection);
+      
+      // Smart employee assignment
+      const sortedEmployees = eligibleEmployees.sort((a, b) => 
+        this.calculateEmployeePriority(a, date) - this.calculateEmployeePriority(b, date)
+      );
+      
+      for (let i = 0; i < Math.min(requiredStaff, sortedEmployees.length); i++) {
+        const employee = sortedEmployees[i];
+        const shiftTimes = this.getOptimalShiftTimes(position, date, projection);
+        
+        shifts.push({
+          id: `generated_${Date.now()}_${i}`,
+          storeId,
+          employeeId: employee.id,
+          date,
+          startTime: shiftTimes.start,
+          endTime: shiftTimes.end,
+          position,
+          status: 'scheduled',
+          hourlyRate: employee.hourlyRate,
+          aiGenerated: true,
+          createdAt: new Date()
+        });
+      }
+    }
+    
+    return shifts;
+  }
+
+  private getDynamicStaffingLevel(
+    position: string, 
+    levels: { peak: number; standard: number; minimum: number }, 
+    date: Date, 
+    projection: LaborProjection
+  ): number {
+    const dayOfWeek = date.getDay();
+    const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+    const confidence = projection.forecastConfidence;
+    
+    // Adjust staffing based on forecast confidence and business patterns
+    if (confidence > 90 && isWeekend) {
+      return levels.peak;
+    } else if (confidence > 80) {
+      return levels.standard;
+    } else {
+      return levels.minimum;
+    }
+  }
+
+  private getOptimalShiftTimes(position: string, date: Date, projection: LaborProjection) {
+    // Optimize shift times based on position and projected demand
+    const positionShifts = {
+      manager: { start: '09:00', end: '17:00' },
+      server: { start: '11:00', end: '21:00' },
+      kitchen: { start: '10:00', end: '22:00' },
+      cashier: { start: '11:00', end: '20:00' }
+    };
+    
+    const defaultShift = positionShifts[position as keyof typeof positionShifts] || 
+                         { start: '11:00', end: '19:00' };
+    
+    return defaultShift;
+  }
+
+  private calculateProfitOptimization(
+    schedules: WeeklySchedule[], 
+    projections: LaborProjection[]
+  ): ProfitAnalysis {
+    // Calculate current vs optimized profit margins
+    const totalRevenue = projections.reduce((sum, proj) => sum + proj.projectedSales, 0);
+    const totalLaborCost = schedules.reduce((sum, week) => sum + week.totalCost, 0);
+    const averageLaborPercent = schedules.reduce((sum, week) => sum + week.laborPercentage, 0) / schedules.length;
+    
+    const currentProfitMargin = ((totalRevenue - totalLaborCost) / totalRevenue) * 100;
+    const optimizedLaborPercent = 28; // Target 28% labor cost
+    const optimizedLaborCost = totalRevenue * (optimizedLaborPercent / 100);
+    const optimizedProfitMargin = ((totalRevenue - optimizedLaborCost) / totalRevenue) * 100;
+    
+    const potentialSavings = totalLaborCost - optimizedLaborCost;
+    const efficiencyGains = ((optimizedProfitMargin - currentProfitMargin) / currentProfitMargin) * 100;
+    
+    const recommendedActions = [
+      'Optimize peak hour staffing levels',
+      'Cross-train employees for flexibility',
+      'Implement dynamic scheduling based on real-time demand',
+      'Focus on labor efficiency during slow periods'
+    ];
+    
+    return {
+      currentProfitMargin,
+      optimizedProfitMargin,
+      potentialSavings: Math.max(0, potentialSavings),
+      efficiencyGains,
+      recommendedActions
     };
   }
 
