@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Store, type InsertStore, type SalesData, type InsertSalesData, type InventoryData, type InsertInventoryData, type PrepListItem, type InsertPrepListItem, type SyncOperation, type InsertSyncOperation, type AuditLog, type InsertAuditLog, type ValidationMetric, type InsertValidationMetric } from "@shared/schema";
+import { type User, type InsertUser, type Store, type InsertStore, type SalesData, type InsertSalesData, type InventoryData, type InsertInventoryData, type PrepListItem, type InsertPrepListItem, type SyncOperation, type InsertSyncOperation, type AuditLog, type InsertAuditLog, type ValidationMetric, type InsertValidationMetric, type Employee, type InsertEmployee, type Shift, type InsertShift, type TimeOffRequest, type InsertTimeOffRequest, type ShiftSwapRequest, type InsertShiftSwapRequest, type LaborBudget, type InsertLaborBudget, type ComplianceRule, type InsertComplianceRule } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -40,6 +40,44 @@ export interface IStorage {
   // Validation metrics methods
   getValidationMetrics(storeId: string, date?: Date): Promise<ValidationMetric[]>;
   createValidationMetric(validationMetric: InsertValidationMetric): Promise<ValidationMetric>;
+
+  // Employee management methods
+  getEmployee(id: string): Promise<Employee | undefined>;
+  getEmployeesByStore(storeId: string): Promise<Employee[]>;
+  createEmployee(employee: InsertEmployee): Promise<Employee>;
+  updateEmployee(id: string, updates: Partial<Employee>): Promise<void>;
+
+  // Shift management methods
+  getShift(id: string): Promise<Shift | undefined>;
+  getShiftsByStore(storeId: string, date?: Date): Promise<Shift[]>;
+  getShiftsByStoreAndWeek(storeId: string, weekStarting: Date): Promise<Shift[]>;
+  createShift(shift: InsertShift): Promise<Shift>;
+  updateShift(id: string, updates: Partial<Shift>): Promise<void>;
+
+  // Time off request methods
+  getTimeOffRequest(id: string): Promise<TimeOffRequest | undefined>;
+  getTimeOffRequestsByStore(storeId: string): Promise<TimeOffRequest[]>;
+  createTimeOffRequest(request: InsertTimeOffRequest): Promise<TimeOffRequest>;
+  updateTimeOffRequest(id: string, updates: Partial<TimeOffRequest>): Promise<void>;
+
+  // Shift swap request methods
+  getShiftSwapRequest(id: string): Promise<ShiftSwapRequest | undefined>;
+  getShiftSwapRequestsByStore(storeId: string): Promise<ShiftSwapRequest[]>;
+  createShiftSwapRequest(request: InsertShiftSwapRequest): Promise<ShiftSwapRequest>;
+  updateShiftSwapRequest(id: string, updates: Partial<ShiftSwapRequest>): Promise<void>;
+
+  // Labor budget methods
+  getLaborBudget(storeId: string, weekStarting: Date): Promise<LaborBudget | undefined>;
+  createLaborBudget(budget: InsertLaborBudget): Promise<LaborBudget>;
+  updateLaborBudget(id: string, updates: Partial<LaborBudget>): Promise<void>;
+
+  // Compliance rules methods
+  getComplianceRules(storeId: string): Promise<ComplianceRule[]>;
+  createComplianceRule(rule: InsertComplianceRule): Promise<ComplianceRule>;
+  updateComplianceRule(id: string, updates: Partial<ComplianceRule>): Promise<void>;
+
+  // Sales history for AI predictions
+  getSalesHistory(storeId: string, days: number): Promise<SalesData[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -51,6 +89,12 @@ export class MemStorage implements IStorage {
   private syncOperations: Map<string, SyncOperation>;
   private auditLogs: Map<string, AuditLog>;
   private validationMetrics: Map<string, ValidationMetric>;
+  private employees: Map<string, Employee>;
+  private shifts: Map<string, Shift>;
+  private timeOffRequests: Map<string, TimeOffRequest>;
+  private shiftSwapRequests: Map<string, ShiftSwapRequest>;
+  private laborBudgets: Map<string, LaborBudget>;
+  private complianceRules: Map<string, ComplianceRule>;
 
   constructor() {
     this.users = new Map();
@@ -61,6 +105,12 @@ export class MemStorage implements IStorage {
     this.syncOperations = new Map();
     this.auditLogs = new Map();
     this.validationMetrics = new Map();
+    this.employees = new Map();
+    this.shifts = new Map();
+    this.timeOffRequests = new Map();
+    this.shiftSwapRequests = new Map();
+    this.laborBudgets = new Map();
+    this.complianceRules = new Map();
 
     // Initialize with sample store and user
     this.initializeDefaultData();
@@ -276,6 +326,192 @@ export class MemStorage implements IStorage {
     const validationMetric: ValidationMetric = { ...insertValidationMetric, id };
     this.validationMetrics.set(id, validationMetric);
     return validationMetric;
+  }
+
+  // Employee management methods
+  async getEmployee(id: string): Promise<Employee | undefined> {
+    return this.employees.get(id);
+  }
+
+  async getEmployeesByStore(storeId: string): Promise<Employee[]> {
+    return Array.from(this.employees.values()).filter(emp => emp.storeId === storeId);
+  }
+
+  async createEmployee(insertEmployee: InsertEmployee): Promise<Employee> {
+    const id = randomUUID();
+    const employee: Employee = { ...insertEmployee, id };
+    this.employees.set(id, employee);
+    return employee;
+  }
+
+  async updateEmployee(id: string, updates: Partial<Employee>): Promise<void> {
+    const employee = this.employees.get(id);
+    if (employee) {
+      this.employees.set(id, { ...employee, ...updates });
+    }
+  }
+
+  // Shift management methods
+  async getShift(id: string): Promise<Shift | undefined> {
+    return this.shifts.get(id);
+  }
+
+  async getShiftsByStore(storeId: string, date?: Date): Promise<Shift[]> {
+    return Array.from(this.shifts.values()).filter(shift => {
+      if (shift.storeId !== storeId) return false;
+      if (date) {
+        const shiftDate = new Date(shift.date);
+        return shiftDate.toDateString() === date.toDateString();
+      }
+      return true;
+    });
+  }
+
+  async getShiftsByStoreAndWeek(storeId: string, weekStarting: Date): Promise<Shift[]> {
+    const weekEnd = new Date(weekStarting);
+    weekEnd.setDate(weekEnd.getDate() + 7);
+    
+    return Array.from(this.shifts.values()).filter(shift => {
+      if (shift.storeId !== storeId) return false;
+      const shiftDate = new Date(shift.date);
+      return shiftDate >= weekStarting && shiftDate < weekEnd;
+    });
+  }
+
+  async createShift(insertShift: InsertShift): Promise<Shift> {
+    const id = randomUUID();
+    const shift: Shift = { 
+      ...insertShift, 
+      id,
+      createdAt: new Date()
+    };
+    this.shifts.set(id, shift);
+    return shift;
+  }
+
+  async updateShift(id: string, updates: Partial<Shift>): Promise<void> {
+    const shift = this.shifts.get(id);
+    if (shift) {
+      this.shifts.set(id, { ...shift, ...updates });
+    }
+  }
+
+  // Time off request methods
+  async getTimeOffRequest(id: string): Promise<TimeOffRequest | undefined> {
+    return this.timeOffRequests.get(id);
+  }
+
+  async getTimeOffRequestsByStore(storeId: string): Promise<TimeOffRequest[]> {
+    return Array.from(this.timeOffRequests.values()).filter(req => req.storeId === storeId);
+  }
+
+  async createTimeOffRequest(insertTimeOffRequest: InsertTimeOffRequest): Promise<TimeOffRequest> {
+    const id = randomUUID();
+    const request: TimeOffRequest = { 
+      ...insertTimeOffRequest, 
+      id,
+      requestedAt: new Date()
+    };
+    this.timeOffRequests.set(id, request);
+    return request;
+  }
+
+  async updateTimeOffRequest(id: string, updates: Partial<TimeOffRequest>): Promise<void> {
+    const request = this.timeOffRequests.get(id);
+    if (request) {
+      this.timeOffRequests.set(id, { ...request, ...updates });
+    }
+  }
+
+  // Shift swap request methods
+  async getShiftSwapRequest(id: string): Promise<ShiftSwapRequest | undefined> {
+    return this.shiftSwapRequests.get(id);
+  }
+
+  async getShiftSwapRequestsByStore(storeId: string): Promise<ShiftSwapRequest[]> {
+    return Array.from(this.shiftSwapRequests.values()).filter(req => req.storeId === storeId);
+  }
+
+  async createShiftSwapRequest(insertShiftSwapRequest: InsertShiftSwapRequest): Promise<ShiftSwapRequest> {
+    const id = randomUUID();
+    const request: ShiftSwapRequest = { 
+      ...insertShiftSwapRequest, 
+      id,
+      requestedAt: new Date()
+    };
+    this.shiftSwapRequests.set(id, request);
+    return request;
+  }
+
+  async updateShiftSwapRequest(id: string, updates: Partial<ShiftSwapRequest>): Promise<void> {
+    const request = this.shiftSwapRequests.get(id);
+    if (request) {
+      this.shiftSwapRequests.set(id, { ...request, ...updates });
+    }
+  }
+
+  // Labor budget methods
+  async getLaborBudget(storeId: string, weekStarting: Date): Promise<LaborBudget | undefined> {
+    return Array.from(this.laborBudgets.values()).find(budget => 
+      budget.storeId === storeId && 
+      new Date(budget.weekStarting).toDateString() === weekStarting.toDateString()
+    );
+  }
+
+  async createLaborBudget(insertLaborBudget: InsertLaborBudget): Promise<LaborBudget> {
+    const id = randomUUID();
+    const budget: LaborBudget = { 
+      ...insertLaborBudget, 
+      id,
+      createdAt: new Date()
+    };
+    this.laborBudgets.set(id, budget);
+    return budget;
+  }
+
+  async updateLaborBudget(id: string, updates: Partial<LaborBudget>): Promise<void> {
+    const budget = this.laborBudgets.get(id);
+    if (budget) {
+      this.laborBudgets.set(id, { ...budget, ...updates });
+    }
+  }
+
+  // Compliance rules methods
+  async getComplianceRules(storeId: string): Promise<ComplianceRule[]> {
+    return Array.from(this.complianceRules.values()).filter(rule => 
+      rule.storeId === storeId && rule.isActive
+    );
+  }
+
+  async createComplianceRule(insertComplianceRule: InsertComplianceRule): Promise<ComplianceRule> {
+    const id = randomUUID();
+    const rule: ComplianceRule = { 
+      ...insertComplianceRule, 
+      id,
+      createdAt: new Date()
+    };
+    this.complianceRules.set(id, rule);
+    return rule;
+  }
+
+  async updateComplianceRule(id: string, updates: Partial<ComplianceRule>): Promise<void> {
+    const rule = this.complianceRules.get(id);
+    if (rule) {
+      this.complianceRules.set(id, { ...rule, ...updates });
+    }
+  }
+
+  // Sales history for AI predictions
+  async getSalesHistory(storeId: string, days: number): Promise<SalesData[]> {
+    const cutoffDate = new Date();
+    cutoffDate.setDate(cutoffDate.getDate() - days);
+    
+    return Array.from(this.salesData.values())
+      .filter(data => 
+        data.storeId === storeId && 
+        new Date(data.date) >= cutoffDate
+      )
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   }
 }
 

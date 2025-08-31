@@ -4,6 +4,7 @@ import { StatusCards } from "@/components/dashboard/StatusCards";
 import { SyncStatusPanel } from "@/components/dashboard/SyncStatusPanel";
 import { PrepListPanel } from "@/components/dashboard/PrepListPanel";
 import { DataValidationPanel } from "@/components/dashboard/DataValidationPanel";
+import { SchedulingPanel } from "@/components/dashboard/SchedulingPanel";
 import { useDashboardData } from "@/hooks/useDashboardData";
 import { useWebSocket } from "@/hooks/useWebSocket";
 
@@ -36,6 +37,8 @@ export default function Dashboard() {
             <SyncStatusPanel />
             <PrepListPanel />
           </div>
+
+          <SchedulingPanel />
           
           <DataValidationPanel />
         </div>

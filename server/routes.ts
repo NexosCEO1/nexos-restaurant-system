@@ -5,6 +5,9 @@ import { storage } from "./storage";
 import { syncService } from "./services/syncService";
 import { prepListService } from "./services/prepListService";
 import { validationService } from "./services/validationService";
+import { AISchedulingService } from "./services/schedulingService";
+
+const schedulingService = new AISchedulingService(storage);
 import { insertUserSchema, insertStoreSchema } from "@shared/schema";
 import cron from "node-cron";
 
@@ -348,6 +351,71 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error creating user:', error);
       res.status(500).json({ message: "Failed to create user" });
+    }
+  });
+
+  // AI Scheduling Routes
+  app.get('/api/schedule/:storeId', async (req, res) => {
+    try {
+      const { storeId } = req.params;
+      const { date } = req.query;
+      const targetDate = date ? new Date(date as string) : new Date();
+      
+      const shifts = await storage.getShiftsByStore(storeId, targetDate);
+      res.json(shifts);
+    } catch (error) {
+      console.error('Error fetching schedule:', error);
+      res.status(500).json({ error: 'Failed to fetch schedule' });
+    }
+  });
+
+  app.post('/api/schedule/generate/:storeId', async (req, res) => {
+    try {
+      const { storeId } = req.params;
+      const { weekStarting } = req.body;
+      
+      const result = await schedulingService.generateAISchedule(
+        storeId, 
+        new Date(weekStarting)
+      );
+      
+      res.json(result);
+    } catch (error) {
+      console.error('Error generating schedule:', error);
+      res.status(500).json({ error: 'Failed to generate schedule' });
+    }
+  });
+
+  app.get('/api/employees/:storeId', async (req, res) => {
+    try {
+      const { storeId } = req.params;
+      const employees = await storage.getEmployeesByStore(storeId);
+      res.json(employees);
+    } catch (error) {
+      console.error('Error fetching employees:', error);
+      res.status(500).json({ error: 'Failed to fetch employees' });
+    }
+  });
+
+  app.post('/api/time-off-requests/:requestId/process', async (req, res) => {
+    try {
+      const { requestId } = req.params;
+      const result = await schedulingService.processTimeOffRequest(requestId);
+      res.json(result);
+    } catch (error) {
+      console.error('Error processing time off request:', error);
+      res.status(500).json({ error: 'Failed to process time off request' });
+    }
+  });
+
+  app.post('/api/shift-swap-requests/:requestId/process', async (req, res) => {
+    try {
+      const { requestId } = req.params;
+      const result = await schedulingService.processShiftSwapRequest(requestId);
+      res.json(result);
+    } catch (error) {
+      console.error('Error processing shift swap request:', error);
+      res.status(500).json({ error: 'Failed to process shift swap request' });
     }
   });
 
