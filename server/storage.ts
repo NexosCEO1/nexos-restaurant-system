@@ -1,4 +1,6 @@
-import { type User, type InsertUser, type Store, type InsertStore, type SalesData, type InsertSalesData, type InventoryData, type InsertInventoryData, type PrepListItem, type InsertPrepListItem, type SyncOperation, type InsertSyncOperation, type AuditLog, type InsertAuditLog, type ValidationMetric, type InsertValidationMetric, type Employee, type InsertEmployee, type Shift, type InsertShift, type TimeOffRequest, type InsertTimeOffRequest, type ShiftSwapRequest, type InsertShiftSwapRequest, type LaborBudget, type InsertLaborBudget, type ComplianceRule, type InsertComplianceRule } from "@shared/schema";
+import { type User, type InsertUser, type Store, type InsertStore, type SalesData, type InsertSalesData, type InventoryData, type InsertInventoryData, type PrepListItem, type InsertPrepListItem, type SyncOperation, type InsertSyncOperation, type AuditLog, type InsertAuditLog, type ValidationMetric, type InsertValidationMetric, type Employee, type InsertEmployee, type Shift, type InsertShift, type TimeOffRequest, type InsertTimeOffRequest, type ShiftSwapRequest, type InsertShiftSwapRequest, type LaborBudget, type InsertLaborBudget, type ComplianceRule, type InsertComplianceRule, users, stores, salesData, inventoryData, prepListItems, syncOperations, auditLogs, validationMetrics, employees, shifts, timeOffRequests, shiftSwapRequests, laborBudgets, complianceRules } from "@shared/schema";
+import { db } from "./db";
+import { eq, desc, and, gte, lte } from "drizzle-orm";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -80,191 +82,173 @@ export interface IStorage {
   getSalesHistory(storeId: string, days: number): Promise<SalesData[]>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-  private stores: Map<string, Store>;
-  private salesData: Map<string, SalesData>;
-  private inventoryData: Map<string, InventoryData>;
-  private prepListItems: Map<string, PrepListItem>;
-  private syncOperations: Map<string, SyncOperation>;
-  private auditLogs: Map<string, AuditLog>;
-  private validationMetrics: Map<string, ValidationMetric>;
-  private employees: Map<string, Employee>;
-  private shifts: Map<string, Shift>;
-  private timeOffRequests: Map<string, TimeOffRequest>;
-  private shiftSwapRequests: Map<string, ShiftSwapRequest>;
-  private laborBudgets: Map<string, LaborBudget>;
-  private complianceRules: Map<string, ComplianceRule>;
+export class DatabaseStorage implements IStorage {
+  // Database storage implementation using Drizzle ORM
 
-  constructor() {
-    this.users = new Map();
-    this.stores = new Map();
-    this.salesData = new Map();
-    this.inventoryData = new Map();
-    this.prepListItems = new Map();
-    this.syncOperations = new Map();
-    this.auditLogs = new Map();
-    this.validationMetrics = new Map();
-    this.employees = new Map();
-    this.shifts = new Map();
-    this.timeOffRequests = new Map();
-    this.shiftSwapRequests = new Map();
-    this.laborBudgets = new Map();
-    this.complianceRules = new Map();
+  async ensureInitialData() {
+    // Ensure we have at least one store for initial setup
+    const existingStores = await db.select().from(stores).limit(1);
+    if (existingStores.length === 0) {
+      const storeId = randomUUID();
+      const store: Store = {
+        id: storeId,
+        name: "Applebee's Store #1247",
+        location: "Main Street Location",
+        status: "active"
+      };
+      await db.insert(stores).values(store);
 
-    // Initialize with sample store and user
-    this.initializeDefaultData();
+      const userId = randomUUID();
+      const user: User = {
+        id: userId,
+        username: "manager",
+        password: "password",
+        role: "manager",
+        storeId: storeId
+      };
+      await db.insert(users).values(user);
+    }
   }
 
-  private initializeDefaultData() {
-    const storeId = randomUUID();
-    const store: Store = {
-      id: storeId,
-      name: "Applebee's Store #1247",
-      location: "Main Street Location",
-      status: "active"
-    };
-    this.stores.set(storeId, store);
-
-    const userId = randomUUID();
-    const user: User = {
-      id: userId,
-      username: "manager",
-      password: "password",
-      role: "manager",
-      storeId: storeId
-    };
-    this.users.set(userId, user);
-  }
-
+  // User methods
   async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(user => user.username === username);
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = randomUUID();
     const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+    const [createdUser] = await db.insert(users).values(user).returning();
+    return createdUser;
   }
 
+  // Store methods
   async getStore(id: string): Promise<Store | undefined> {
-    return this.stores.get(id);
+    const [store] = await db.select().from(stores).where(eq(stores.id, id));
+    return store || undefined;
   }
 
   async getStores(): Promise<Store[]> {
-    return Array.from(this.stores.values());
+    return await db.select().from(stores);
   }
 
   async createStore(insertStore: InsertStore): Promise<Store> {
     const id = randomUUID();
     const store: Store = { ...insertStore, id };
-    this.stores.set(id, store);
-    return store;
+    const [createdStore] = await db.insert(stores).values(store).returning();
+    return createdStore;
   }
 
+  // Sales data methods
   async getSalesData(storeId: string, date?: Date): Promise<SalesData[]> {
-    return Array.from(this.salesData.values()).filter(data => {
-      if (data.storeId !== storeId) return false;
-      if (date) {
-        const dataDate = new Date(data.date);
-        return dataDate.toDateString() === date.toDateString();
-      }
-      return true;
-    });
+    let query = db.select().from(salesData).where(eq(salesData.storeId, storeId));
+    
+    if (date) {
+      const startOfDay = new Date(date);
+      startOfDay.setHours(0, 0, 0, 0);
+      const endOfDay = new Date(date);
+      endOfDay.setHours(23, 59, 59, 999);
+      
+      query = query.where(
+        and(
+          eq(salesData.storeId, storeId),
+          gte(salesData.date, startOfDay),
+          lte(salesData.date, endOfDay)
+        )
+      ) as any;
+    }
+    
+    return await query;
   }
 
   async createSalesData(insertSalesData: InsertSalesData): Promise<SalesData> {
     const id = randomUUID();
-    const salesData: SalesData = { 
+    const data: SalesData = { 
       ...insertSalesData, 
       id,
       syncedAt: new Date(),
       accuracy: insertSalesData.accuracy || "100.00"
     };
-    this.salesData.set(id, salesData);
-    return salesData;
+    const [createdData] = await db.insert(salesData).values(data).returning();
+    return createdData;
   }
 
   async updateSalesDataAccuracy(id: string, accuracy: number): Promise<void> {
-    const data = this.salesData.get(id);
-    if (data) {
-      data.accuracy = accuracy.toString();
-      this.salesData.set(id, data);
-    }
+    await db
+      .update(salesData)
+      .set({ accuracy: accuracy.toString() })
+      .where(eq(salesData.id, id));
   }
 
+  // Inventory methods
   async getInventoryData(storeId: string): Promise<InventoryData[]> {
-    return Array.from(this.inventoryData.values()).filter(data => data.storeId === storeId);
+    return await db.select().from(inventoryData).where(eq(inventoryData.storeId, storeId));
   }
 
   async createInventoryData(insertInventoryData: InsertInventoryData): Promise<InventoryData> {
     const id = randomUUID();
-    const inventoryData: InventoryData = { 
+    const data: InventoryData = { 
       ...insertInventoryData, 
       id,
       lastUpdated: new Date()
     };
-    this.inventoryData.set(id, inventoryData);
-    return inventoryData;
+    const [createdData] = await db.insert(inventoryData).values(data).returning();
+    return createdData;
   }
 
   async updateInventoryData(id: string, quantity: number): Promise<void> {
-    const data = this.inventoryData.get(id);
-    if (data) {
-      data.quantity = quantity.toString();
-      data.lastUpdated = new Date();
-      this.inventoryData.set(id, data);
-    }
+    await db
+      .update(inventoryData)
+      .set({ quantity: quantity.toString(), lastUpdated: new Date() })
+      .where(eq(inventoryData.id, id));
   }
 
+  // Prep list methods
   async getPrepListItems(storeId: string): Promise<PrepListItem[]> {
-    return Array.from(this.prepListItems.values()).filter(item => item.storeId === storeId);
+    return await db.select().from(prepListItems).where(eq(prepListItems.storeId, storeId));
   }
 
   async createPrepListItem(insertPrepListItem: InsertPrepListItem): Promise<PrepListItem> {
     const id = randomUUID();
-    const prepListItem: PrepListItem = { 
+    const item: PrepListItem = { 
       ...insertPrepListItem, 
       id,
       generatedAt: new Date(),
       completed: false
     };
-    this.prepListItems.set(id, prepListItem);
-    return prepListItem;
+    const [createdItem] = await db.insert(prepListItems).values(item).returning();
+    return createdItem;
   }
 
   async updatePrepListItemStatus(id: string, completed: boolean): Promise<void> {
-    const item = this.prepListItems.get(id);
-    if (item) {
-      item.completed = completed;
-      this.prepListItems.set(id, item);
-    }
+    await db
+      .update(prepListItems)
+      .set({ completed })
+      .where(eq(prepListItems.id, id));
   }
 
   async clearPrepList(storeId: string): Promise<void> {
-    const items = Array.from(this.prepListItems.entries());
-    for (const [id, item] of items) {
-      if (item.storeId === storeId) {
-        this.prepListItems.delete(id);
-      }
-    }
+    await db.delete(prepListItems).where(eq(prepListItems.storeId, storeId));
   }
 
+  // Sync operations methods
   async getSyncOperations(limit = 10): Promise<SyncOperation[]> {
-    const operations = Array.from(this.syncOperations.values())
-      .sort((a, b) => new Date(b.startedAt).getTime() - new Date(a.startedAt).getTime())
-      .slice(0, limit);
-    return operations;
+    return await db
+      .select()
+      .from(syncOperations)
+      .orderBy(desc(syncOperations.startedAt))
+      .limit(limit);
   }
 
   async createSyncOperation(insertSyncOperation: InsertSyncOperation): Promise<SyncOperation> {
     const id = randomUUID();
-    const syncOperation: SyncOperation = { 
+    const operation: SyncOperation = { 
       ...insertSyncOperation, 
       id,
       startedAt: new Date(),
@@ -274,108 +258,144 @@ export class MemStorage implements IStorage {
       completedAt: null,
       errorMessage: null
     };
-    this.syncOperations.set(id, syncOperation);
-    return syncOperation;
+    const [createdOperation] = await db.insert(syncOperations).values(operation).returning();
+    return createdOperation;
   }
 
   async updateSyncOperationStatus(id: string, status: string, recordsProcessed?: number, accuracy?: number, errorMessage?: string): Promise<void> {
-    const operation = this.syncOperations.get(id);
-    if (operation) {
-      operation.status = status;
-      if (recordsProcessed !== undefined) operation.recordsProcessed = recordsProcessed;
-      if (accuracy !== undefined) operation.accuracy = accuracy.toString();
-      if (errorMessage !== undefined) operation.errorMessage = errorMessage;
-      if (status === 'completed' || status === 'failed') {
-        operation.completedAt = new Date();
-      }
-      this.syncOperations.set(id, operation);
+    const updates: any = { status };
+    if (recordsProcessed !== undefined) updates.recordsProcessed = recordsProcessed;
+    if (accuracy !== undefined) updates.accuracy = accuracy.toString();
+    if (errorMessage !== undefined) updates.errorMessage = errorMessage;
+    if (status === 'completed' || status === 'failed') {
+      updates.completedAt = new Date();
     }
+    
+    await db
+      .update(syncOperations)
+      .set(updates)
+      .where(eq(syncOperations.id, id));
   }
 
+  // Audit log methods
   async getAuditLogs(limit = 20): Promise<AuditLog[]> {
-    return Array.from(this.auditLogs.values())
-      .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
-      .slice(0, limit);
+    return await db
+      .select()
+      .from(auditLogs)
+      .orderBy(desc(auditLogs.timestamp))
+      .limit(limit);
   }
 
   async createAuditLog(insertAuditLog: InsertAuditLog): Promise<AuditLog> {
     const id = randomUUID();
-    const auditLog: AuditLog = { 
+    const log: AuditLog = { 
       ...insertAuditLog, 
       id,
       timestamp: new Date(),
       details: insertAuditLog.details || {}
     };
-    this.auditLogs.set(id, auditLog);
-    return auditLog;
+    const [createdLog] = await db.insert(auditLogs).values(log).returning();
+    return createdLog;
   }
 
+  // Validation metrics methods
   async getValidationMetrics(storeId: string, date?: Date): Promise<ValidationMetric[]> {
-    return Array.from(this.validationMetrics.values()).filter(metric => {
-      if (metric.storeId !== storeId) return false;
-      if (date) {
-        const metricDate = new Date(metric.date);
-        return metricDate.toDateString() === date.toDateString();
-      }
-      return true;
-    });
+    let query = db.select().from(validationMetrics).where(eq(validationMetrics.storeId, storeId));
+    
+    if (date) {
+      const startOfDay = new Date(date);
+      startOfDay.setHours(0, 0, 0, 0);
+      const endOfDay = new Date(date);
+      endOfDay.setHours(23, 59, 59, 999);
+      
+      query = query.where(
+        and(
+          eq(validationMetrics.storeId, storeId),
+          gte(validationMetrics.date, startOfDay),
+          lte(validationMetrics.date, endOfDay)
+        )
+      ) as any;
+    }
+    
+    return await query;
   }
 
   async createValidationMetric(insertValidationMetric: InsertValidationMetric): Promise<ValidationMetric> {
     const id = randomUUID();
-    const validationMetric: ValidationMetric = { ...insertValidationMetric, id };
-    this.validationMetrics.set(id, validationMetric);
-    return validationMetric;
+    const metric: ValidationMetric = { 
+      ...insertValidationMetric, 
+      id,
+      timestamp: new Date()
+    };
+    const [createdMetric] = await db.insert(validationMetrics).values(metric).returning();
+    return createdMetric;
   }
 
   // Employee management methods
   async getEmployee(id: string): Promise<Employee | undefined> {
-    return this.employees.get(id);
+    const [employee] = await db.select().from(employees).where(eq(employees.id, id));
+    return employee || undefined;
   }
 
   async getEmployeesByStore(storeId: string): Promise<Employee[]> {
-    return Array.from(this.employees.values()).filter(emp => emp.storeId === storeId);
+    return await db.select().from(employees).where(eq(employees.storeId, storeId));
   }
 
   async createEmployee(insertEmployee: InsertEmployee): Promise<Employee> {
     const id = randomUUID();
     const employee: Employee = { ...insertEmployee, id };
-    this.employees.set(id, employee);
-    return employee;
+    const [createdEmployee] = await db.insert(employees).values(employee).returning();
+    return createdEmployee;
   }
 
   async updateEmployee(id: string, updates: Partial<Employee>): Promise<void> {
-    const employee = this.employees.get(id);
-    if (employee) {
-      this.employees.set(id, { ...employee, ...updates });
-    }
+    await db
+      .update(employees)
+      .set(updates)
+      .where(eq(employees.id, id));
   }
 
   // Shift management methods
   async getShift(id: string): Promise<Shift | undefined> {
-    return this.shifts.get(id);
+    const [shift] = await db.select().from(shifts).where(eq(shifts.id, id));
+    return shift || undefined;
   }
 
   async getShiftsByStore(storeId: string, date?: Date): Promise<Shift[]> {
-    return Array.from(this.shifts.values()).filter(shift => {
-      if (shift.storeId !== storeId) return false;
-      if (date) {
-        const shiftDate = new Date(shift.date);
-        return shiftDate.toDateString() === date.toDateString();
-      }
-      return true;
-    });
+    let query = db.select().from(shifts).where(eq(shifts.storeId, storeId));
+    
+    if (date) {
+      const startOfDay = new Date(date);
+      startOfDay.setHours(0, 0, 0, 0);
+      const endOfDay = new Date(date);
+      endOfDay.setHours(23, 59, 59, 999);
+      
+      query = query.where(
+        and(
+          eq(shifts.storeId, storeId),
+          gte(shifts.date, startOfDay),
+          lte(shifts.date, endOfDay)
+        )
+      ) as any;
+    }
+    
+    return await query;
   }
 
   async getShiftsByStoreAndWeek(storeId: string, weekStarting: Date): Promise<Shift[]> {
     const weekEnd = new Date(weekStarting);
     weekEnd.setDate(weekEnd.getDate() + 7);
     
-    return Array.from(this.shifts.values()).filter(shift => {
-      if (shift.storeId !== storeId) return false;
-      const shiftDate = new Date(shift.date);
-      return shiftDate >= weekStarting && shiftDate < weekEnd;
-    });
+    return await db
+      .select()
+      .from(shifts)
+      .where(
+        and(
+          eq(shifts.storeId, storeId),
+          gte(shifts.date, weekStarting),
+          lte(shifts.date, weekEnd)
+        )
+      );
   }
 
   async createShift(insertShift: InsertShift): Promise<Shift> {
@@ -385,24 +405,25 @@ export class MemStorage implements IStorage {
       id,
       createdAt: new Date()
     };
-    this.shifts.set(id, shift);
-    return shift;
+    const [createdShift] = await db.insert(shifts).values(shift).returning();
+    return createdShift;
   }
 
   async updateShift(id: string, updates: Partial<Shift>): Promise<void> {
-    const shift = this.shifts.get(id);
-    if (shift) {
-      this.shifts.set(id, { ...shift, ...updates });
-    }
+    await db
+      .update(shifts)
+      .set(updates)
+      .where(eq(shifts.id, id));
   }
 
   // Time off request methods
   async getTimeOffRequest(id: string): Promise<TimeOffRequest | undefined> {
-    return this.timeOffRequests.get(id);
+    const [request] = await db.select().from(timeOffRequests).where(eq(timeOffRequests.id, id));
+    return request || undefined;
   }
 
   async getTimeOffRequestsByStore(storeId: string): Promise<TimeOffRequest[]> {
-    return Array.from(this.timeOffRequests.values()).filter(req => req.storeId === storeId);
+    return await db.select().from(timeOffRequests).where(eq(timeOffRequests.storeId, storeId));
   }
 
   async createTimeOffRequest(insertTimeOffRequest: InsertTimeOffRequest): Promise<TimeOffRequest> {
@@ -412,24 +433,25 @@ export class MemStorage implements IStorage {
       id,
       requestedAt: new Date()
     };
-    this.timeOffRequests.set(id, request);
-    return request;
+    const [createdRequest] = await db.insert(timeOffRequests).values(request).returning();
+    return createdRequest;
   }
 
   async updateTimeOffRequest(id: string, updates: Partial<TimeOffRequest>): Promise<void> {
-    const request = this.timeOffRequests.get(id);
-    if (request) {
-      this.timeOffRequests.set(id, { ...request, ...updates });
-    }
+    await db
+      .update(timeOffRequests)
+      .set(updates)
+      .where(eq(timeOffRequests.id, id));
   }
 
   // Shift swap request methods
   async getShiftSwapRequest(id: string): Promise<ShiftSwapRequest | undefined> {
-    return this.shiftSwapRequests.get(id);
+    const [request] = await db.select().from(shiftSwapRequests).where(eq(shiftSwapRequests.id, id));
+    return request || undefined;
   }
 
   async getShiftSwapRequestsByStore(storeId: string): Promise<ShiftSwapRequest[]> {
-    return Array.from(this.shiftSwapRequests.values()).filter(req => req.storeId === storeId);
+    return await db.select().from(shiftSwapRequests).where(eq(shiftSwapRequests.storeId, storeId));
   }
 
   async createShiftSwapRequest(insertShiftSwapRequest: InsertShiftSwapRequest): Promise<ShiftSwapRequest> {
@@ -439,23 +461,29 @@ export class MemStorage implements IStorage {
       id,
       requestedAt: new Date()
     };
-    this.shiftSwapRequests.set(id, request);
-    return request;
+    const [createdRequest] = await db.insert(shiftSwapRequests).values(request).returning();
+    return createdRequest;
   }
 
   async updateShiftSwapRequest(id: string, updates: Partial<ShiftSwapRequest>): Promise<void> {
-    const request = this.shiftSwapRequests.get(id);
-    if (request) {
-      this.shiftSwapRequests.set(id, { ...request, ...updates });
-    }
+    await db
+      .update(shiftSwapRequests)
+      .set(updates)
+      .where(eq(shiftSwapRequests.id, id));
   }
 
   // Labor budget methods
   async getLaborBudget(storeId: string, weekStarting: Date): Promise<LaborBudget | undefined> {
-    return Array.from(this.laborBudgets.values()).find(budget => 
-      budget.storeId === storeId && 
-      new Date(budget.weekStarting).toDateString() === weekStarting.toDateString()
-    );
+    const [budget] = await db
+      .select()
+      .from(laborBudgets)
+      .where(
+        and(
+          eq(laborBudgets.storeId, storeId),
+          eq(laborBudgets.weekStarting, weekStarting)
+        )
+      );
+    return budget || undefined;
   }
 
   async createLaborBudget(insertLaborBudget: InsertLaborBudget): Promise<LaborBudget> {
@@ -465,22 +493,28 @@ export class MemStorage implements IStorage {
       id,
       createdAt: new Date()
     };
-    this.laborBudgets.set(id, budget);
-    return budget;
+    const [createdBudget] = await db.insert(laborBudgets).values(budget).returning();
+    return createdBudget;
   }
 
   async updateLaborBudget(id: string, updates: Partial<LaborBudget>): Promise<void> {
-    const budget = this.laborBudgets.get(id);
-    if (budget) {
-      this.laborBudgets.set(id, { ...budget, ...updates });
-    }
+    await db
+      .update(laborBudgets)
+      .set(updates)
+      .where(eq(laborBudgets.id, id));
   }
 
   // Compliance rules methods
   async getComplianceRules(storeId: string): Promise<ComplianceRule[]> {
-    return Array.from(this.complianceRules.values()).filter(rule => 
-      rule.storeId === storeId && rule.isActive
-    );
+    return await db
+      .select()
+      .from(complianceRules)
+      .where(
+        and(
+          eq(complianceRules.storeId, storeId),
+          eq(complianceRules.isActive, true)
+        )
+      );
   }
 
   async createComplianceRule(insertComplianceRule: InsertComplianceRule): Promise<ComplianceRule> {
@@ -490,15 +524,15 @@ export class MemStorage implements IStorage {
       id,
       createdAt: new Date()
     };
-    this.complianceRules.set(id, rule);
-    return rule;
+    const [createdRule] = await db.insert(complianceRules).values(rule).returning();
+    return createdRule;
   }
 
   async updateComplianceRule(id: string, updates: Partial<ComplianceRule>): Promise<void> {
-    const rule = this.complianceRules.get(id);
-    if (rule) {
-      this.complianceRules.set(id, { ...rule, ...updates });
-    }
+    await db
+      .update(complianceRules)
+      .set(updates)
+      .where(eq(complianceRules.id, id));
   }
 
   // Sales history for AI predictions
@@ -506,13 +540,20 @@ export class MemStorage implements IStorage {
     const cutoffDate = new Date();
     cutoffDate.setDate(cutoffDate.getDate() - days);
     
-    return Array.from(this.salesData.values())
-      .filter(data => 
-        data.storeId === storeId && 
-        new Date(data.date) >= cutoffDate
+    return await db
+      .select()
+      .from(salesData)
+      .where(
+        and(
+          eq(salesData.storeId, storeId),
+          gte(salesData.date, cutoffDate)
+        )
       )
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+      .orderBy(desc(salesData.date));
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
+
+// Initialize default data
+storage.ensureInitialData().catch(console.error);
