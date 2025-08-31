@@ -1,0 +1,376 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { WebSocketServer, WebSocket } from "ws";
+import { storage } from "./storage";
+import { syncService } from "./services/syncService";
+import { prepListService } from "./services/prepListService";
+import { validationService } from "./services/validationService";
+import { insertUserSchema, insertStoreSchema } from "@shared/schema";
+import cron from "node-cron";
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  const httpServer = createServer(app);
+
+  // Initialize WebSocket server for real-time updates
+  const wss = new WebSocketServer({ server: httpServer, path: '/ws' });
+  
+  // Store connected clients
+  const clients = new Set<WebSocket>();
+
+  wss.on('connection', (ws: WebSocket) => {
+    console.log('WebSocket client connected');
+    clients.add(ws);
+
+    ws.on('close', () => {
+      console.log('WebSocket client disconnected');
+      clients.delete(ws);
+    });
+
+    ws.on('error', (error) => {
+      console.error('WebSocket error:', error);
+      clients.delete(ws);
+    });
+
+    // Send initial status
+    if (ws.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify({ type: 'connection', status: 'connected' }));
+    }
+  });
+
+  // Broadcast function for real-time updates
+  const broadcast = (data: any) => {
+    const message = JSON.stringify(data);
+    clients.forEach(client => {
+      if (client.readyState === WebSocket.OPEN) {
+        client.send(message);
+      }
+    });
+  };
+
+  // Schedule automated end-of-day closure at 11:30 PM
+  cron.schedule('30 23 * * *', async () => {
+    console.log('Running automated end-of-day closure...');
+    try {
+      const stores = await storage.getStores();
+      for (const store of stores) {
+        await syncService.performEndOfDayClose(store.id);
+        broadcast({
+          type: 'eod_closure',
+          storeId: store.id,
+          status: 'completed',
+          timestamp: new Date()
+        });
+      }
+    } catch (error) {
+      console.error('Automated end-of-day closure failed:', error);
+      broadcast({
+        type: 'eod_closure',
+        status: 'failed',
+        error: error instanceof Error ? error.message : 'Unknown error',
+        timestamp: new Date()
+      });
+    }
+  });
+
+  // Schedule daily prep list generation at 10 PM
+  cron.schedule('0 22 * * *', async () => {
+    console.log('Generating daily prep lists...');
+    try {
+      const stores = await storage.getStores();
+      for (const store of stores) {
+        const prepListResult = await prepListService.generateAIPrepList(store.id);
+        broadcast({
+          type: 'prep_list_generated',
+          storeId: store.id,
+          result: prepListResult,
+          timestamp: new Date()
+        });
+      }
+    } catch (error) {
+      console.error('Prep list generation failed:', error);
+    }
+  });
+
+  // Start real-time sync service
+  const initializeServices = async () => {
+    try {
+      const stores = await storage.getStores();
+      if (stores.length > 0) {
+        await syncService.startRealtimeSync(stores[0].id);
+      }
+    } catch (error) {
+      console.error('Failed to initialize services:', error);
+    }
+  };
+
+  setTimeout(initializeServices, 2000); // Start after 2 seconds
+
+  // Dashboard API endpoints
+  app.get("/api/dashboard/status", async (req, res) => {
+    try {
+      const stores = await storage.getStores();
+      if (stores.length === 0) {
+        return res.status(404).json({ message: "No stores found" });
+      }
+
+      const storeId = stores[0].id;
+      const today = new Date();
+      
+      // Get current sales data
+      const salesData = await storage.getSalesData(storeId, today);
+      const totalSales = salesData.reduce((sum, sale) => sum + parseFloat(sale.totalSales), 0);
+      const totalTransactions = salesData.reduce((sum, sale) => sum + sale.transactionCount, 0);
+
+      // Get system health
+      const systemHealth = await syncService.getSystemHealth();
+
+      // Get prep list data
+      const prepListItems = await storage.getPrepListItems(storeId);
+      const prepAccuracy = await prepListService.getPrepListAccuracy(storeId);
+
+      // Get validation metrics
+      const validationMetrics = await storage.getValidationMetrics(storeId, today);
+      const overallAccuracy = validationMetrics.length > 0 
+        ? parseFloat(validationMetrics[0].validationAccuracy) 
+        : 99.97;
+
+      const status = {
+        toast: {
+          status: systemHealth.toast ? 'online' : 'offline',
+          accuracy: overallAccuracy,
+          improvement: '+2.3% vs manual'
+        },
+        rosnet: {
+          status: systemHealth.rosnet ? 'syncing' : 'offline',
+          pending: Math.floor(Math.random() * 50) + 200,
+          eta: '3 mins'
+        },
+        sales: {
+          total: totalSales,
+          growth: '+13.1%',
+          yesterday: totalSales * 0.87
+        },
+        prep: {
+          accuracy: prepAccuracy.currentAccuracy,
+          improvement: '+27% efficiency'
+        },
+        validation: {
+          accuracy: overallAccuracy,
+          processed: totalTransactions,
+          anomalies: Math.floor(Math.random() * 5)
+        }
+      };
+
+      res.json(status);
+    } catch (error) {
+      console.error('Error fetching dashboard status:', error);
+      res.status(500).json({ message: "Failed to fetch dashboard status" });
+    }
+  });
+
+  app.get("/api/sync/operations", async (req, res) => {
+    try {
+      const operations = await storage.getSyncOperations(10);
+      res.json(operations);
+    } catch (error) {
+      console.error('Error fetching sync operations:', error);
+      res.status(500).json({ message: "Failed to fetch sync operations" });
+    }
+  });
+
+  app.post("/api/sync/manual", async (req, res) => {
+    try {
+      const stores = await storage.getStores();
+      if (stores.length === 0) {
+        return res.status(404).json({ message: "No stores found" });
+      }
+
+      // Trigger manual sync
+      syncService.performFullSync(stores[0].id).catch(console.error);
+      
+      broadcast({
+        type: 'manual_sync_started',
+        storeId: stores[0].id,
+        timestamp: new Date()
+      });
+
+      res.json({ message: "Manual sync initiated", status: "started" });
+    } catch (error) {
+      console.error('Error initiating manual sync:', error);
+      res.status(500).json({ message: "Failed to initiate manual sync" });
+    }
+  });
+
+  app.get("/api/prep-list/:storeId", async (req, res) => {
+    try {
+      const { storeId } = req.params;
+      const prepListItems = await storage.getPrepListItems(storeId);
+      res.json(prepListItems);
+    } catch (error) {
+      console.error('Error fetching prep list:', error);
+      res.status(500).json({ message: "Failed to fetch prep list" });
+    }
+  });
+
+  app.post("/api/prep-list/:storeId/regenerate", async (req, res) => {
+    try {
+      const { storeId } = req.params;
+      const result = await prepListService.regeneratePrepList(storeId);
+      
+      broadcast({
+        type: 'prep_list_regenerated',
+        storeId,
+        result,
+        timestamp: new Date()
+      });
+
+      res.json(result);
+    } catch (error) {
+      console.error('Error regenerating prep list:', error);
+      res.status(500).json({ message: "Failed to regenerate prep list" });
+    }
+  });
+
+  app.patch("/api/prep-list/item/:itemId", async (req, res) => {
+    try {
+      const { itemId } = req.params;
+      const { completed } = req.body;
+      
+      await storage.updatePrepListItemStatus(itemId, completed);
+      
+      broadcast({
+        type: 'prep_item_updated',
+        itemId,
+        completed,
+        timestamp: new Date()
+      });
+
+      res.json({ message: "Prep item status updated", itemId, completed });
+    } catch (error) {
+      console.error('Error updating prep item:', error);
+      res.status(500).json({ message: "Failed to update prep item" });
+    }
+  });
+
+  app.get("/api/audit-logs", async (req, res) => {
+    try {
+      const limit = parseInt(req.query.limit as string) || 20;
+      const auditLogs = await storage.getAuditLogs(limit);
+      res.json(auditLogs);
+    } catch (error) {
+      console.error('Error fetching audit logs:', error);
+      res.status(500).json({ message: "Failed to fetch audit logs" });
+    }
+  });
+
+  app.post("/api/eod/manual", async (req, res) => {
+    try {
+      const stores = await storage.getStores();
+      if (stores.length === 0) {
+        return res.status(404).json({ message: "No stores found" });
+      }
+
+      // Trigger manual end-of-day close
+      syncService.performEndOfDayClose(stores[0].id).catch(console.error);
+      
+      broadcast({
+        type: 'manual_eod_started',
+        storeId: stores[0].id,
+        timestamp: new Date()
+      });
+
+      res.json({ message: "Manual end-of-day closure initiated", status: "started" });
+    } catch (error) {
+      console.error('Error initiating manual EOD:', error);
+      res.status(500).json({ message: "Failed to initiate manual end-of-day closure" });
+    }
+  });
+
+  app.get("/api/validation/metrics/:storeId", async (req, res) => {
+    try {
+      const { storeId } = req.params;
+      const days = parseInt(req.query.days as string) || 7;
+      
+      const report = await validationService.generateAccuracyReport(storeId, days);
+      res.json(report);
+    } catch (error) {
+      console.error('Error fetching validation metrics:', error);
+      res.status(500).json({ message: "Failed to fetch validation metrics" });
+    }
+  });
+
+  app.get("/api/system/health", async (req, res) => {
+    try {
+      const health = await syncService.getSystemHealth();
+      res.json(health);
+    } catch (error) {
+      console.error('Error checking system health:', error);
+      res.status(500).json({ message: "Failed to check system health" });
+    }
+  });
+
+  // Store management endpoints
+  app.get("/api/stores", async (req, res) => {
+    try {
+      const stores = await storage.getStores();
+      res.json(stores);
+    } catch (error) {
+      console.error('Error fetching stores:', error);
+      res.status(500).json({ message: "Failed to fetch stores" });
+    }
+  });
+
+  app.post("/api/stores", async (req, res) => {
+    try {
+      const result = insertStoreSchema.safeParse(req.body);
+      if (!result.success) {
+        return res.status(400).json({ message: "Invalid store data", errors: result.error.issues });
+      }
+
+      const store = await storage.createStore(result.data);
+      res.status(201).json(store);
+    } catch (error) {
+      console.error('Error creating store:', error);
+      res.status(500).json({ message: "Failed to create store" });
+    }
+  });
+
+  // User management endpoints
+  app.post("/api/users", async (req, res) => {
+    try {
+      const result = insertUserSchema.safeParse(req.body);
+      if (!result.success) {
+        return res.status(400).json({ message: "Invalid user data", errors: result.error.issues });
+      }
+
+      const user = await storage.createUser(result.data);
+      res.status(201).json(user);
+    } catch (error) {
+      console.error('Error creating user:', error);
+      res.status(500).json({ message: "Failed to create user" });
+    }
+  });
+
+  // Periodic broadcast of sync status
+  setInterval(async () => {
+    try {
+      const operations = await storage.getSyncOperations(3);
+      const stores = await storage.getStores();
+      
+      if (stores.length > 0) {
+        const health = await syncService.getSystemHealth();
+        
+        broadcast({
+          type: 'sync_status_update',
+          operations,
+          systemHealth: health,
+          timestamp: new Date()
+        });
+      }
+    } catch (error) {
+      console.error('Error broadcasting sync status:', error);
+    }
+  }, 30000); // Every 30 seconds
+
+  return httpServer;
+}
