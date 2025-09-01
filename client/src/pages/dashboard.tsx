@@ -1,6 +1,7 @@
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Header } from "@/components/layout/Header";
 import { StatusCards } from "@/components/dashboard/StatusCards";
+import { FoodCostAnalyticsPanel } from "@/components/dashboard/FoodCostAnalyticsPanel";
 import { SyncStatusPanel } from "@/components/dashboard/SyncStatusPanel";
 import { PrepListPanel } from "@/components/dashboard/PrepListPanel";
 import { DataValidationPanel } from "@/components/dashboard/DataValidationPanel";
@@ -33,6 +34,8 @@ export default function Dashboard() {
         
         <div className="flex-1 p-6 space-y-6">
           <StatusCards data={dashboardData} />
+          
+          <FoodCostAnalyticsPanel />
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <SyncStatusPanel />

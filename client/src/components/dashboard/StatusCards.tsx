@@ -1,5 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { DollarSign, Brain, ArrowUp, Clock } from "lucide-react";
+import { DollarSign, Brain, ArrowUp, Clock, TrendingDown, Calculator } from "lucide-react";
 
 interface StatusCardsProps {
   data?: any;
@@ -8,22 +8,24 @@ interface StatusCardsProps {
 export function StatusCards({ data }: StatusCardsProps) {
   const cards = [
     {
-      title: "Toast POS",
-      value: data?.toast?.accuracy ? `${data.toast.accuracy.toFixed(1)}%` : "99.7%",
-      subtitle: "Sync Accuracy",
-      status: data?.toast?.status || "online",
-      trend: data?.toast?.improvement || "+2.3% vs manual",
+      title: "Food Cost Variance",
+      value: data?.foodCost?.variance || "-2.4%",
+      subtitle: "A vs T Improvement",
+      status: "online",
+      trend: data?.foodCost?.improvement || "23.1% waste reduction",
+      icon: TrendingDown,
       trendUp: true,
-      testId: "card-toast-pos"
+      testId: "card-food-cost-variance"
     },
     {
-      title: "Rosnet",
-      value: data?.rosnet?.pending || "247",
-      subtitle: "Records Pending",
-      status: data?.rosnet?.status || "syncing",
-      trend: data?.rosnet?.eta || "ETA: 3 mins",
-      icon: Clock,
-      testId: "card-rosnet"
+      title: "Monthly ROI",
+      value: data?.roi?.monthly ? `$${data.roi.monthly.toLocaleString()}` : "$15,247",
+      subtitle: "vs $1,500 NEXOS Cost",
+      status: "online",
+      trend: data?.roi?.ratio || "10x return",
+      icon: Calculator,
+      trendUp: true,
+      testId: "card-monthly-roi"
     },
     {
       title: "Today's Sales",
@@ -36,14 +38,14 @@ export function StatusCards({ data }: StatusCardsProps) {
       testId: "card-daily-sales"
     },
     {
-      title: "AI Prep Lists",
+      title: "AI Prep Automation",
       value: data?.prep?.accuracy ? `${Math.round(data.prep.accuracy)}%` : "127%",
-      subtitle: "vs Manual Forecasting",
+      subtitle: "Eliminates Manual Counting",
       status: "online",
-      trend: data?.prep?.improvement || "+27% efficiency",
+      trend: data?.prep?.improvement || "Zero manual tasks",
       icon: Brain,
       trendUp: true,
-      testId: "card-prep-accuracy"
+      testId: "card-prep-automation"
     }
   ];
 
