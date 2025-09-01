@@ -1,8 +1,15 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrendingDown, Calculator, Target, Building2, DollarSign, BarChart3 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import { calculateROI, formatCurrency, formatPercentage } from "@/utils/pricing";
 
 export function FoodCostAnalyticsPanel() {
+  // Configuration: Total locations for this enterprise
+  const totalLocations = 213;
+  
+  // Calculate dynamic pricing based on tier system  
+  const roiData = calculateROI(totalLocations, 15247); // $15,247 avg savings per location
+  
   // Simulated executive-level food cost data based on real A vs T reports
   const foodCostMetrics = {
     actualVsTheoretical: {
@@ -23,35 +30,27 @@ export function FoodCostAnalyticsPanel() {
       preNEXOS: 8.7, // % waste before NEXOS
       postNEXOS: 6.7, // % waste with NEXOS
       reduction: 23.1, // % reduction
-      monthlySavings: 8924 // $ saved per month
+      monthlySavings: 8924 // $ saved per month per location
     },
     roiAnalysis: {
-      nexosCost: 1500, // Monthly NEXOS cost per location
+      nexosCost: Math.round(roiData.monthlyCost / totalLocations), // Dynamic cost per location
+      totalNexosCost: roiData.monthlyCost, // Total monthly cost for all locations
       foodWasteSavings: 8924,
       laborSavings: 4200, // Saved from eliminating manual counting
       efficiencySavings: 2123,
       totalSavings: 15247,
-      roi: 10.16 // ROI ratio
+      totalMonthlySavings: roiData.monthlySavings, // Total savings across all locations
+      netProfit: roiData.netProfit, // Net profit after NEXOS cost
+      roi: roiData.roiRatio // ROI ratio
     },
     multiLocationImpact: {
-      totalLocations: 213,
+      totalLocations: totalLocations,
       averageSavingsPerLocation: 15247,
-      totalMonthlySavings: 3247611,
-      projectedAnnualSavings: 38971332
+      totalMonthlySavings: roiData.monthlySavings,
+      projectedAnnualSavings: roiData.monthlySavings * 12,
+      nexosAnnualCost: roiData.monthlyCost * 12,
+      netAnnualProfit: roiData.netProfit * 12
     }
-  };
-
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      minimumFractionDigits: 0
-    }).format(amount);
-  };
-
-  const formatPercentage = (value: number, showSign: boolean = true) => {
-    const sign = showSign && value > 0 ? '+' : '';
-    return `${sign}${value.toFixed(1)}%`;
   };
 
   return (
