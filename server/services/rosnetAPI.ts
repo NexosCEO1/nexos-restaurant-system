@@ -104,6 +104,47 @@ export class RosnetAPIService {
     }
   }
 
+  async getPrepListTemplate(storeId: string): Promise<any[]> {
+    try {
+      console.log(`Fetching Rosnet prep list template for store ${storeId}`);
+      
+      await new Promise(resolve => setTimeout(resolve, 800));
+      
+      // Simulate location-specific prep list template from Rosnet
+      // In production, this would be the actual prep list items configured for this location
+      const locationTemplates: Record<string, any[]> = {
+        'default_store': [
+          { name: 'Chicken Breast', baseQuantity: 25, unit: 'lbs', category: 'Protein' },
+          { name: 'House Salad Mix', baseQuantity: 8, unit: 'bags', category: 'Produce' },
+          { name: 'Signature Sauce', baseQuantity: 6, unit: 'batches', category: 'Sauces' },
+          { name: 'French Fries', baseQuantity: 15, unit: 'lbs', category: 'Frozen' },
+          { name: 'Burger Patties', baseQuantity: 20, unit: 'count', category: 'Protein' },
+          { name: 'Caesar Dressing', baseQuantity: 4, unit: 'quarts', category: 'Sauces' },
+          { name: 'Fresh Herbs', baseQuantity: 3, unit: 'bunches', category: 'Produce' },
+          { name: 'Artisan Bread', baseQuantity: 12, unit: 'loaves', category: 'Bakery' }
+        ],
+        'downtown_location': [
+          { name: 'Chicken Breast', baseQuantity: 35, unit: 'lbs', category: 'Protein' },
+          { name: 'House Salad Mix', baseQuantity: 12, unit: 'bags', category: 'Produce' },
+          { name: 'Signature Sauce', baseQuantity: 8, unit: 'batches', category: 'Sauces' },
+          { name: 'French Fries', baseQuantity: 20, unit: 'lbs', category: 'Frozen' },
+          { name: 'Burger Patties', baseQuantity: 30, unit: 'count', category: 'Protein' },
+          { name: 'Premium Steaks', baseQuantity: 15, unit: 'pieces', category: 'Protein' },
+          { name: 'Craft Beer Selection', baseQuantity: 2, unit: 'cases', category: 'Beverages' }
+        ]
+      };
+      
+      // Get location-specific template or use default
+      const template = locationTemplates[storeId] || locationTemplates['default_store'];
+      
+      console.log(`Retrieved ${template.length} prep list items from Rosnet template for ${storeId}`);
+      return template;
+    } catch (error) {
+      console.error('Error fetching prep list template from Rosnet:', error);
+      throw new Error(`Failed to fetch prep list template from Rosnet: ${error}`);
+    }
+  }
+
   async getHistoricalSalesData(storeId: string, startDate: Date, endDate: Date): Promise<RosnetSalesRecord[]> {
     try {
       console.log(`Fetching historical sales data from Rosnet for store ${storeId}`);

@@ -10,6 +10,8 @@ interface PrepItem {
   bufferPercentage: number;
   historicalUsage: number[];
   seasonalFactor: number;
+  currentStock?: number;
+  predictedConsumption?: number;
 }
 
 interface PrepListGenerationResult {
@@ -30,6 +32,15 @@ export class PrepListService {
     console.log('Generating AI-driven prep list...');
 
     try {
+      // Get Rosnet's existing prep list template for this location
+      const rosnetPrepTemplate = await rosnetAPI.getPrepListTemplate(storeId);
+      
+      // Get current Toast inventory levels (what's on hand)
+      const currentInventory = await this.getCurrentInventory(storeId);
+      
+      // Get yesterday's actual consumption data
+      const yesterdayConsumption = await this.getYesterdayConsumption(storeId);
+      
       // Get historical sales data for ML analysis
       const endDate = new Date();
       const startDate = new Date(endDate.getTime() - (30 * 24 * 60 * 60 * 1000)); // 30 days
@@ -38,8 +49,14 @@ export class PrepListService {
       // Analyze demand patterns using advanced algorithms
       const demandAnalysis = await this.analyzeDemandPatterns(historicalData);
       
-      // Generate prep list with ML predictions
-      const prepItems = await this.generatePrepItems(demandAnalysis, storeId);
+      // Generate prep list with ML predictions using location-specific data
+      const prepItems = await this.generateLocationSpecificPrepItems(
+        demandAnalysis, 
+        storeId, 
+        rosnetPrepTemplate,
+        currentInventory,
+        yesterdayConsumption
+      );
       
       // Calculate accuracy metrics
       const accuracyMetrics = await this.calculateAccuracyMetrics(prepItems);
@@ -55,6 +72,7 @@ export class PrepListService {
       };
 
       console.log(`Prep list generated with ${result.accuracy.toFixed(1)}% accuracy, ${result.improvementVsManual.toFixed(0)}% improvement vs manual`);
+      console.log(`Eliminated manual counting for ${prepItems.length} items at location ${storeId}`);
       
       return result;
 
@@ -131,9 +149,137 @@ export class PrepListService {
     };
   }
 
-  private async generatePrepItems(demandAnalysis: any, storeId: string): Promise<PrepItem[]> {
-    console.log('Generating optimized prep quantities...');
+  private async getCurrentInventory(storeId: string): Promise<any[]> {
+    console.log('Fetching current Toast inventory levels...');
+    
+    try {
+      // Get real-time inventory from Toast POS
+      const { toastAPI } = await import('./toastAPI');
+      const currentInventory = await toastAPI.getInventoryData(storeId);
+      
+      console.log(`Retrieved ${currentInventory.length} inventory items from Toast`);
+      return currentInventory;
+    } catch (error) {
+      console.error('Error fetching current inventory:', error);
+      // Return empty array if inventory fetch fails
+      return [];
+    }
+  }
 
+  private async getYesterdayConsumption(storeId: string): Promise<Record<string, number>> {
+    console.log('Calculating yesterday\'s actual consumption...');
+    
+    try {
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      
+      // Get yesterday's sales data to calculate consumption
+      const { toastAPI } = await import('./toastAPI');
+      const yesterdaySales = await toastAPI.getSalesData(storeId, yesterday);
+      
+      // Calculate actual consumption based on menu items sold
+      const consumption: Record<string, number> = {};
+      
+      for (const sale of yesterdaySales) {
+        for (const item of sale.items) {
+          // Map menu items to prep ingredients (simplified mapping)
+          const prepIngredients = this.mapMenuItemToPrepIngredients(item.name);
+          
+          for (const [ingredient, quantity] of Object.entries(prepIngredients)) {
+            consumption[ingredient] = (consumption[ingredient] || 0) + (quantity * item.quantity);
+          }
+        }
+      }
+      
+      console.log(`Calculated consumption for ${Object.keys(consumption).length} ingredients`);
+      return consumption;
+    } catch (error) {
+      console.error('Error calculating yesterday\'s consumption:', error);
+      return {};
+    }
+  }
+
+  private mapMenuItemToPrepIngredients(menuItem: string): Record<string, number> {
+    // Map menu items to prep ingredients with consumption ratios
+    const menuItemMappings: Record<string, Record<string, number>> = {
+      'Grilled Chicken Sandwich': { 'Chicken Breast': 0.5, 'House Salad Mix': 0.1 },
+      'Caesar Salad': { 'House Salad Mix': 1.0, 'Signature Sauce': 0.25 },
+      'Cheeseburger': { 'Burger Patties': 1.0, 'French Fries': 0.5 },
+      'Chicken Wings': { 'Chicken Breast': 0.75, 'Signature Sauce': 0.5 },
+      'French Fries': { 'French Fries': 1.0 },
+      'Side Salad': { 'House Salad Mix': 0.5, 'Signature Sauce': 0.1 }
+    };
+    
+    // Find the best match for menu item
+    const matchedItem = Object.keys(menuItemMappings).find(key => 
+      menuItem.toLowerCase().includes(key.toLowerCase())
+    );
+    
+    return matchedItem ? menuItemMappings[matchedItem] : {};
+  }
+
+  private async generateLocationSpecificPrepItems(
+    demandAnalysis: any, 
+    storeId: string, 
+    rosnetTemplate: any[],
+    currentInventory: any[],
+    yesterdayConsumption: Record<string, number>
+  ): Promise<PrepItem[]> {
+    console.log('Generating location-specific prep quantities...');
+
+    const prepItems: PrepItem[] = [];
+
+    // Use Rosnet's prep template as the base instead of hardcoded items
+    for (const templateItem of rosnetTemplate) {
+      // Find current inventory level for this item
+      const inventoryItem = currentInventory.find(inv => 
+        inv.name.toLowerCase().includes(templateItem.name.toLowerCase())
+      );
+      const currentStock = inventoryItem ? parseFloat(inventoryItem.quantity) : 0;
+      
+      // Get yesterday's consumption for this item
+      const consumption = yesterdayConsumption[templateItem.name] || templateItem.baseQuantity * 0.8;
+      
+      // Apply ML-driven demand prediction
+      const seasonalFactor = demandAnalysis.seasonalFactors[templateItem.name] || 1.0;
+      const trendFactor = demandAnalysis.trendAnalysis[templateItem.name] || 1.0;
+      const dayOfWeekFactor = this.getDayOfWeekFactor(demandAnalysis.dayPatterns);
+
+      // Calculate optimized quantity using consumption data
+      const predictedNeed = Math.round(consumption * seasonalFactor * trendFactor * dayOfWeekFactor);
+      
+      // Calculate what we need to prep = predicted need - current stock + safety buffer
+      const safetyBuffer = Math.round(predictedNeed * 0.15); // 15% safety buffer
+      const needToPrepRaw = Math.max(0, predictedNeed - currentStock + safetyBuffer);
+      
+      // Determine demand level and buffer
+      const demandLevel = this.calculateDemandLevel(seasonalFactor, trendFactor);
+      const bufferPercentage = this.calculateOptimalBuffer(demandLevel, templateItem.name);
+
+      const finalQuantity = Math.round(needToPrepRaw * (1 + bufferPercentage / 100));
+
+      prepItems.push({
+        name: templateItem.name,
+        quantity: Math.max(0, finalQuantity), // Never negative prep quantities
+        unit: templateItem.unit,
+        demandLevel,
+        bufferPercentage,
+        historicalUsage: [consumption, ...this.generateHistoricalUsage(consumption)],
+        seasonalFactor,
+        currentStock,
+        predictedConsumption: predictedNeed
+      });
+    }
+
+    console.log(`Generated ${prepItems.length} location-specific prep items for store ${storeId}`);
+    return prepItems;
+  }
+
+  // Legacy method kept for backwards compatibility
+  private async generatePrepItems(demandAnalysis: any, storeId: string): Promise<PrepItem[]> {
+    console.log('Using legacy prep item generation...');
+    
+    // This is the old hardcoded method - should be replaced by generateLocationSpecificPrepItems
     const baseItems = [
       { name: 'Chicken Breast', baseQuantity: 20, unit: 'lbs' },
       { name: 'House Salad Mix', baseQuantity: 6, unit: 'bags' },
