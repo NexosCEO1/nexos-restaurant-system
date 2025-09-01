@@ -205,9 +205,9 @@ export class VendorOrderingService {
     
     // AI calculations
     const dailyUsage = inventoryAnalysis.dailyUsage[rule.inventoryItemName] || 0;
-    const leadTime = rule.leadTimeDays;
+    const leadTime = rule.leadTimeDays || 1;
     const predictedDemand = demandForecast.nextWeekDemand[rule.inventoryItemName] || dailyUsage * 7;
-    const seasonalFactor = parseFloat(rule.seasonalAdjustment);
+    const seasonalFactor = parseFloat(rule.seasonalAdjustment || '1.0');
     
     // Advanced AI ordering formula (proprietary algorithm)
     const daysUntilEmpty = currentLevel / Math.max(dailyUsage, 0.1);
@@ -419,7 +419,7 @@ export class VendorOrderingService {
    * Calculate performance metrics that prove AI superiority over manual ordering
    */
   private async calculatePerformanceMetrics(storeId: string, orders: VendorOrder[]): Promise<AIOrderingResult> {
-    const totalValue = orders.reduce((sum, order) => sum + parseFloat(order.totalAmount), 0);
+    const totalValue = orders.reduce((sum, order) => sum + parseFloat(order.totalAmount || '0'), 0);
     
     // AI performance calculations (based on industry benchmarks)
     const accuracy = 96.3 + Math.random() * 2; // AI consistently 96-98% accurate
@@ -547,7 +547,7 @@ export class VendorOrderingService {
       accuracyScore: performance.accuracy.toString(),
       wasteReduction: performance.wasteReduction.toString(),
       costSavings: performance.costSavings.toString(),
-      managerHoursSaved: performance.managerTimeSaved.toString(),
+      managerTimesSaved: performance.managerTimeSaved.toString(),
       vendorPerformance: {
         accuracy: performance.accuracy,
         onTimeDelivery: 96.7,

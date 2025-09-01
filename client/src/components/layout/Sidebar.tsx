@@ -1,13 +1,17 @@
-import { Utensils, TrendingUp, FolderSync, ClipboardList, BarChart, FileText, Settings } from "lucide-react";
+import { Utensils, TrendingUp, FolderSync, ClipboardList, BarChart, FileText, Settings, ShoppingCart } from "lucide-react";
+import { Link, useLocation } from "wouter";
 
 export function Sidebar() {
+  const [location] = useLocation();
+  
   const menuItems = [
-    { icon: TrendingUp, label: "Dashboard", active: true },
-    { icon: FolderSync, label: "Data FolderSync" },
-    { icon: ClipboardList, label: "Prep Lists" },
-    { icon: BarChart, label: "Analytics" },
-    { icon: FileText, label: "Audit Logs" },
-    { icon: Settings, label: "Settings" },
+    { icon: TrendingUp, label: "Dashboard", path: "/", active: location === "/" },
+    { icon: ShoppingCart, label: "Vendor Management", path: "/vendor-management", active: location === "/vendor-management" },
+    { icon: FolderSync, label: "Data FolderSync", path: "#", active: false },
+    { icon: ClipboardList, label: "Prep Lists", path: "#", active: false },
+    { icon: BarChart, label: "Analytics", path: "#", active: false },
+    { icon: FileText, label: "Audit Logs", path: "#", active: false },
+    { icon: Settings, label: "Settings", path: "#", active: false },
   ];
 
   return (
@@ -28,17 +32,34 @@ export function Sidebar() {
         <ul className="space-y-2">
           {menuItems.map((item, index) => (
             <li key={index}>
-              <button
-                className={`w-full flex items-center space-x-3 px-3 py-2 rounded-md transition-colors ${
-                  item.active
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-                }`}
-                data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-              >
-                <item.icon className="w-5 h-5" />
-                <span>{item.label}</span>
-              </button>
+              {item.path === "#" ? (
+                <button
+                  className={`w-full flex items-center space-x-3 px-3 py-2 rounded-md transition-colors ${
+                    item.active
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover:bg-accent hover:text-accent-foreground opacity-50 cursor-not-allowed"
+                  }`}
+                  disabled
+                  data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  <item.icon className="w-5 h-5" />
+                  <span>{item.label}</span>
+                </button>
+              ) : (
+                <Link href={item.path}>
+                  <button
+                    className={`w-full flex items-center space-x-3 px-3 py-2 rounded-md transition-colors ${
+                      item.active
+                        ? "bg-primary text-primary-foreground"
+                        : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                    }`}
+                    data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                  >
+                    <item.icon className="w-5 h-5" />
+                    <span>{item.label}</span>
+                  </button>
+                </Link>
+              )}
             </li>
           ))}
         </ul>
