@@ -10,6 +10,7 @@ import { AISchedulingService } from "./services/schedulingService";
 const schedulingService = new AISchedulingService(storage);
 import { insertUserSchema, insertStoreSchema } from "@shared/schema";
 import cron from "node-cron";
+import vendorOrderingRoutes from "./routes/vendorOrderingRoutes";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
@@ -437,6 +438,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ error: 'Failed to generate advanced schedule' });
     }
   });
+
+  // Mount vendor ordering routes
+  app.use("/api/vendor-ordering", vendorOrderingRoutes);
 
   // Periodic broadcast of sync status
   setInterval(async () => {

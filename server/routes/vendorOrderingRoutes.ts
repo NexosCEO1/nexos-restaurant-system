@@ -29,7 +29,7 @@ router.post('/demo/execute', async (req, res) => {
       message: 'Vendor ordering demo executed successfully',
       results: {
         ordersPlaced: result.todaysOrders.length,
-        totalValue: result.todaysOrders.reduce((sum, order) => sum + parseFloat(order.totalAmount), 0),
+        totalValue: result.todaysOrders.reduce((sum, order) => sum + parseFloat(order.totalAmount || '0'), 0),
         scheduleCompliance: result.scheduleCompliance,
         costOptimization: result.costOptimization,
         upcomingOrders: result.upcomingOrders,
@@ -200,14 +200,14 @@ router.get('/analytics', async (req, res) => {
     // Calculate analytics for the past 30 days
     const orders = await storage.getVendorOrders(targetStoreId);
     const recentOrders = orders.filter(order => {
-      const orderDate = new Date(order.orderDate);
+      const orderDate = new Date(order.orderDate || new Date());
       const thirtyDaysAgo = new Date();
       thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
       return orderDate >= thirtyDaysAgo;
     });
     
     const totalValue = recentOrders.reduce((sum, order) => 
-      sum + parseFloat(order.totalAmount), 0
+      sum + parseFloat(order.totalAmount || '0'), 0
     );
     
     const avgOrderValue = recentOrders.length > 0 ? totalValue / recentOrders.length : 0;
@@ -219,7 +219,7 @@ router.get('/analytics', async (req, res) => {
         acc[vendorId] = { count: 0, value: 0 };
       }
       acc[vendorId].count++;
-      acc[vendorId].value += parseFloat(order.totalAmount);
+      acc[vendorId].value += parseFloat(order.totalAmount || '0');
       return acc;
     }, {} as Record<string, { count: number; value: number }>);
     
