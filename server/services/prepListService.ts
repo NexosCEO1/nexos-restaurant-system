@@ -6,12 +6,14 @@ interface PrepItem {
   name: string;
   quantity: number;
   unit: string;
+  station: string; // New: Station-based organization
   demandLevel: 'low' | 'medium' | 'high';
   bufferPercentage: number;
   historicalUsage: number[];
   seasonalFactor: number;
   currentStock?: number;
   predictedConsumption?: number;
+  eliminatesManualCounting: boolean; // New: Tracks automation impact
 }
 
 interface PrepListGenerationResult {
@@ -29,28 +31,29 @@ export class PrepListService {
   };
 
   async generateAIPrepList(storeId: string): Promise<PrepListGenerationResult> {
-    console.log('Generating AI-driven prep list...');
+    console.log('🤖 Generating AI-driven prep list to eliminate manual manager counting...');
+    console.log('📊 Replacing Rosnet "Prep On Hand Entry" with automated predictions');
 
     try {
-      // Get Rosnet's existing prep list template for this location
-      const rosnetPrepTemplate = await rosnetAPI.getPrepListTemplate(storeId);
+      // Get Rosnet's existing prep list template for this location (station-based)
+      const rosnetPrepTemplate = await rosnetAPI.getStationBasedPrepTemplate(storeId);
       
-      // Get current Toast inventory levels (what's on hand)
+      // Get current Toast inventory levels (eliminates manual counting)
       const currentInventory = await this.getCurrentInventory(storeId);
       
       // Get yesterday's actual consumption data
       const yesterdayConsumption = await this.getYesterdayConsumption(storeId);
       
-      // Get historical sales data for ML analysis
+      // Get historical sales data for ML analysis (30 days for accuracy)
       const endDate = new Date();
-      const startDate = new Date(endDate.getTime() - (30 * 24 * 60 * 60 * 1000)); // 30 days
+      const startDate = new Date(endDate.getTime() - (30 * 24 * 60 * 60 * 1000));
       const historicalData = await rosnetAPI.getHistoricalSalesData(storeId, startDate, endDate);
 
       // Analyze demand patterns using advanced algorithms
       const demandAnalysis = await this.analyzeDemandPatterns(historicalData);
       
-      // Generate prep list with ML predictions using location-specific data
-      const prepItems = await this.generateLocationSpecificPrepItems(
+      // Generate station-based prep list with ML predictions (eliminates manual counting)
+      const prepItems = await this.generateStationBasedPrepItems(
         demandAnalysis, 
         storeId, 
         rosnetPrepTemplate,
@@ -71,8 +74,9 @@ export class PrepListService {
         wasteReduction: accuracyMetrics.wasteReduction
       };
 
-      console.log(`Prep list generated with ${result.accuracy.toFixed(1)}% accuracy, ${result.improvementVsManual.toFixed(0)}% improvement vs manual`);
-      console.log(`Eliminated manual counting for ${prepItems.length} items at location ${storeId}`);
+      console.log(`🎯 Prep list generated with ${result.accuracy.toFixed(1)}% accuracy, ${result.improvementVsManual.toFixed(0)}% improvement vs manual`);
+      console.log(`✅ Eliminated manual "Prep On Hand Entry" for ${prepItems.length} items at location ${storeId}`);
+      console.log(`🏪 Organized by ${new Set(prepItems.map(item => item.station)).size} cooking stations`);
       
       return result;
 
@@ -218,14 +222,14 @@ export class PrepListService {
     return matchedItem ? menuItemMappings[matchedItem] : {};
   }
 
-  private async generateLocationSpecificPrepItems(
+  private async generateStationBasedPrepItems(
     demandAnalysis: any, 
     storeId: string, 
     rosnetTemplate: any[],
     currentInventory: any[],
     yesterdayConsumption: Record<string, number>
   ): Promise<PrepItem[]> {
-    console.log('Generating location-specific prep quantities...');
+    console.log('🏭 Generating station-based prep quantities (eliminating manual counting)...');
 
     const prepItems: PrepItem[] = [];
 
@@ -262,16 +266,28 @@ export class PrepListService {
         name: templateItem.name,
         quantity: Math.max(0, finalQuantity), // Never negative prep quantities
         unit: templateItem.unit,
+        station: templateItem.station || 'General', // Station-based organization
         demandLevel,
         bufferPercentage,
         historicalUsage: [consumption, ...this.generateHistoricalUsage(consumption)],
         seasonalFactor,
         currentStock,
-        predictedConsumption: predictedNeed
+        predictedConsumption: predictedNeed,
+        eliminatesManualCounting: true // This item no longer requires manual counting
       });
     }
 
-    console.log(`Generated ${prepItems.length} location-specific prep items for store ${storeId}`);
+    // Group items by station for better organization
+    const stationGroups = prepItems.reduce((groups, item) => {
+      if (!groups[item.station]) groups[item.station] = [];
+      groups[item.station].push(item);
+      return groups;
+    }, {} as Record<string, PrepItem[]>);
+
+    console.log(`📋 Generated ${prepItems.length} station-based prep items for store ${storeId}`);
+    console.log(`🏭 Organized across ${Object.keys(stationGroups).length} stations:`, Object.keys(stationGroups).join(', '));
+    console.log(`🤖 100% automated - eliminates all manual "Prep On Hand Entry" tasks`);
+    
     return prepItems;
   }
 
@@ -311,10 +327,12 @@ export class PrepListService {
         name: item.name,
         quantity: finalQuantity,
         unit: item.unit,
+        station: 'General', // Legacy items go to general station
         demandLevel,
         bufferPercentage,
         historicalUsage: this.generateHistoricalUsage(item.baseQuantity),
-        seasonalFactor
+        seasonalFactor,
+        eliminatesManualCounting: false // Legacy method doesn't eliminate manual counting
       });
     }
 
@@ -401,8 +419,10 @@ export class PrepListService {
         itemName: item.name,
         quantity: item.quantity.toString(),
         unit: item.unit,
+        station: item.station,
         demandLevel: item.demandLevel,
-        bufferPercentage: item.bufferPercentage
+        bufferPercentage: item.bufferPercentage,
+        eliminatesManualCounting: item.eliminatesManualCounting
       };
 
       await storage.createPrepListItem(prepListItem);

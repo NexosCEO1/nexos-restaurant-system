@@ -45,8 +45,10 @@ export const prepListItems = pgTable("prep_list_items", {
   itemName: text("item_name").notNull(),
   quantity: decimal("quantity", { precision: 10, scale: 2 }).notNull(),
   unit: text("unit").notNull(),
+  station: text("station").notNull().default("General"), // Station-based organization: 'Grill Station', 'Prep Station', etc.
   demandLevel: text("demand_level").notNull(), // 'low', 'medium', 'high'
   bufferPercentage: integer("buffer_percentage").notNull(),
+  eliminatesManualCounting: boolean("eliminates_manual_counting").default(true), // Tracks automation benefit
   generatedAt: timestamp("generated_at").defaultNow(),
   completed: boolean("completed").default(false),
 });
