@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Store, type InsertStore, type SalesData, type InsertSalesData, type InventoryData, type InsertInventoryData, type PrepListItem, type InsertPrepListItem, type SyncOperation, type InsertSyncOperation, type AuditLog, type InsertAuditLog, type ValidationMetric, type InsertValidationMetric, type Employee, type InsertEmployee, type Shift, type InsertShift, type TimeOffRequest, type InsertTimeOffRequest, type ShiftSwapRequest, type InsertShiftSwapRequest, type LaborBudget, type InsertLaborBudget, type ComplianceRule, type InsertComplianceRule, users, stores, salesData, inventoryData, prepListItems, syncOperations, auditLogs, validationMetrics, employees, shifts, timeOffRequests, shiftSwapRequests, laborBudgets, complianceRules } from "@shared/schema";
+import { type User, type InsertUser, type Store, type InsertStore, type SalesData, type InsertSalesData, type InventoryData, type InsertInventoryData, type PrepListItem, type InsertPrepListItem, type SyncOperation, type InsertSyncOperation, type AuditLog, type InsertAuditLog, type ValidationMetric, type InsertValidationMetric, type Employee, type InsertEmployee, type Shift, type InsertShift, type TimeOffRequest, type InsertTimeOffRequest, type ShiftSwapRequest, type InsertShiftSwapRequest, type LaborBudget, type InsertLaborBudget, type ComplianceRule, type InsertComplianceRule, type Vendor, type InsertVendor, type StoreVendorCredential, type InsertStoreVendorCredential, type VendorProduct, type InsertVendorProduct, type ProductMapping, type InsertProductMapping, type OrderingRule, type InsertOrderingRule, type VendorOrder, type InsertVendorOrder, type VendorOrderItem, type InsertVendorOrderItem, type OrderingAnalytics, type InsertOrderingAnalytics, users, stores, salesData, inventoryData, prepListItems, syncOperations, auditLogs, validationMetrics, employees, shifts, timeOffRequests, shiftSwapRequests, laborBudgets, complianceRules, vendors, storeVendorCredentials, vendorProducts, productMapping, orderingRules, vendorOrders, vendorOrderItems, orderingAnalytics } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, gte, lte } from "drizzle-orm";
 import { randomUUID } from "crypto";
@@ -80,6 +80,31 @@ export interface IStorage {
 
   // Sales history for AI predictions
   getSalesHistory(storeId: string, days: number): Promise<SalesData[]>;
+  getSalesDataRange(storeId: string, startDate: Date, endDate: Date): Promise<SalesData[]>;
+
+  // Vendor ordering methods
+  getVendors(): Promise<Vendor[]>;
+  createVendor(vendor: InsertVendor): Promise<Vendor>;
+  
+  getStoreVendorCredentials(storeId: string): Promise<StoreVendorCredential[]>;
+  createStoreVendorCredential(credential: InsertStoreVendorCredential): Promise<StoreVendorCredential>;
+  
+  getVendorProducts(vendorId: string): Promise<VendorProduct[]>;
+  createVendorProduct(product: InsertVendorProduct): Promise<VendorProduct>;
+  
+  getProductMappings(storeId: string): Promise<ProductMapping[]>;
+  createProductMapping(mapping: InsertProductMapping): Promise<ProductMapping>;
+  
+  getOrderingRules(storeId: string): Promise<OrderingRule[]>;
+  createOrderingRule(rule: InsertOrderingRule): Promise<OrderingRule>;
+  
+  getVendorOrders(storeId: string): Promise<VendorOrder[]>;
+  createVendorOrder(order: InsertVendorOrder): Promise<VendorOrder>;
+  updateVendorOrderStatus(orderId: string, status: string): Promise<void>;
+  
+  createVendorOrderItem(item: InsertVendorOrderItem): Promise<VendorOrderItem>;
+  
+  createOrderingAnalytics(analytics: InsertOrderingAnalytics): Promise<OrderingAnalytics>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -550,6 +575,178 @@ export class DatabaseStorage implements IStorage {
         )
       )
       .orderBy(desc(salesData.date));
+  }
+
+  async getSalesDataRange(storeId: string, startDate: Date, endDate: Date): Promise<SalesData[]> {
+    return await db
+      .select()
+      .from(salesData)
+      .where(
+        and(
+          eq(salesData.storeId, storeId),
+          gte(salesData.date, startDate),
+          lte(salesData.date, endDate)
+        )
+      )
+      .orderBy(desc(salesData.date));
+  }
+
+  // Vendor ordering method implementations
+  async getVendors(): Promise<Vendor[]> {
+    return await db
+      .select()
+      .from(vendors)
+      .where(eq(vendors.isActive, true))
+      .orderBy(vendors.name);
+  }
+
+  async createVendor(insertVendor: InsertVendor): Promise<Vendor> {
+    const id = randomUUID();
+    const vendor: Vendor = { 
+      ...insertVendor, 
+      id,
+      createdAt: new Date()
+    };
+    const [createdVendor] = await db.insert(vendors).values(vendor).returning();
+    return createdVendor;
+  }
+
+  async getStoreVendorCredentials(storeId: string): Promise<StoreVendorCredential[]> {
+    return await db
+      .select()
+      .from(storeVendorCredentials)
+      .where(
+        and(
+          eq(storeVendorCredentials.storeId, storeId),
+          eq(storeVendorCredentials.isActive, true)
+        )
+      );
+  }
+
+  async createStoreVendorCredential(insertCredential: InsertStoreVendorCredential): Promise<StoreVendorCredential> {
+    const id = randomUUID();
+    const credential: StoreVendorCredential = { 
+      ...insertCredential, 
+      id,
+      lastOrderDate: null
+    };
+    const [createdCredential] = await db.insert(storeVendorCredentials).values(credential).returning();
+    return createdCredential;
+  }
+
+  async getVendorProducts(vendorId: string): Promise<VendorProduct[]> {
+    return await db
+      .select()
+      .from(vendorProducts)
+      .where(
+        and(
+          eq(vendorProducts.vendorId, vendorId),
+          eq(vendorProducts.isActive, true)
+        )
+      )
+      .orderBy(vendorProducts.category, vendorProducts.productName);
+  }
+
+  async createVendorProduct(insertProduct: InsertVendorProduct): Promise<VendorProduct> {
+    const id = randomUUID();
+    const product: VendorProduct = { 
+      ...insertProduct, 
+      id,
+      lastPriceUpdate: new Date()
+    };
+    const [createdProduct] = await db.insert(vendorProducts).values(product).returning();
+    return createdProduct;
+  }
+
+  async getProductMappings(storeId: string): Promise<ProductMapping[]> {
+    return await db
+      .select()
+      .from(productMapping)
+      .where(
+        and(
+          eq(productMapping.storeId, storeId),
+          eq(productMapping.isActive, true)
+        )
+      )
+      .orderBy(productMapping.inventoryItemName);
+  }
+
+  async createProductMapping(insertMapping: InsertProductMapping): Promise<ProductMapping> {
+    const id = randomUUID();
+    const mapping: ProductMapping = { 
+      ...insertMapping, 
+      id
+    };
+    const [createdMapping] = await db.insert(productMapping).values(mapping).returning();
+    return createdMapping;
+  }
+
+  async getOrderingRules(storeId: string): Promise<OrderingRule[]> {
+    return await db
+      .select()
+      .from(orderingRules)
+      .where(eq(orderingRules.storeId, storeId))
+      .orderBy(orderingRules.inventoryItemName);
+  }
+
+  async createOrderingRule(insertRule: InsertOrderingRule): Promise<OrderingRule> {
+    const id = randomUUID();
+    const rule: OrderingRule = { 
+      ...insertRule, 
+      id,
+      lastReviewed: new Date()
+    };
+    const [createdRule] = await db.insert(orderingRules).values(rule).returning();
+    return createdRule;
+  }
+
+  async getVendorOrders(storeId: string): Promise<VendorOrder[]> {
+    return await db
+      .select()
+      .from(vendorOrders)
+      .where(eq(vendorOrders.storeId, storeId))
+      .orderBy(desc(vendorOrders.orderDate));
+  }
+
+  async createVendorOrder(insertOrder: InsertVendorOrder): Promise<VendorOrder> {
+    const id = randomUUID();
+    const order: VendorOrder = { 
+      ...insertOrder, 
+      id,
+      orderDate: new Date(),
+      vendorOrderId: null,
+      actualDeliveryDate: null
+    };
+    const [createdOrder] = await db.insert(vendorOrders).values(order).returning();
+    return createdOrder;
+  }
+
+  async updateVendorOrderStatus(orderId: string, status: string): Promise<void> {
+    await db
+      .update(vendorOrders)
+      .set({ status })
+      .where(eq(vendorOrders.id, orderId));
+  }
+
+  async createVendorOrderItem(insertItem: InsertVendorOrderItem): Promise<VendorOrderItem> {
+    const id = randomUUID();
+    const item: VendorOrderItem = { 
+      ...insertItem, 
+      id,
+      quantityReceived: null
+    };
+    const [createdItem] = await db.insert(vendorOrderItems).values(item).returning();
+    return createdItem;
+  }
+
+  async createOrderingAnalytics(insertAnalytics: InsertOrderingAnalytics): Promise<OrderingAnalytics> {
+    const id = randomUUID();
+    const analytics: OrderingAnalytics = { 
+      ...insertAnalytics, 
+      id
+    };
+    const [createdAnalytics] = await db.insert(orderingAnalytics).values(analytics).returning();
+    return createdAnalytics;
   }
 }
 

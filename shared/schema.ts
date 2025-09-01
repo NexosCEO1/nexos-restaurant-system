@@ -214,3 +214,156 @@ export type LaborBudget = typeof laborBudgets.$inferSelect;
 export type InsertLaborBudget = z.infer<typeof insertLaborBudgetSchema>;
 export type ComplianceRule = typeof complianceRules.$inferSelect;
 export type InsertComplianceRule = z.infer<typeof insertComplianceRuleSchema>;
+
+// ===== VENDOR ORDERING SYSTEM TABLES =====
+
+// Vendor Management
+export const vendors = pgTable("vendors", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(), // 'PFG', 'Sysco', 'DiCarlo', etc.
+  type: text("type").notNull(), // 'food_distributor', 'beverage', 'produce', 'specialty'
+  apiEndpoint: text("api_endpoint"), // Vendor's ordering API endpoint
+  orderingSystem: text("ordering_system").notNull(), // 'web_portal', 'api', 'edi', 'email'
+  contactInfo: jsonb("contact_info"), // Phone, email, rep contact
+  deliverySchedule: jsonb("delivery_schedule"), // Days and times they deliver
+  minimumOrder: decimal("minimum_order", { precision: 10, scale: 2 }),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Store-specific vendor credentials and settings
+export const storeVendorCredentials = pgTable("store_vendor_credentials", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  storeId: text("store_id").notNull(),
+  vendorId: text("vendor_id").notNull(),
+  accountNumber: text("account_number"), // Store's account # with vendor
+  username: text("username"), // Encrypted login credentials
+  password: text("password"), // Encrypted login credentials  
+  apiKey: text("api_key"), // If vendor uses API keys
+  deliveryAddress: jsonb("delivery_address"),
+  specialInstructions: text("special_instructions"),
+  creditLimit: decimal("credit_limit", { precision: 10, scale: 2 }),
+  paymentTerms: text("payment_terms"), // 'NET30', 'COD', etc.
+  isActive: boolean("is_active").default(true),
+  lastOrderDate: timestamp("last_order_date"),
+});
+
+// Product catalog from vendors
+export const vendorProducts = pgTable("vendor_products", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  vendorId: text("vendor_id").notNull(),
+  vendorProductId: text("vendor_product_id").notNull(), // Vendor's internal product ID
+  productName: text("product_name").notNull(),
+  category: text("category").notNull(), // 'protein', 'produce', 'dairy', 'dry_goods'
+  packSize: text("pack_size").notNull(), // '10 lb case', '50 ct box', etc.
+  unit: text("unit").notNull(), // 'case', 'each', 'pound'
+  currentPrice: decimal("current_price", { precision: 10, scale: 4 }),
+  lastPriceUpdate: timestamp("last_price_update").defaultNow(),
+  availability: text("availability").default("in_stock"), // 'in_stock', 'limited', 'out_of_stock'
+  leadTime: integer("lead_time").default(1), // Days needed for delivery
+  isActive: boolean("is_active").default(true),
+});
+
+// Product mapping - connects your inventory items to vendor products
+export const productMapping = pgTable("product_mapping", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  storeId: text("store_id").notNull(),
+  inventoryItemName: text("inventory_item_name").notNull(), // From your inventoryData table
+  vendorProductId: text("vendor_product_id").notNull(),
+  conversionFactor: decimal("conversion_factor", { precision: 10, scale: 4 }).default("1.0"), // e.g., 1 case = 10 lbs
+  preferredVendor: boolean("preferred_vendor").default(false), // If multiple vendors sell same item
+  costPerUnit: decimal("cost_per_unit", { precision: 10, scale: 4 }),
+  lastOrderQuantity: decimal("last_order_quantity", { precision: 10, scale: 2 }),
+  isActive: boolean("is_active").default(true),
+});
+
+// Ordering rules and AI parameters
+export const orderingRules = pgTable("ordering_rules", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  storeId: text("store_id").notNull(),
+  inventoryItemName: text("inventory_item_name").notNull(),
+  reorderPoint: decimal("reorder_point", { precision: 10, scale: 2 }).notNull(), // When to order
+  maxStock: decimal("max_stock", { precision: 10, scale: 2 }).notNull(), // Maximum to keep
+  orderQuantity: decimal("order_quantity", { precision: 10, scale: 2 }).notNull(), // Standard order amount
+  safetyStock: decimal("safety_stock", { precision: 10, scale: 2 }).notNull(), // Buffer stock
+  leadTimeDays: integer("lead_time_days").default(1),
+  orderFrequency: text("order_frequency").default("daily"), // 'daily', 'weekly', 'bi_weekly'
+  seasonalAdjustment: decimal("seasonal_adjustment", { precision: 5, scale: 2 }).default("1.0"),
+  autoOrderEnabled: boolean("auto_order_enabled").default(true),
+  lastReviewed: timestamp("last_reviewed").defaultNow(),
+});
+
+// Vendor orders placed by the system
+export const vendorOrders = pgTable("vendor_orders", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  storeId: text("store_id").notNull(),
+  vendorId: text("vendor_id").notNull(),
+  orderNumber: text("order_number").unique().notNull(), // Generated order number
+  vendorOrderId: text("vendor_order_id"), // Vendor's confirmation number
+  orderType: text("order_type").default("automatic"), // 'automatic', 'manual', 'emergency'
+  status: text("status").default("pending"), // 'pending', 'submitted', 'confirmed', 'delivered', 'cancelled'
+  totalAmount: decimal("total_amount", { precision: 10, scale: 2 }),
+  orderDate: timestamp("order_date").defaultNow(),
+  requestedDeliveryDate: timestamp("requested_delivery_date").notNull(),
+  actualDeliveryDate: timestamp("actual_delivery_date"),
+  aiGenerated: boolean("ai_generated").default(true),
+  triggerReason: text("trigger_reason"), // 'low_inventory', 'prep_forecast', 'manual_override'
+  orderData: jsonb("order_data"), // Full order details for vendor system
+  notes: text("notes"),
+});
+
+// Individual items in vendor orders
+export const vendorOrderItems = pgTable("vendor_order_items", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  orderId: text("order_id").notNull(),
+  vendorProductId: text("vendor_product_id").notNull(),
+  productName: text("product_name").notNull(),
+  quantityOrdered: decimal("quantity_ordered", { precision: 10, scale: 2 }).notNull(),
+  quantityReceived: decimal("quantity_received", { precision: 10, scale: 2 }),
+  unitPrice: decimal("unit_price", { precision: 10, scale: 4 }).notNull(),
+  totalPrice: decimal("total_price", { precision: 10, scale: 2 }).notNull(),
+  packSize: text("pack_size"),
+  status: text("status").default("ordered"), // 'ordered', 'delivered', 'partial', 'cancelled'
+});
+
+// AI ordering predictions and analytics
+export const orderingAnalytics = pgTable("ordering_analytics", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  storeId: text("store_id").notNull(),
+  date: timestamp("date").notNull(),
+  totalOrdersPlaced: integer("total_orders_placed").default(0),
+  totalOrderValue: decimal("total_order_value", { precision: 10, scale: 2 }).default("0.00"),
+  accuracyScore: decimal("accuracy_score", { precision: 5, scale: 2 }).default("100.00"), // How accurate were predictions
+  wasteReduction: decimal("waste_reduction", { precision: 5, scale: 2 }).default("0.00"), // % waste reduced
+  costSavings: decimal("cost_savings", { precision: 10, scale: 2 }).default("0.00"), // $ saved vs manual
+  managerTimesSaved: decimal("manager_hours_saved", { precision: 5, scale: 2 }).default("0.00"), // Hours saved
+  vendorPerformance: jsonb("vendor_performance"), // Delivery times, accuracy by vendor
+});
+
+// Vendor ordering insert schemas
+export const insertVendorSchema = createInsertSchema(vendors).omit({ id: true, createdAt: true });
+export const insertStoreVendorCredentialSchema = createInsertSchema(storeVendorCredentials).omit({ id: true });
+export const insertVendorProductSchema = createInsertSchema(vendorProducts).omit({ id: true, lastPriceUpdate: true });
+export const insertProductMappingSchema = createInsertSchema(productMapping).omit({ id: true });
+export const insertOrderingRuleSchema = createInsertSchema(orderingRules).omit({ id: true, lastReviewed: true });
+export const insertVendorOrderSchema = createInsertSchema(vendorOrders).omit({ id: true, orderDate: true });
+export const insertVendorOrderItemSchema = createInsertSchema(vendorOrderItems).omit({ id: true });
+export const insertOrderingAnalyticsSchema = createInsertSchema(orderingAnalytics).omit({ id: true });
+
+// Vendor ordering types
+export type Vendor = typeof vendors.$inferSelect;
+export type InsertVendor = z.infer<typeof insertVendorSchema>;
+export type StoreVendorCredential = typeof storeVendorCredentials.$inferSelect;
+export type InsertStoreVendorCredential = z.infer<typeof insertStoreVendorCredentialSchema>;
+export type VendorProduct = typeof vendorProducts.$inferSelect;
+export type InsertVendorProduct = z.infer<typeof insertVendorProductSchema>;
+export type ProductMapping = typeof productMapping.$inferSelect;
+export type InsertProductMapping = z.infer<typeof insertProductMappingSchema>;
+export type OrderingRule = typeof orderingRules.$inferSelect;
+export type InsertOrderingRule = z.infer<typeof insertOrderingRuleSchema>;
+export type VendorOrder = typeof vendorOrders.$inferSelect;
+export type InsertVendorOrder = z.infer<typeof insertVendorOrderSchema>;
+export type VendorOrderItem = typeof vendorOrderItems.$inferSelect;
+export type InsertVendorOrderItem = z.infer<typeof insertVendorOrderItemSchema>;
+export type OrderingAnalytics = typeof orderingAnalytics.$inferSelect;
+export type InsertOrderingAnalytics = z.infer<typeof insertOrderingAnalyticsSchema>;
