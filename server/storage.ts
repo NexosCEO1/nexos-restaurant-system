@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Store, type InsertStore, type SalesData, type InsertSalesData, type InventoryData, type InsertInventoryData, type PrepListItem, type InsertPrepListItem, type SyncOperation, type InsertSyncOperation, type AuditLog, type InsertAuditLog, type ValidationMetric, type InsertValidationMetric, type Employee, type InsertEmployee, type Shift, type InsertShift, type TimeOffRequest, type InsertTimeOffRequest, type ShiftSwapRequest, type InsertShiftSwapRequest, type LaborBudget, type InsertLaborBudget, type ComplianceRule, type InsertComplianceRule, type Vendor, type InsertVendor, type StoreVendorCredential, type InsertStoreVendorCredential, type VendorProduct, type InsertVendorProduct, type ProductMapping, type InsertProductMapping, type OrderingRule, type InsertOrderingRule, type VendorOrder, type InsertVendorOrder, type VendorOrderItem, type InsertVendorOrderItem, type OrderingAnalytics, type InsertOrderingAnalytics, users, stores, salesData, inventoryData, prepListItems, syncOperations, auditLogs, validationMetrics, employees, shifts, timeOffRequests, shiftSwapRequests, laborBudgets, complianceRules, vendors, storeVendorCredentials, vendorProducts, productMapping, orderingRules, vendorOrders, vendorOrderItems, orderingAnalytics } from "@shared/schema";
+import { type User, type InsertUser, type Store, type InsertStore, type SalesData, type InsertSalesData, type InventoryData, type InsertInventoryData, type PrepListItem, type InsertPrepListItem, type SyncOperation, type InsertSyncOperation, type AuditLog, type InsertAuditLog, type ValidationMetric, type InsertValidationMetric, type Employee, type InsertEmployee, type Shift, type InsertShift, type TimeOffRequest, type InsertTimeOffRequest, type ShiftSwapRequest, type InsertShiftSwapRequest, type LaborBudget, type InsertLaborBudget, type ComplianceRule, type InsertComplianceRule, type Vendor, type InsertVendor, type StoreVendorCredential, type InsertStoreVendorCredential, type VendorProduct, type InsertVendorProduct, type ProductMapping, type InsertProductMapping, type OrderingRule, type InsertOrderingRule, type VendorOrder, type InsertVendorOrder, type VendorOrderItem, type InsertVendorOrderItem, type OrderingAnalytics, type InsertOrderingAnalytics, type Subscription, type InsertSubscription, type BillingEvent, type InsertBillingEvent, users, stores, salesData, inventoryData, prepListItems, syncOperations, auditLogs, validationMetrics, employees, shifts, timeOffRequests, shiftSwapRequests, laborBudgets, complianceRules, vendors, storeVendorCredentials, vendorProducts, productMapping, orderingRules, vendorOrders, vendorOrderItems, orderingAnalytics, subscriptions, billingEvents } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, gte, lte } from "drizzle-orm";
 import { randomUUID } from "crypto";
@@ -105,6 +105,15 @@ export interface IStorage {
   createVendorOrderItem(item: InsertVendorOrderItem): Promise<VendorOrderItem>;
   
   createOrderingAnalytics(analytics: InsertOrderingAnalytics): Promise<OrderingAnalytics>;
+  
+  // Billing & Subscription methods
+  getSubscription(storeId: string): Promise<Subscription | undefined>;
+  createSubscription(subscription: InsertSubscription): Promise<Subscription>;
+  updateSubscriptionStripeInfo(id: string, stripeCustomerId: string, stripeSubscriptionId: string): Promise<void>;
+  updateSubscriptionStatus(id: string, status: string): Promise<void>;
+  
+  createBillingEvent(event: InsertBillingEvent): Promise<BillingEvent>;
+  getBillingEvents(subscriptionId: string): Promise<BillingEvent[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -759,6 +768,52 @@ export class DatabaseStorage implements IStorage {
     };
     const [createdAnalytics] = await db.insert(orderingAnalytics).values(analytics).returning();
     return createdAnalytics;
+  }
+
+  // Billing & Subscription methods implementation
+  async getSubscription(storeId: string): Promise<Subscription | undefined> {
+    const [subscription] = await db.select().from(subscriptions).where(eq(subscriptions.storeId, storeId));
+    return subscription || undefined;
+  }
+
+  async createSubscription(insertSubscription: InsertSubscription): Promise<Subscription> {
+    const id = randomUUID();
+    const subscription: Subscription = { 
+      ...insertSubscription, 
+      id,
+      startDate: new Date()
+    };
+    const [createdSubscription] = await db.insert(subscriptions).values(subscription).returning();
+    return createdSubscription;
+  }
+
+  async updateSubscriptionStripeInfo(id: string, stripeCustomerId: string, stripeSubscriptionId: string): Promise<void> {
+    await db
+      .update(subscriptions)
+      .set({ stripeCustomerId, stripeSubscriptionId })
+      .where(eq(subscriptions.id, id));
+  }
+
+  async updateSubscriptionStatus(id: string, status: string): Promise<void> {
+    await db
+      .update(subscriptions)
+      .set({ status })
+      .where(eq(subscriptions.id, id));
+  }
+
+  async createBillingEvent(insertEvent: InsertBillingEvent): Promise<BillingEvent> {
+    const id = randomUUID();
+    const event: BillingEvent = { 
+      ...insertEvent, 
+      id,
+      timestamp: new Date()
+    };
+    const [createdEvent] = await db.insert(billingEvents).values(event).returning();
+    return createdEvent;
+  }
+
+  async getBillingEvents(subscriptionId: string): Promise<BillingEvent[]> {
+    return await db.select().from(billingEvents).where(eq(billingEvents.subscriptionId, subscriptionId)).orderBy(desc(billingEvents.timestamp));
   }
 }
 

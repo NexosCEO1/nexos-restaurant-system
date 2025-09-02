@@ -352,6 +352,38 @@ export const insertVendorOrderSchema = createInsertSchema(vendorOrders).omit({ i
 export const insertVendorOrderItemSchema = createInsertSchema(vendorOrderItems).omit({ id: true });
 export const insertOrderingAnalyticsSchema = createInsertSchema(orderingAnalytics).omit({ id: true });
 
+// NEXOS Billing & Subscription Management
+export const subscriptions = pgTable("subscriptions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  storeId: text("store_id").notNull(),
+  tier: text("tier").notNull(), // 'essential', 'professional', 'advanced', 'enterprise'
+  pricePerLocation: decimal("price_per_location", { precision: 10, scale: 2 }).notNull(),
+  locationCount: integer("location_count").notNull().default(1),
+  monthlyAmount: decimal("monthly_amount", { precision: 10, scale: 2 }).notNull(),
+  stripeCustomerId: text("stripe_customer_id"),
+  stripeSubscriptionId: text("stripe_subscription_id"),
+  stripePaymentMethodId: text("stripe_payment_method_id"),
+  status: text("status").notNull().default("active"), // 'active', 'past_due', 'cancelled', 'incomplete'
+  startDate: timestamp("start_date").notNull().defaultNow(),
+  nextBillingDate: timestamp("next_billing_date").notNull(),
+  setupFee: decimal("setup_fee", { precision: 10, scale: 2 }).default("0.00"),
+  setupFeePaid: boolean("setup_fee_paid").default(false),
+});
+
+export const billingEvents = pgTable("billing_events", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  subscriptionId: text("subscription_id").notNull(),
+  eventType: text("event_type").notNull(), // 'payment_success', 'payment_failed', 'invoice_created', 'subscription_updated'
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  stripeEventId: text("stripe_event_id"),
+  metadata: jsonb("metadata"),
+  timestamp: timestamp("timestamp").defaultNow(),
+});
+
+// Billing insert schemas
+export const insertSubscriptionSchema = createInsertSchema(subscriptions).omit({ id: true, startDate: true });
+export const insertBillingEventSchema = createInsertSchema(billingEvents).omit({ id: true, timestamp: true });
+
 // Vendor ordering types
 export type Vendor = typeof vendors.$inferSelect;
 export type InsertVendor = z.infer<typeof insertVendorSchema>;
@@ -369,3 +401,9 @@ export type VendorOrderItem = typeof vendorOrderItems.$inferSelect;
 export type InsertVendorOrderItem = z.infer<typeof insertVendorOrderItemSchema>;
 export type OrderingAnalytics = typeof orderingAnalytics.$inferSelect;
 export type InsertOrderingAnalytics = z.infer<typeof insertOrderingAnalyticsSchema>;
+
+// Billing types
+export type Subscription = typeof subscriptions.$inferSelect;
+export type InsertSubscription = z.infer<typeof insertSubscriptionSchema>;
+export type BillingEvent = typeof billingEvents.$inferSelect;
+export type InsertBillingEvent = z.infer<typeof insertBillingEventSchema>;
