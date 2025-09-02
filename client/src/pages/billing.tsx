@@ -1,0 +1,452 @@
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { z } from "zod";
+import { loadStripe } from "@stripe/stripe-js";
+import { Elements, PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
+import { CreditCard, Building2, Users, DollarSign, CheckCircle, Loader2 } from "lucide-react";
+
+if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
+  throw new Error('Missing required Stripe key: VITE_STRIPE_PUBLIC_KEY');
+}
+
+const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
+
+const subscriptionSchema = z.object({
+  contactName: z.string().min(2, "Contact name must be at least 2 characters"),
+  contactEmail: z.string().email("Please enter a valid email address"),
+  tier: z.enum(["essential", "professional", "advanced", "enterprise"]),
+  locationCount: z.number().min(1, "Must have at least 1 location").max(500, "Maximum 500 locations"),
+  storeId: z.string().min(1, "Store ID is required")
+});
+
+type SubscriptionFormData = z.infer<typeof subscriptionSchema>;
+
+const PaymentForm = ({ subscriptionData, onSuccess }: { 
+  subscriptionData: SubscriptionFormData & { clientSecret: string };
+  onSuccess: () => void;
+}) => {
+  const stripe = useStripe();
+  const elements = useElements();
+  const { toast } = useToast();
+  const [isProcessing, setIsProcessing] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!stripe || !elements) {
+      return;
+    }
+
+    setIsProcessing(true);
+
+    const { error } = await stripe.confirmPayment({
+      elements,
+      confirmParams: {
+        return_url: `${window.location.origin}/subscription`,
+      },
+    });
+
+    if (error) {
+      toast({
+        title: "Payment Failed",
+        description: error.message,
+        variant: "destructive",
+      });
+    } else {
+      toast({
+        title: "NEXOS Subscription Activated!",
+        description: "Your automated restaurant operating system is now active.",
+      });
+      onSuccess();
+    }
+
+    setIsProcessing(false);
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <div className="p-4 bg-gray-800 rounded-lg">
+        <h3 className="text-white font-semibold mb-2">Payment Details</h3>
+        <PaymentElement />
+      </div>
+      
+      <Button 
+        type="submit" 
+        disabled={!stripe || isProcessing}
+        className="w-full bg-orange-600 hover:bg-orange-700 text-white"
+        data-testid="button-complete-payment"
+      >
+        {isProcessing ? (
+          <>
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            Processing Payment...
+          </>
+        ) : (
+          <>
+            <CreditCard className="mr-2 h-4 w-4" />
+            Activate NEXOS Subscription
+          </>
+        )}
+      </Button>
+    </form>
+  );
+};
+
+export default function Billing() {
+  const [currentStep, setCurrentStep] = useState<'form' | 'payment' | 'success'>('form');
+  const [subscriptionResponse, setSubscriptionResponse] = useState<any>(null);
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  const form = useForm<SubscriptionFormData>({
+    resolver: zodResolver(subscriptionSchema),
+    defaultValues: {
+      contactName: "",
+      contactEmail: "",
+      tier: "professional",
+      locationCount: 1,
+      storeId: "bbfd8b50-d1f8-4cd2-abac-cc736c229977"
+    }
+  });
+
+  const createSubscriptionMutation = useMutation({
+    mutationFn: async (data: SubscriptionFormData) => {
+      const response = await apiRequest("POST", "/api/billing/create-subscription", data);
+      return response.json();
+    },
+    onSuccess: (data) => {
+      setSubscriptionResponse(data);
+      setCurrentStep('payment');
+      toast({
+        title: "Subscription Created",
+        description: `Monthly billing: $${data.billing.monthlyAmount.toLocaleString()}`,
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error Creating Subscription",
+        description: error.message || "Failed to create subscription",
+        variant: "destructive",
+      });
+    }
+  });
+
+  const onSubmit = (data: SubscriptionFormData) => {
+    createSubscriptionMutation.mutate(data);
+  };
+
+  const handlePaymentSuccess = () => {
+    setCurrentStep('success');
+    queryClient.invalidateQueries({ queryKey: ['/api/billing/subscription'] });
+  };
+
+  if (currentStep === 'success') {
+    return (
+      <div className="min-h-screen bg-black text-white p-6">
+        <div className="max-w-2xl mx-auto">
+          <Card className="bg-gray-900 border-gray-800 text-center">
+            <CardHeader className="pb-4">
+              <div className="mx-auto w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mb-4">
+                <CheckCircle className="h-8 w-8 text-white" />
+              </div>
+              <CardTitle className="text-2xl text-white">NEXOS Activated!</CardTitle>
+              <CardDescription className="text-gray-400">
+                Your universal restaurant operating system is now running
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-gray-300">
+                Your restaurants are now connected to NEXOS and automated vendor ordering is active.
+                You'll start seeing 23.1% waste reduction and complete elimination of manual processes.
+              </p>
+              <Button 
+                onClick={() => window.location.href = '/subscription'} 
+                className="bg-orange-600 hover:bg-orange-700 text-white"
+                data-testid="button-view-subscription"
+              >
+                View Subscription Dashboard
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    );
+  }
+
+  if (currentStep === 'payment' && subscriptionResponse) {
+    return (
+      <div className="min-h-screen bg-black text-white p-6">
+        <div className="max-w-2xl mx-auto">
+          <Card className="bg-gray-900 border-gray-800">
+            <CardHeader>
+              <CardTitle className="text-white flex items-center gap-2">
+                <CreditCard className="h-5 w-5 text-orange-500" />
+                Complete Your NEXOS Subscription
+              </CardTitle>
+              <CardDescription className="text-gray-400">
+                Secure payment processing for your automated restaurant operating system
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              {/* Subscription Summary */}
+              <div className="bg-gray-800 p-4 rounded-lg mb-6">
+                <h3 className="text-white font-semibold mb-3">Subscription Summary</h3>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-gray-400">Plan:</span>
+                    <span className="text-white capitalize">{form.getValues('tier')}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-400">Locations:</span>
+                    <span className="text-white">{form.getValues('locationCount')}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-400">Monthly Total:</span>
+                    <span className="text-orange-500 font-semibold">
+                      ${subscriptionResponse.billing.monthlyAmount.toLocaleString()}/month
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-400">Setup Fee:</span>
+                    <span className="text-white">${subscriptionResponse.billing.setupFee.toLocaleString()}</span>
+                  </div>
+                </div>
+              </div>
+
+              <Elements 
+                stripe={stripePromise} 
+                options={{ 
+                  clientSecret: subscriptionResponse.clientSecret,
+                  appearance: {
+                    theme: 'night',
+                    variables: {
+                      colorPrimary: '#ea580c',
+                    }
+                  }
+                }}
+              >
+                <PaymentForm 
+                  subscriptionData={{ ...form.getValues(), clientSecret: subscriptionResponse.clientSecret }}
+                  onSuccess={handlePaymentSuccess}
+                />
+              </Elements>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-black text-white p-6">
+      <div className="max-w-2xl mx-auto">
+        <Card className="bg-gray-900 border-gray-800">
+          <CardHeader>
+            <CardTitle className="text-white flex items-center gap-2">
+              <Building2 className="h-5 w-5 text-orange-500" />
+              Start Your NEXOS Subscription
+            </CardTitle>
+            <CardDescription className="text-gray-400">
+              Transform your restaurant operations with AI-powered automation
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                
+                {/* Contact Information */}
+                <div className="grid gap-4 md:grid-cols-2">
+                  <FormField
+                    control={form.control}
+                    name="contactName"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-white">Contact Name</FormLabel>
+                        <FormControl>
+                          <Input 
+                            {...field} 
+                            placeholder="Your full name"
+                            className="bg-gray-800 border-gray-700 text-white"
+                            data-testid="input-contact-name"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  
+                  <FormField
+                    control={form.control}
+                    name="contactEmail"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-white">Email Address</FormLabel>
+                        <FormControl>
+                          <Input 
+                            {...field} 
+                            type="email"
+                            placeholder="contact@restaurant.com"
+                            className="bg-gray-800 border-gray-700 text-white"
+                            data-testid="input-contact-email"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* Subscription Configuration */}
+                <div className="grid gap-4 md:grid-cols-2">
+                  <FormField
+                    control={form.control}
+                    name="tier"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-white">NEXOS Tier</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value} data-testid="select-tier">
+                          <FormControl>
+                            <SelectTrigger className="bg-gray-800 border-gray-700 text-white">
+                              <SelectValue placeholder="Select your tier" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent className="bg-gray-800 border-gray-700">
+                            <SelectItem value="essential">Essential - $2,750/location</SelectItem>
+                            <SelectItem value="professional">Professional - $2,400/location</SelectItem>
+                            <SelectItem value="advanced">Advanced - $2,100/location</SelectItem>
+                            <SelectItem value="enterprise">Enterprise - $1,950/location</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  
+                  <FormField
+                    control={form.control}
+                    name="locationCount"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-white">Number of Locations</FormLabel>
+                        <FormControl>
+                          <Input 
+                            {...field} 
+                            type="number"
+                            min="1"
+                            max="500"
+                            onChange={(e) => field.onChange(parseInt(e.target.value) || 1)}
+                            className="bg-gray-800 border-gray-700 text-white"
+                            data-testid="input-location-count"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* Pricing Preview */}
+                {form.watch('tier') && form.watch('locationCount') && (
+                  <div className="bg-gray-800 p-4 rounded-lg">
+                    <h3 className="text-white font-semibold mb-3 flex items-center gap-2">
+                      <DollarSign className="h-4 w-4" />
+                      Pricing Summary
+                    </h3>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Plan:</span>
+                        <span className="text-white capitalize">{form.watch('tier')}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Locations:</span>
+                        <span className="text-white">{form.watch('locationCount')}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Per Location:</span>
+                        <span className="text-white">
+                          ${(() => {
+                            const tierPricing = { essential: 2750, professional: 2400, advanced: 2100, enterprise: 1950 };
+                            return tierPricing[form.watch('tier') as keyof typeof tierPricing]?.toLocaleString() || '2,400';
+                          })()}/month
+                        </span>
+                      </div>
+                      <div className="border-t border-gray-700 pt-2 flex justify-between text-lg">
+                        <span className="text-gray-300 font-semibold">Monthly Total:</span>
+                        <span className="text-orange-500 font-bold" data-testid="text-pricing-total">
+                          ${(() => {
+                            const tierPricing = { essential: 2750, professional: 2400, advanced: 2100, enterprise: 1950 };
+                            const pricePerLocation = tierPricing[form.watch('tier') as keyof typeof tierPricing] || 2400;
+                            return (pricePerLocation * form.watch('locationCount')).toLocaleString();
+                          })()}/month
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Features Included */}
+                <div className="bg-gray-800 p-4 rounded-lg">
+                  <h3 className="text-white font-semibold mb-3">What's Included</h3>
+                  <div className="grid gap-2 md:grid-cols-2 text-sm">
+                    <div className="flex items-center gap-2 text-green-400">
+                      <CheckCircle className="h-3 w-3" />
+                      <span>Universal POS Integration</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-green-400">
+                      <CheckCircle className="h-3 w-3" />
+                      <span>AI Vendor Ordering (96.3% accuracy)</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-green-400">
+                      <CheckCircle className="h-3 w-3" />
+                      <span>23.1% Waste Reduction</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-green-400">
+                      <CheckCircle className="h-3 w-3" />
+                      <span>Automated End-of-Day Operations</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-green-400">
+                      <CheckCircle className="h-3 w-3" />
+                      <span>Military-Grade Security</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-green-400">
+                      <CheckCircle className="h-3 w-3" />
+                      <span>24/7 System Monitoring</span>
+                    </div>
+                  </div>
+                </div>
+
+                <Button 
+                  type="submit" 
+                  disabled={createSubscriptionMutation.isPending}
+                  className="w-full bg-orange-600 hover:bg-orange-700 text-white"
+                  data-testid="button-create-subscription"
+                >
+                  {createSubscriptionMutation.isPending ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Creating Subscription...
+                    </>
+                  ) : (
+                    <>
+                      <Users className="mr-2 h-4 w-4" />
+                      Create NEXOS Subscription
+                    </>
+                  )}
+                </Button>
+              </form>
+            </Form>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}

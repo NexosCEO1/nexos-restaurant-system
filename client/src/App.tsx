@@ -7,6 +7,7 @@ import Dashboard from "@/pages/dashboard";
 import VendorManagement from "@/pages/vendor-management";
 import Pricing from "@/pages/pricing";
 import Subscription from "@/pages/subscription";
+import Billing from "@/pages/billing";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -16,6 +17,7 @@ function Router() {
       <Route path="/vendor-management" component={VendorManagement} />
       <Route path="/pricing" component={Pricing} />
       <Route path="/subscription" component={Subscription} />
+      <Route path="/billing" component={Billing} />
       <Route component={NotFound} />
     </Switch>
   );
