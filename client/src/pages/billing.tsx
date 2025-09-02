@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements, PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
@@ -108,6 +108,12 @@ export default function Billing() {
   const [subscriptionResponse, setSubscriptionResponse] = useState<any>(null);
   const { toast } = useToast();
   const queryClient = useQueryClient();
+
+  // Fetch existing subscription if any
+  const { data: subscription, isLoading: subscriptionLoading } = useQuery({
+    queryKey: ['/api/billing/subscription'],
+    retry: false,
+  });
 
   const form = useForm<SubscriptionFormData>({
     resolver: zodResolver(subscriptionSchema),
