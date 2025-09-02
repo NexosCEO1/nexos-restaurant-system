@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { storage } from "../storage";
 import { NEXOSNotificationService } from "../services/notificationService";
+import { encryptionService } from "../services/encryptionService";
 import { 
   insertImplementationRequestSchema,
   insertClientCredentialSchema,
@@ -119,8 +120,26 @@ router.post('/submit-credentials', async (req, res) => {
 
     console.log(`🔐 Credentials received for ${systemType} system`);
 
-    // TODO: Encrypt credentials using military-grade encryption
-    const encryptedCredentials = JSON.stringify(credentials); // Placeholder - add real encryption
+    // Validate and sanitize credentials with military-grade security
+    const validation = encryptionService.validateCredentials(credentials);
+    if (!validation.valid) {
+      console.log(`❌ Credential validation failed: ${validation.issues.join(', ')}`);
+      return res.status(400).json({ 
+        error: 'Credentials do not meet security requirements', 
+        issues: validation.issues 
+      });
+    }
+
+    // Sanitize all input fields
+    if (credentials.username) {
+      credentials.username = encryptionService.sanitizeInput(credentials.username);
+    }
+    if (credentials.apiKey) {
+      credentials.apiKey = encryptionService.sanitizeInput(credentials.apiKey);
+    }
+
+    // Encrypt credentials using military-grade AES-256-GCM encryption
+    const encryptedCredentials = encryptionService.encryptCredentials(JSON.stringify(credentials));
 
     // Store encrypted credentials
     const clientCredential = await storage.createClientCredential({

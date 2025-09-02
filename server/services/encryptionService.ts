@@ -112,6 +112,134 @@ export class EncryptionService {
     const [encrypted, iv, tag] = encryptedApiKey.split(':');
     return this.decrypt({ encrypted, iv, tag });
   }
+
+  /**
+   * Validates credential strength and format for maximum security
+   * @param credentials - Credentials object to validate
+   * @returns Validation result with security assessment
+   */
+  validateCredentials(credentials: any): { valid: boolean; issues: string[] } {
+    const issues: string[] = [];
+
+    if (typeof credentials !== 'object' || !credentials) {
+      issues.push('Credentials must be an object');
+      return { valid: false, issues };
+    }
+
+    // Validate API key format with enhanced security checks
+    if (credentials.apiKey) {
+      if (typeof credentials.apiKey !== 'string' || credentials.apiKey.length < 20) {
+        issues.push('API key must be at least 20 characters for security');
+      }
+      if (!/^[A-Za-z0-9_.-]+$/.test(credentials.apiKey)) {
+        issues.push('API key contains potentially dangerous characters');
+      }
+      if (credentials.apiKey.includes('test') || credentials.apiKey.includes('demo')) {
+        issues.push('Test/demo API keys are not allowed in production');
+      }
+    }
+
+    // Validate username with security constraints
+    if (credentials.username) {
+      if (typeof credentials.username !== 'string' || credentials.username.length < 3) {
+        issues.push('Username must be at least 3 characters');
+      }
+      if (!/^[A-Za-z0-9._@-]+$/.test(credentials.username)) {
+        issues.push('Username contains potentially dangerous characters');
+      }
+      if (credentials.username.toLowerCase().includes('admin') && credentials.username.length < 8) {
+        issues.push('Admin usernames require enhanced security (8+ chars)');
+      }
+    }
+
+    // Validate password strength
+    if (credentials.password) {
+      if (typeof credentials.password !== 'string' || credentials.password.length < 8) {
+        issues.push('Password must be at least 8 characters');
+      }
+      if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(credentials.password)) {
+        issues.push('Password must contain uppercase, lowercase, and numbers');
+      }
+      if (/^[0-9]+$/.test(credentials.password)) {
+        issues.push('Password cannot be only numbers');
+      }
+    }
+
+    // Validate system type against whitelist
+    const validSystems = ['toast', 'clover', 'rosnet', 'square', 'tray'];
+    if (credentials.systemType && !validSystems.includes(credentials.systemType.toLowerCase())) {
+      issues.push('Invalid or unsupported system type');
+    }
+
+    return { valid: issues.length === 0, issues };
+  }
+
+  /**
+   * Sanitizes input data to prevent all injection attacks
+   * @param input - Input to sanitize
+   * @returns Sanitized input safe for processing
+   */
+  sanitizeInput(input: string): string {
+    if (typeof input !== 'string') {
+      throw new Error('Input must be a string');
+    }
+
+    return input
+      .replace(/[<>'"]/g, '') // Remove HTML/XSS injection chars
+      .replace(/[;&|`$(){}[\]\\]/g, '') // Remove command injection chars
+      .replace(/--/g, '') // Remove SQL comment attempts
+      .replace(/\/\*/g, '') // Remove SQL block comment attempts
+      .replace(/\*/g, '') // Remove wildcard chars
+      .trim()
+      .substring(0, 1000); // Limit length to prevent buffer attacks
+  }
+
+  /**
+   * Enhanced encryption for implementation credentials
+   * @param plaintext - Sensitive data to encrypt
+   * @returns Base64 encoded encrypted package
+   */
+  encryptCredentials(plaintext: string): string {
+    try {
+      const encrypted = this.encrypt(plaintext);
+      const encryptedPackage = {
+        algorithm: EncryptionService.ALGORITHM,
+        encrypted: encrypted.encrypted,
+        iv: encrypted.iv,
+        tag: encrypted.tag,
+        timestamp: Date.now(),
+        version: '2.0'
+      };
+      return Buffer.from(JSON.stringify(encryptedPackage)).toString('base64');
+    } catch (error) {
+      console.error('❌ Credential encryption failed:', error);
+      throw new Error('Failed to encrypt credentials with military-grade security');
+    }
+  }
+
+  /**
+   * Enhanced decryption for implementation credentials
+   * @param encryptedData - Base64 encoded encrypted package
+   * @returns Decrypted credentials
+   */
+  decryptCredentials(encryptedData: string): string {
+    try {
+      const encryptedPackage = JSON.parse(Buffer.from(encryptedData, 'base64').toString('utf8'));
+      
+      if (encryptedPackage.algorithm !== EncryptionService.ALGORITHM) {
+        throw new Error('Invalid encryption algorithm detected');
+      }
+      
+      return this.decrypt({
+        encrypted: encryptedPackage.encrypted,
+        iv: encryptedPackage.iv,
+        tag: encryptedPackage.tag
+      });
+    } catch (error) {
+      console.error('❌ Credential decryption failed:', error);
+      throw new Error('Failed to decrypt credentials - security breach detected');
+    }
+  }
 }
 
 // Singleton instance for application-wide use

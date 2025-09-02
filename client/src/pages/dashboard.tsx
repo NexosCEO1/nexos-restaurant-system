@@ -3,6 +3,7 @@ import { Header } from "@/components/layout/Header";
 import { FeaturesShowcase } from "@/components/showcase/FeaturesShowcase";
 import { useDashboardData } from "@/hooks/useDashboardData";
 import { useWebSocket } from "@/hooks/useWebSocket";
+import Footer from "@/components/Footer";
 
 export default function Dashboard() {
   const { data: dashboardData, isLoading } = useDashboardData();
@@ -29,6 +30,8 @@ export default function Dashboard() {
         <div className="flex-1">
           <FeaturesShowcase />
         </div>
+        
+        <Footer />
       </main>
     </div>
   );

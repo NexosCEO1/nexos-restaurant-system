@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Calculator, TrendingUp, DollarSign, Building2, CheckCircle } from "lucide-react";
 import { calculateROI, calculateMonthlyPrice, formatCurrency, formatPercentage } from "@/utils/pricing";
+import Footer from "@/components/Footer";
 
 export default function Pricing() {
   const [locationCount, setLocationCount] = useState<number>(50);
@@ -198,6 +199,8 @@ export default function Pricing() {
           </Card>
         </div>
       </div>
+      
+      <Footer />
     </div>
   );
 }

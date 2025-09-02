@@ -14,6 +14,7 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { CreditCard, Building2, Users, DollarSign, CheckCircle, Loader2, Rocket, Calendar, Phone, Mail } from "lucide-react";
 import { Label } from "@/components/ui/label";
+import Footer from "@/components/Footer";
 
 if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
   throw new Error('Missing required Stripe key: VITE_STRIPE_PUBLIC_KEY');
@@ -484,6 +485,8 @@ export default function Billing() {
           <ImplementationRequestForm subscription={subscription as any} />
         </div>
       )}
+      
+      <Footer />
     </div>
   );
 };
