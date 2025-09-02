@@ -22,6 +22,7 @@ import { registerSecurityRoutes } from "./routes/securityRoutes";
 import { securityMonitoring } from "./services/securityMonitoringService";
 import billingRoutes from "./routes/billingRoutes";
 import implementationRoutes from "./routes/implementationRoutes";
+import agreementRoutes from "./routes/agreementRoutes";
 import { testRoutes } from "./routes/testRoutes";
 import { debugEmailRoutes } from "./routes/debugEmailRoutes";
 
@@ -491,6 +492,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Mount NEXOS automated billing routes
   app.use("/api/billing", billingRoutes);
   app.use("/api/implementation", implementationRoutes);
+  app.use("/api/agreements", agreementRoutes);
   app.use("/api", testRoutes);
   app.use("/api", debugEmailRoutes);
 

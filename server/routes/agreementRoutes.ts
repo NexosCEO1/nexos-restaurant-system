@@ -1,0 +1,118 @@
+import { Router } from "express";
+import { storage } from "../storage";
+import { generateServiceAgreement, type AgreementData } from "../agreements/serviceAgreement";
+import { insertServiceAgreementSchema } from "@shared/schema";
+
+const router = Router();
+
+// Generate and create service agreement for client
+router.post('/create', async (req, res) => {
+  try {
+    const { subscriptionId, clientName, contactEmail } = req.body;
+    
+    // Get subscription details for agreement generation
+    const subscription = await storage.getSubscriptionById(subscriptionId);
+    if (!subscription) {
+      return res.status(404).json({ error: 'Subscription not found' });
+    }
+
+    const agreementData: AgreementData = {
+      clientName,
+      locationCount: subscription.locationCount,
+      serviceTier: subscription.tier,
+      monthlyAmount: subscription.monthlyAmount,
+      billingDate: new Date(subscription.nextBillingDate).getDate().toString(),
+      contractDate: new Date().toLocaleDateString(),
+      storeId: subscription.storeId,
+      contactEmail
+    };
+
+    const agreementHtml = generateServiceAgreement(agreementData);
+    
+    // Create agreement record
+    const agreement = await storage.createServiceAgreement({
+      subscriptionId,
+      clientName,
+      contactEmail,
+      agreementHtml,
+      status: 'pending'
+    });
+
+    res.json({
+      success: true,
+      agreementId: agreement.id,
+      agreementHtml,
+      message: 'Service agreement generated and ready for signature'
+    });
+
+  } catch (error: any) {
+    console.error('❌ Error creating service agreement:', error);
+    res.status(500).json({ error: 'Failed to create agreement: ' + error.message });
+  }
+});
+
+// Sign service agreement
+router.post('/sign', async (req, res) => {
+  try {
+    const { subscriptionId, clientSignature, ipAddress, userAgent } = req.body;
+    
+    // Find pending agreement for this subscription
+    const agreement = await storage.getServiceAgreementBySubscription(subscriptionId);
+    if (!agreement) {
+      return res.status(404).json({ error: 'Service agreement not found' });
+    }
+
+    if (agreement.status === 'signed') {
+      return res.status(400).json({ error: 'Agreement already signed' });
+    }
+
+    // Update agreement with signature
+    const signedAgreement = await storage.signServiceAgreement(agreement.id, {
+      clientSignature,
+      clientSignedAt: new Date(),
+      ipAddress: ipAddress || req.ip || 'unknown',
+      userAgent: userAgent || req.get('User-Agent') || 'unknown',
+      status: 'signed'
+    });
+
+    console.log(`✅ Service agreement signed by ${clientSignature} for subscription ${subscriptionId}`);
+
+    res.json({
+      success: true,
+      agreementId: signedAgreement.id,
+      signedAt: signedAgreement.clientSignedAt,
+      message: 'Service agreement signed successfully. NEXOS integration authorized.'
+    });
+
+  } catch (error: any) {
+    console.error('❌ Error signing service agreement:', error);
+    res.status(500).json({ error: 'Failed to sign agreement: ' + error.message });
+  }
+});
+
+// Get agreement status
+router.get('/status', async (req, res) => {
+  try {
+    // For demo purposes, using default subscription
+    const subscriptionId = "8d68e60b-222d-4a76-859a-f39b42703b4e";
+    
+    const agreement = await storage.getServiceAgreementBySubscription(subscriptionId);
+    
+    if (!agreement) {
+      return res.json({ status: 'not_found', message: 'No service agreement found' });
+    }
+
+    res.json({
+      status: agreement.status,
+      clientSignedAt: agreement.clientSignedAt,
+      clientSignature: agreement.clientSignature,
+      message: agreement.status === 'signed' ? 'Service agreement completed' : 'Service agreement pending signature'
+    });
+
+  } catch (error: any) {
+    console.error('❌ Error getting agreement status:', error);
+    res.status(500).json({ error: 'Failed to get agreement status: ' + error.message });
+  }
+});
+
+export default router;

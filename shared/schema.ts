@@ -380,9 +380,26 @@ export const billingEvents = pgTable("billing_events", {
   timestamp: timestamp("timestamp").defaultNow(),
 });
 
+// Service agreements for legal compliance
+export const serviceAgreements = pgTable("service_agreements", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  subscriptionId: text("subscription_id").notNull(),
+  clientName: text("client_name").notNull(),
+  contactEmail: text("contact_email").notNull(),
+  agreementHtml: text("agreement_html").notNull(),
+  clientSignature: text("client_signature"), // Digital signature data
+  clientSignedAt: timestamp("client_signed_at"),
+  nexosSignedAt: timestamp("nexos_signed_at").defaultNow(),
+  status: text("status").notNull().default("pending"), // 'pending', 'signed', 'executed'
+  ipAddress: text("ip_address"),
+  userAgent: text("user_agent"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Billing insert schemas
 export const insertSubscriptionSchema = createInsertSchema(subscriptions).omit({ id: true, startDate: true });
 export const insertBillingEventSchema = createInsertSchema(billingEvents).omit({ id: true, timestamp: true });
+export const insertServiceAgreementSchema = createInsertSchema(serviceAgreements).omit({ id: true, createdAt: true, nexosSignedAt: true });
 
 // Vendor ordering types
 export type Vendor = typeof vendors.$inferSelect;
@@ -467,6 +484,8 @@ export type Subscription = typeof subscriptions.$inferSelect;
 export type InsertSubscription = z.infer<typeof insertSubscriptionSchema>;
 export type BillingEvent = typeof billingEvents.$inferSelect;
 export type InsertBillingEvent = z.infer<typeof insertBillingEventSchema>;
+export type ServiceAgreement = typeof serviceAgreements.$inferSelect;
+export type InsertServiceAgreement = z.infer<typeof insertServiceAgreementSchema>;
 
 // Implementation types
 export type ImplementationRequest = typeof implementationRequests.$inferSelect;

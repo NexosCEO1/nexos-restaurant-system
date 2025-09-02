@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Store, type InsertStore, type SalesData, type InsertSalesData, type InventoryData, type InsertInventoryData, type PrepListItem, type InsertPrepListItem, type SyncOperation, type InsertSyncOperation, type AuditLog, type InsertAuditLog, type ValidationMetric, type InsertValidationMetric, type Employee, type InsertEmployee, type Shift, type InsertShift, type TimeOffRequest, type InsertTimeOffRequest, type ShiftSwapRequest, type InsertShiftSwapRequest, type LaborBudget, type InsertLaborBudget, type ComplianceRule, type InsertComplianceRule, type Vendor, type InsertVendor, type StoreVendorCredential, type InsertStoreVendorCredential, type VendorProduct, type InsertVendorProduct, type ProductMapping, type InsertProductMapping, type OrderingRule, type InsertOrderingRule, type VendorOrder, type InsertVendorOrder, type VendorOrderItem, type InsertVendorOrderItem, type OrderingAnalytics, type InsertOrderingAnalytics, type Subscription, type InsertSubscription, type BillingEvent, type InsertBillingEvent, type ImplementationRequest, type InsertImplementationRequest, type ClientCredential, type InsertClientCredential, type ImplementationStep, type InsertImplementationStep, type ImplementationNotification, type InsertImplementationNotification, users, stores, salesData, inventoryData, prepListItems, syncOperations, auditLogs, validationMetrics, employees, shifts, timeOffRequests, shiftSwapRequests, laborBudgets, complianceRules, vendors, storeVendorCredentials, vendorProducts, productMapping, orderingRules, vendorOrders, vendorOrderItems, orderingAnalytics, subscriptions, billingEvents, implementationRequests, clientCredentials, implementationSteps, implementationNotifications } from "@shared/schema";
+import { type User, type InsertUser, type Store, type InsertStore, type SalesData, type InsertSalesData, type InventoryData, type InsertInventoryData, type PrepListItem, type InsertPrepListItem, type SyncOperation, type InsertSyncOperation, type AuditLog, type InsertAuditLog, type ValidationMetric, type InsertValidationMetric, type Employee, type InsertEmployee, type Shift, type InsertShift, type TimeOffRequest, type InsertTimeOffRequest, type ShiftSwapRequest, type InsertShiftSwapRequest, type LaborBudget, type InsertLaborBudget, type ComplianceRule, type InsertComplianceRule, type Vendor, type InsertVendor, type StoreVendorCredential, type InsertStoreVendorCredential, type VendorProduct, type InsertVendorProduct, type ProductMapping, type InsertProductMapping, type OrderingRule, type InsertOrderingRule, type VendorOrder, type InsertVendorOrder, type VendorOrderItem, type InsertVendorOrderItem, type OrderingAnalytics, type InsertOrderingAnalytics, type Subscription, type InsertSubscription, type BillingEvent, type InsertBillingEvent, type ServiceAgreement, type InsertServiceAgreement, type ImplementationRequest, type InsertImplementationRequest, type ClientCredential, type InsertClientCredential, type ImplementationStep, type InsertImplementationStep, type ImplementationNotification, type InsertImplementationNotification, users, stores, salesData, inventoryData, prepListItems, syncOperations, auditLogs, validationMetrics, employees, shifts, timeOffRequests, shiftSwapRequests, laborBudgets, complianceRules, vendors, storeVendorCredentials, vendorProducts, productMapping, orderingRules, vendorOrders, vendorOrderItems, orderingAnalytics, subscriptions, billingEvents, serviceAgreements, implementationRequests, clientCredentials, implementationSteps, implementationNotifications } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, gte, lte } from "drizzle-orm";
 import { randomUUID } from "crypto";
@@ -906,6 +906,39 @@ export class DatabaseStorage implements IStorage {
     };
     const [createdNotification] = await db.insert(implementationNotifications).values(notification).returning();
     return createdNotification;
+  }
+
+  // Service agreement methods
+  async createServiceAgreement(insertAgreement: InsertServiceAgreement): Promise<ServiceAgreement> {
+    const id = randomUUID();
+    const agreement: ServiceAgreement = { 
+      ...insertAgreement, 
+      id,
+      createdAt: new Date(),
+      nexosSignedAt: new Date()
+    };
+    const [createdAgreement] = await db.insert(serviceAgreements).values(agreement).returning();
+    return createdAgreement;
+  }
+
+  async getServiceAgreementBySubscription(subscriptionId: string): Promise<ServiceAgreement | undefined> {
+    const [agreement] = await db.select().from(serviceAgreements).where(eq(serviceAgreements.subscriptionId, subscriptionId));
+    return agreement || undefined;
+  }
+
+  async signServiceAgreement(agreementId: string, signatureData: {
+    clientSignature: string;
+    clientSignedAt: Date;
+    ipAddress: string;
+    userAgent: string;
+    status: string;
+  }): Promise<ServiceAgreement> {
+    const [updatedAgreement] = await db
+      .update(serviceAgreements)
+      .set(signatureData)
+      .where(eq(serviceAgreements.id, agreementId))
+      .returning();
+    return updatedAgreement;
   }
 }
 
