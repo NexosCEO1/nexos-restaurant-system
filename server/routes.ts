@@ -17,6 +17,8 @@ import creditCardRoutes from "./routes/creditCardRoutes";
 import endOfDayRoutes from "./routes/endOfDayRoutes";
 import { registerDailyReportRoutes } from "./routes/dailyReportRoutes";
 import { DailySalesReportService } from "./services/dailySalesReportService";
+import { registerSecurityRoutes } from "./routes/securityRoutes";
+import { securityMonitoring } from "./services/securityMonitoringService";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
@@ -498,6 +500,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Mount automated daily sales report routes
   registerDailyReportRoutes(app);
+  
+  // Mount security and encryption routes
+  registerSecurityRoutes(app);
 
   // Periodic broadcast of sync status
   setInterval(async () => {
