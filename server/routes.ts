@@ -8,12 +8,15 @@ import { validationService } from "./services/validationService";
 import { AISchedulingService } from "./services/schedulingService";
 
 const schedulingService = new AISchedulingService(storage);
+const dailyReportService = new DailySalesReportService();
 import { insertUserSchema, insertStoreSchema } from "@shared/schema";
 import cron from "node-cron";
 import vendorOrderingRoutes from "./routes/vendorOrderingRoutes";
 import { multiPOSRoutes } from "./routes/multiPOSRoutes";
 import creditCardRoutes from "./routes/creditCardRoutes";
 import endOfDayRoutes from "./routes/endOfDayRoutes";
+import { registerDailyReportRoutes } from "./routes/dailyReportRoutes";
+import { DailySalesReportService } from "./services/dailySalesReportService";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
@@ -97,6 +100,43 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
     } catch (error) {
       console.error('Prep list generation failed:', error);
+    }
+  });
+
+  // 🚀 Schedule automated daily sales report generation at 6:00 AM EST (11:00 AM UTC)
+  cron.schedule('0 11 * * *', async () => {
+    console.log('🤖 Generating automated daily sales reports...');
+    try {
+      const stores = await storage.getStores();
+      
+      for (const store of stores) {
+        // Determine POS system for each store
+        const posSystem = store.id.includes('tray') || store.id.includes('ihop') || store.id.includes('applebees') ? 'tray' : 'toast';
+        
+        // Generate and auto-post daily sales report
+        const reportData = await dailyReportService.processAutomatedDailyReport(store.id);
+        
+        broadcast({
+          type: 'daily_report_generated',
+          storeId: store.id,
+          posSystem,
+          reportData,
+          timestamp: new Date()
+        });
+        
+        console.log(`✅ Daily sales report completed for ${store.id} (${posSystem.toUpperCase()}) - $${reportData.totalSales.toFixed(2)}`);
+      }
+      
+      console.log('🎯 All automated daily sales reports completed successfully');
+      
+    } catch (error) {
+      console.error('❌ Automated daily sales report generation failed:', error);
+      broadcast({
+        type: 'daily_report_failed',
+        status: 'failed',
+        error: error instanceof Error ? error.message : 'Unknown error',
+        timestamp: new Date()
+      });
     }
   });
 
@@ -455,6 +495,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Mount end-of-day reconciliation routes
   app.use("/api/end-of-day", endOfDayRoutes);
+  
+  // Mount automated daily sales report routes
+  registerDailyReportRoutes(app);
 
   // Periodic broadcast of sync status
   setInterval(async () => {
