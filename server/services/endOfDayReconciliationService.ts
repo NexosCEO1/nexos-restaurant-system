@@ -1,4 +1,5 @@
 import { POSAdapterFactory, type UniversalEndOfDayData } from './adapters/basePOSAdapter';
+import { CreditCardBatchService } from './creditCardBatchService';
 import { storage } from "../storage";
 import type { InsertAuditLog } from "@shared/schema";
 
@@ -7,6 +8,11 @@ import type { InsertAuditLog } from "@shared/schema";
  * Auto-populates ALL totals from ANY POS system - only requires manual cash count
  */
 export class EndOfDayReconciliationService {
+  private creditCardBatchService: CreditCardBatchService;
+
+  constructor() {
+    this.creditCardBatchService = new CreditCardBatchService();
+  }
 
   /**
    * Get auto-populated reconciliation data - only cash needs manual entry
@@ -87,6 +93,36 @@ export class EndOfDayReconciliationService {
     
     if (completedReconciliation.requiresManagerApproval) {
       console.log(`⚠️  Large cash variance requires manager approval`);
+    }
+
+    // 🚀 AUTOMATIC CREDIT CARD BATCHING - Universal across all POS systems
+    console.log(`💳 Auto-batching credit card transactions...`);
+    try {
+      const batchResult = await this.creditCardBatchService.processBatch(storeId, posSystem);
+      
+      // Add batch information to reconciliation response
+      completedReconciliation.automaticBatch = {
+        batchId: batchResult.batchId,
+        totalAmount: batchResult.totalAmount,
+        transactionCount: batchResult.transactionCount,
+        status: batchResult.status,
+        processedAt: batchResult.processedAt,
+        settlementTime: batchResult.settlementTime
+      };
+
+      console.log(`✅ Credit card batch completed automatically`);
+      console.log(`💳 Batch ID: ${batchResult.batchId}`);
+      console.log(`💰 Batched Amount: $${batchResult.totalAmount.toFixed(2)}`);
+      console.log(`📦 Transactions: ${batchResult.transactionCount}`);
+      console.log(`⏰ Settlement: ${batchResult.settlementTime}`);
+
+    } catch (batchError: any) {
+      console.warn(`⚠️  Auto-batch failed, manual processing required:`, batchError.message);
+      completedReconciliation.automaticBatch = {
+        status: 'failed',
+        error: batchError.message,
+        requiresManualProcessing: true
+      };
     }
 
     return completedReconciliation;

@@ -11,7 +11,7 @@ export class CreditCardBatchService {
   /**
    * Universal credit card batch processing - works with ANY POS system
    */
-  async processBatch(storeId: string, posSystem?: string): Promise<boolean> {
+  async processBatch(storeId: string, posSystem?: string): Promise<any> {
     // Auto-detect POS system if not provided
     if (!posSystem) {
       posSystem = await this.detectPOSSystem(storeId);
@@ -35,7 +35,14 @@ export class CreditCardBatchService {
       
       if (pendingTransactions.length === 0) {
         console.log('✅ No pending credit card transactions to batch');
-        return true;
+        return {
+          batchId: `NO_TRANSACTIONS_${Date.now()}`,
+          totalAmount: 0,
+          transactionCount: 0,
+          status: 'completed',
+          processedAt: new Date(),
+          settlementTime: 'N/A - No transactions'
+        };
       }
 
       console.log(`📊 Processing ${pendingTransactions.length} pending credit card transactions`);
@@ -51,7 +58,7 @@ export class CreditCardBatchService {
       console.log(`🔢 Transactions processed: ${batchResult.transactionCount}`);
       console.log(`🎯 Settlement: ${batchResult.settlementTime}`);
 
-      return true;
+      return batchResult;
 
     } catch (error) {
       console.error(`❌ Universal credit card batch processing failed for ${storeId}:`, error);
@@ -66,7 +73,7 @@ export class CreditCardBatchService {
   /**
    * Process credit card batch for multiple stores (enterprise deployment)
    */
-  async processMultiStoreBatch(locations: Array<{ storeId: string; posSystem: string }>): Promise<boolean> {
+  async processMultiStoreBatch(locations: Array<{ storeId: string; posSystem: string }>): Promise<any> {
     console.log('🏢 Starting enterprise-wide credit card batch processing...');
     console.log(`📍 Processing ${locations.length} locations across Toast + TRAY POS systems`);
 
@@ -76,8 +83,13 @@ export class CreditCardBatchService {
 
     for (const location of locations) {
       try {
-        const success = await this.processBatch(location.storeId, location.posSystem);
-        results.push({ storeId: location.storeId, posSystem: location.posSystem, success });
+        const batchResult = await this.processBatch(location.storeId, location.posSystem);
+        results.push({ 
+          storeId: location.storeId, 
+          posSystem: location.posSystem, 
+          success: true, 
+          batchResult 
+        });
         
         // Get batch totals for reporting
         const batchInfo = await this.getBatchSummary(location.storeId);
