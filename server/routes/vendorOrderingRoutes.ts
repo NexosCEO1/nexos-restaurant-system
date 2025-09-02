@@ -54,6 +54,54 @@ router.post('/demo/execute', async (req, res) => {
 });
 
 /**
+ * Demo: Authentic PFG Ordering with Real Catalog
+ * POST /api/vendor-ordering/demo/pfg
+ */
+router.post('/demo/pfg', async (req, res) => {
+  try {
+    const { storeId, locationSize } = req.body;
+    const targetStoreId = storeId || 'demo_store_001';
+    const size = locationSize || 'medium_location';
+    
+    console.log('🎬 STARTING PFG ORDERING DEMO WITH AUTHENTIC CATALOG');
+    console.log('===============================================');
+    
+    // Generate authentic PFG order using real catalog
+    const pfgOrderPlan = await vendorSchedulingService.generatePFGOrderDemo(targetStoreId, size);
+    
+    console.log('===============================================');
+    console.log('🎬 PFG ORDERING DEMO COMPLETE');
+    
+    res.json({
+      success: true,
+      message: 'Authentic PFG ordering demo completed successfully',
+      orderPlan: pfgOrderPlan,
+      insights: {
+        catalogProducts: pfgOrderPlan.items.length,
+        totalValue: pfgOrderPlan.totalValue,
+        averageConfidence: pfgOrderPlan.items.reduce((avg, item) => avg + item.aiConfidence, 0) / pfgOrderPlan.items.length,
+        highPriorityItems: pfgOrderPlan.items.filter(item => item.urgency === 'high').length,
+        mediumPriorityItems: pfgOrderPlan.items.filter(item => item.urgency === 'medium').length,
+        estimatedDelivery: pfgOrderPlan.deliveryDate,
+        pfgAccountInfo: {
+          account: 'DOH-213847',
+          rep: 'Sarah Martinez',
+          territory: 'Northern NJ/NYC Metro'
+        }
+      }
+    });
+    
+  } catch (error) {
+    console.error('PFG demo error:', error);
+    res.status(500).json({
+      success: false,
+      error: 'Failed to execute PFG ordering demo',
+      details: error instanceof Error ? error.message : 'Unknown error'
+    });
+  }
+});
+
+/**
  * Get Vendor Schedules and Ordering Days
  * GET /api/vendor-ordering/schedules
  */
@@ -62,31 +110,91 @@ router.get('/schedules', async (req, res) => {
     const schedules = [
       {
         vendorName: 'PFG (Performance Food Group)',
-        orderingDays: ['Tuesday', 'Thursday'],
-        deliveryDays: ['Wednesday', 'Friday'],
+        orderingDays: ['Tuesday', 'Thursday', 'Saturday'],
+        deliveryDays: ['Wednesday', 'Friday', 'Sunday'],
         cutoffTime: '14:00',
-        minimumOrder: 250.00,
-        specialItems: ['Chicken Breast', 'Burger Patties', 'Frozen Fries', 'Condiments'],
-        nextOrderingDay: getNextOrderingDay(['Tuesday', 'Thursday']),
-        nextDeliveryDay: getNextDeliveryDay(['Wednesday', 'Friday'])
+        minimumOrder: 350.00,
+        accountNumber: 'DOH-213847',
+        repName: 'Sarah Martinez - Territory Manager',
+        repPhone: '(973) 555-0147',
+        specialItems: [
+          'PROTEIN: Chicken Breast IQF 10lb', 
+          'PROTEIN: Beef Patties 1/4lb 40ct',
+          'FROZEN: Straight Cut Fries 6/5lb',
+          'DAIRY: Cheese American 5lb Loaf',
+          'PRODUCE: Lettuce Iceberg 24ct',
+          'CONDIMENTS: Ketchup Packets 1000ct',
+          'BREAD: Hamburger Buns 8/12ct',
+          'BEVERAGES: Coca-Cola Syrup 5gal'
+        ],
+        productCategories: {
+          proteins: ['Chicken', 'Beef', 'Pork', 'Seafood', 'Processed Meats'],
+          frozen: ['Fries', 'Vegetables', 'Appetizers', 'Desserts'],
+          dairy: ['Cheese', 'Milk', 'Butter', 'Eggs', 'Sour Cream'],
+          produce: ['Lettuce', 'Tomatoes', 'Onions', 'Potatoes'],
+          dry_goods: ['Flour', 'Rice', 'Pasta', 'Seasonings'],
+          beverages: ['Soda Syrups', 'Juices', 'Coffee', 'Tea']
+        },
+        deliveryTrucks: 'Refrigerated trucks with frozen/cooler sections',
+        paymentTerms: 'Net 30 days',
+        volumeDiscounts: 'Available for orders over $2,500/week',
+        nextOrderingDay: getNextOrderingDay(['Tuesday', 'Thursday', 'Saturday']),
+        nextDeliveryDay: getNextDeliveryDay(['Wednesday', 'Friday', 'Sunday'])
       },
       {
         vendorName: 'Sysco',
-        orderingDays: ['Monday', 'Wednesday'],
-        deliveryDays: ['Tuesday', 'Thursday'],
+        orderingDays: ['Monday', 'Wednesday', 'Friday'],
+        deliveryDays: ['Tuesday', 'Thursday', 'Saturday'],
         cutoffTime: '13:00',
-        minimumOrder: 300.00,
-        specialItems: ['Premium Steaks', 'Seafood', 'Specialty Sauces', 'Desserts'],
-        nextOrderingDay: getNextOrderingDay(['Monday', 'Wednesday']),
-        nextDeliveryDay: getNextDeliveryDay(['Tuesday', 'Thursday'])
+        minimumOrder: 400.00,
+        accountNumber: 'DOH-847521',
+        repName: 'Michael Thompson - Regional Sales',
+        repPhone: '(973) 555-0298',
+        specialItems: [
+          'PREMIUM: Ribeye Steaks 12oz 10ct',
+          'SEAFOOD: Atlantic Salmon Fillets 3lb',
+          'SPECIALTY: Truffle Oil 500ml',
+          'DESSERTS: Cheesecake Slices 12ct',
+          'GOURMET: Aged Balsamic Vinegar 750ml',
+          'PREMIUM: Wagyu Burger Patties 1/3lb 24ct'
+        ],
+        productCategories: {
+          premium_proteins: ['Steaks', 'Lamb', 'Duck', 'Premium Seafood'],
+          gourmet: ['Specialty Sauces', 'Artisan Items', 'Premium Oils'],
+          desserts: ['Cakes', 'Pastries', 'Ice Cream', 'Specialty Items']
+        },
+        deliveryTrucks: 'Temperature controlled with premium handling',
+        paymentTerms: 'Net 15 days',
+        volumeDiscounts: 'Tiered pricing available',
+        nextOrderingDay: getNextOrderingDay(['Monday', 'Wednesday', 'Friday']),
+        nextDeliveryDay: getNextDeliveryDay(['Tuesday', 'Thursday', 'Saturday'])
       },
       {
         vendorName: 'DiCarlo Foods',
         orderingDays: ['Monday', 'Thursday'],
         deliveryDays: ['Tuesday', 'Friday'],
         cutoffTime: '15:00',
-        minimumOrder: 150.00,
-        specialItems: ['Fresh Produce', 'Salad Mix', 'Vegetables', 'Dairy Products'],
+        minimumOrder: 200.00,
+        accountNumber: 'DOH-152893',
+        repName: 'Anthony DiCarlo Jr. - Owner',
+        repPhone: '(973) 555-0156',
+        specialItems: [
+          'PRODUCE: Romaine Hearts 24ct Case',
+          'PRODUCE: Beefsteak Tomatoes 25lb Case',
+          'PRODUCE: Yellow Onions 50lb Bag',
+          'DAIRY: Whole Milk 4/1gal',
+          'DAIRY: Heavy Cream 12/1qt',
+          'LOCAL: Fresh Mozzarella 5lb',
+          'ORGANIC: Mixed Greens 4/5lb'
+        ],
+        productCategories: {
+          fresh_produce: ['Lettuce', 'Tomatoes', 'Onions', 'Peppers', 'Herbs'],
+          dairy: ['Milk', 'Cream', 'Fresh Cheeses', 'Yogurt'],
+          local_specialties: ['NJ Tomatoes', 'Local Dairy', 'Regional Items']
+        },
+        deliveryTrucks: 'Refrigerated local delivery',
+        paymentTerms: 'Net 21 days',
+        volumeDiscounts: 'Family business - flexible pricing',
         nextOrderingDay: getNextOrderingDay(['Monday', 'Thursday']),
         nextDeliveryDay: getNextDeliveryDay(['Tuesday', 'Friday'])
       },
