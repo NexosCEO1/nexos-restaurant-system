@@ -15,6 +15,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { CreditCard, Building2, Users, DollarSign, CheckCircle, Loader2, Rocket, Calendar, Phone, Mail } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import Footer from "@/components/Footer";
+import { getPricingTier, calculateMonthlyPrice } from "@/utils/pricing";
 
 if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
   throw new Error('Missing required Stripe key: VITE_STRIPE_PUBLIC_KEY');
@@ -25,7 +26,7 @@ const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
 const subscriptionSchema = z.object({
   contactName: z.string().min(2, "Contact name must be at least 2 characters"),
   contactEmail: z.string().email("Please enter a valid email address"),
-  tier: z.enum(["essential", "professional", "advanced", "enterprise"]),
+  tier: z.enum(["essential", "professional", "advanced", "elite", "enterprise"]),
   locationCount: z.number().min(1, "Must have at least 1 location").max(500, "Maximum 500 locations"),
   storeId: z.string().min(1, "Store ID is required")
 });
@@ -274,18 +275,22 @@ export default function Billing() {
     }
   });
 
-  // Auto-adjust tier based on location count
+  // Auto-adjust tier based on location count using original pricing structure
   const locationCount = form.watch('locationCount');
   useEffect(() => {
     if (locationCount) {
+      const pricingTier = getPricingTier(locationCount);
       let newTier: string;
-      if (locationCount >= 1 && locationCount <= 19) {
+      
+      if (pricingTier.name === "NEXOS Essential") {
         newTier = 'essential';
-      } else if (locationCount >= 20 && locationCount <= 49) {
+      } else if (pricingTier.name === "NEXOS Professional") {
         newTier = 'professional';
-      } else if (locationCount >= 50 && locationCount <= 99) {
+      } else if (pricingTier.name === "NEXOS Advanced") {
         newTier = 'advanced';
-      } else if (locationCount >= 100) {
+      } else if (pricingTier.name === "NEXOS Elite") {
+        newTier = 'elite';
+      } else if (pricingTier.name === "NEXOS Enterprise") {
         newTier = 'enterprise';
       } else {
         return; // Invalid location count, don't change tier
@@ -608,10 +613,11 @@ export default function Billing() {
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
-                            <SelectItem value="essential">Essential (1-19 locations) - $1,500/location/month</SelectItem>
-                            <SelectItem value="professional">Professional (20-49 locations) - $1,200/location/month</SelectItem>
-                            <SelectItem value="advanced">Advanced (50-99 locations) - $1,000/location/month</SelectItem>
-                            <SelectItem value="enterprise">Enterprise (100+ locations) - $800/location/month</SelectItem>
+                            <SelectItem value="essential">Essential (1-10 locations) - $2,750/location/month</SelectItem>
+                            <SelectItem value="professional">Professional (11-25 locations) - $2,400/location/month</SelectItem>
+                            <SelectItem value="advanced">Advanced (26-50 locations) - $2,100/location/month</SelectItem>
+                            <SelectItem value="elite">Elite (51-99 locations) - $1,950/location/month</SelectItem>
+                            <SelectItem value="enterprise">Enterprise (100+ locations) - $1,800/location/month</SelectItem>
                           </SelectContent>
                         </Select>
                         <FormMessage />

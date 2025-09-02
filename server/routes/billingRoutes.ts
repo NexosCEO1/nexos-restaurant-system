@@ -23,22 +23,24 @@ router.post('/create-subscription', async (req, res) => {
   try {
     const { storeId, tier, locationCount, contactEmail, contactName } = req.body;
     
-    // NEXOS pricing tiers (per location/month)
+    // NEXOS pricing tiers (per location/month) - Original structure
     const tierPricing = {
       'essential': 2750,
       'professional': 2400, 
       'advanced': 2100,
-      'enterprise': 1950
+      'elite': 1950,
+      'enterprise': 1800
     };
     
     const setupFees = {
       'essential': 500,
       'professional': 500,
       'advanced': 500,
+      'elite': 500,
       'enterprise': 500
     };
     
-    const pricePerLocation = tierPricing[tier as keyof typeof tierPricing] || 1950;
+    const pricePerLocation = tierPricing[tier as keyof typeof tierPricing] || 2750;
     const monthlyAmount = pricePerLocation * locationCount;
     const setupFee = setupFees[tier as keyof typeof setupFees] || 500;
     
