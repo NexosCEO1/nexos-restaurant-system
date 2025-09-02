@@ -21,21 +21,26 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
 // Create new NEXOS subscription for restaurant client
 router.post('/create-subscription', async (req, res) => {
   try {
-    const { storeId, tier, locationCount, contactEmail, contactName } = req.body;
+    const { storeId, tier, contactEmail, contactName } = req.body;
     
-    console.log(`💰 Creating NEXOS subscription for ${contactName} - ${locationCount} locations`);
-    
-    // NEXOS pricing tiers (per location/month)
-    const tierPricing = {
-      'essential': 2750,
-      'professional': 2400, 
-      'advanced': 2100,
-      'enterprise': 1950
+    // NEXOS enterprise tier structure - location ranges with minimum pricing
+    const tierConfig = {
+      'essential': { minLocations: 1, maxLocations: 19, pricePerLocation: 2750, setupFee: 500 },
+      'professional': { minLocations: 20, maxLocations: 49, pricePerLocation: 2400, setupFee: 750 },
+      'advanced': { minLocations: 50, maxLocations: 99, pricePerLocation: 2100, setupFee: 1000 },
+      'enterprise': { minLocations: 100, maxLocations: 500, pricePerLocation: 1950, setupFee: 1500 }
     };
     
-    const pricePerLocation = tierPricing[tier as keyof typeof tierPricing] || 2400;
-    const monthlyAmount = pricePerLocation * locationCount;
-    const setupFee = tier === 'essential' ? 500 : tier === 'professional' ? 750 : 1000;
+    const config = tierConfig[tier as keyof typeof tierConfig];
+    if (!config) {
+      return res.status(400).json({ error: 'Invalid service tier selected' });
+    }
+    
+    // Calculate minimum monthly amount for tier (based on minimum locations)
+    const monthlyAmount = config.pricePerLocation * config.minLocations;
+    const setupFee = config.setupFee;
+    
+    console.log(`💰 Creating NEXOS ${tier} service for ${contactName} - ${config.minLocations}-${config.maxLocations} locations range`);
     
     console.log(`💳 Monthly billing: $${monthlyAmount} for ${tier} tier`);
     
@@ -43,11 +48,11 @@ router.post('/create-subscription', async (req, res) => {
     const customer = await stripe.customers.create({
       email: contactEmail,
       name: contactName || `NEXOS Client - Store ${storeId}`,
-      description: `NEXOS ${tier} subscription - ${locationCount} locations`,
+      description: `NEXOS ${tier} enterprise service - ${config.minLocations}-${config.maxLocations} locations`,
       metadata: {
         storeId,
         tier,
-        locationCount: locationCount.toString(),
+        locationRange: `${config.minLocations}-${config.maxLocations}`,
         monthlyAmount: monthlyAmount.toString()
       }
     });
@@ -56,11 +61,11 @@ router.post('/create-subscription', async (req, res) => {
     
     // Create Stripe product for this subscription
     const product = await stripe.products.create({
-      name: `NEXOS ${tier.charAt(0).toUpperCase() + tier.slice(1)} - ${locationCount} Locations`,
-      description: `Universal AI-powered restaurant operating system for ${locationCount} locations`,
+      name: `NEXOS ${tier.charAt(0).toUpperCase() + tier.slice(1)} - ${config.minLocations}-${config.maxLocations} Locations`,
+      description: `Universal AI-powered restaurant operating system for ${config.minLocations}-${config.maxLocations} locations`,
       metadata: {
         tier,
-        locationCount: locationCount.toString()
+        locationRange: `${config.minLocations}-${config.maxLocations}`
       }
     });
     
@@ -74,7 +79,7 @@ router.post('/create-subscription', async (req, res) => {
       },
       metadata: {
         tier,
-        locationCount: locationCount.toString()
+        locationRange: `${config.minLocations}-${config.maxLocations}`
       }
     });
     
@@ -94,7 +99,7 @@ router.post('/create-subscription', async (req, res) => {
       metadata: {
         storeId,
         tier,
-        locationCount: locationCount.toString()
+        locationRange: `${config.minLocations}-${config.maxLocations}`
       }
     });
     
@@ -107,8 +112,8 @@ router.post('/create-subscription', async (req, res) => {
     const subscription = await storage.createSubscription({
       storeId,
       tier,
-      pricePerLocation: pricePerLocation.toString(),
-      locationCount,
+      pricePerLocation: config.pricePerLocation.toString(),
+      locationCount: config.minLocations,
       monthlyAmount: monthlyAmount.toString(),
       stripeCustomerId: customer.id,
       stripeSubscriptionId: stripeSubscription.id,
@@ -125,7 +130,7 @@ router.post('/create-subscription', async (req, res) => {
       stripeEventId: stripeSubscription.id,
       metadata: {
         tier,
-        locationCount,
+        locationCount: config.minLocations,
         setupFee
       }
     });
@@ -143,7 +148,7 @@ router.post('/create-subscription', async (req, res) => {
         stripeSubscriptionId: stripeSubscription.id
       },
       clientSecret: (stripeSubscription.latest_invoice as any)?.payment_intent?.client_secret,
-      message: `NEXOS subscription created: $${monthlyAmount}/month for ${locationCount} locations`
+      message: `NEXOS enterprise service created: $${monthlyAmount}/month for ${config.minLocations}-${config.maxLocations} locations`
     });
     
   } catch (error: any) {

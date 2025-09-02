@@ -24,7 +24,6 @@ const subscriptionSchema = z.object({
   contactName: z.string().min(2, "Contact name must be at least 2 characters"),
   contactEmail: z.string().email("Please enter a valid email address"),
   tier: z.enum(["essential", "professional", "advanced", "enterprise"]),
-  locationCount: z.number().min(1, "Must have at least 1 location").max(500, "Maximum 500 locations"),
   storeId: z.string().min(1, "Store ID is required")
 });
 
@@ -93,7 +92,7 @@ const PaymentForm = ({ subscriptionData, onSuccess }: {
         ) : (
           <>
             <CreditCard className="mr-2 h-4 w-4" />
-            Activate Enterprise Platform
+            Begin Enterprise Implementation
           </>
         )}
       </Button>
@@ -112,8 +111,7 @@ export default function Billing() {
     defaultValues: {
       contactName: "",
       contactEmail: "",
-      tier: "professional",
-      locationCount: 1,
+      tier: "enterprise",
       storeId: "bbfd8b50-d1f8-4cd2-abac-cc736c229977"
     }
   });
@@ -197,26 +195,36 @@ export default function Billing() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              {/* Subscription Summary */}
+              {/* Service Summary */}
               <div className="bg-muted p-4 rounded-lg mb-6">
                 <h3 className="text-card-foreground font-semibold mb-3">Enterprise Service Summary</h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Plan:</span>
+                    <span className="text-muted-foreground">Service Tier:</span>
                     <span className="text-card-foreground capitalize">{form.getValues('tier')}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Locations:</span>
-                    <span className="text-card-foreground">{form.getValues('locationCount')}</span>
+                    <span className="text-muted-foreground">Location Range:</span>
+                    <span className="text-card-foreground">
+                      {(() => {
+                        const tierRanges = { 
+                          essential: '1-19 locations', 
+                          professional: '20-49 locations', 
+                          advanced: '50-99 locations', 
+                          enterprise: '100+ locations' 
+                        };
+                        return tierRanges[form.getValues('tier') as keyof typeof tierRanges] || 'Select tier';
+                      })()}
+                    </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Monthly Total:</span>
+                    <span className="text-muted-foreground">Starting At:</span>
                     <span className="text-primary font-semibold">
                       ${subscriptionResponse.billing.monthlyAmount.toLocaleString()}/month
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Setup Fee:</span>
+                    <span className="text-muted-foreground">Implementation Fee:</span>
                     <span className="text-card-foreground">${subscriptionResponse.billing.setupFee.toLocaleString()}</span>
                   </div>
                 </div>
@@ -305,87 +313,75 @@ export default function Billing() {
                   />
                 </div>
 
-                {/* Subscription Configuration */}
-                <div className="grid gap-4 md:grid-cols-2">
-                  <FormField
-                    control={form.control}
-                    name="tier"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-card-foreground">Service Tier</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value} data-testid="select-tier">
-                          <FormControl>
-                            <SelectTrigger className="bg-muted border-gray-700 text-card-foreground">
-                              <SelectValue placeholder="Select service tier" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent className="bg-muted border-gray-700">
-                            <SelectItem value="essential">Essential - $2,750/location</SelectItem>
-                            <SelectItem value="professional">Professional - $2,400/location</SelectItem>
-                            <SelectItem value="advanced">Advanced - $2,100/location</SelectItem>
-                            <SelectItem value="enterprise">Enterprise - $1,950/location</SelectItem>
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <FormField
-                    control={form.control}
-                    name="locationCount"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-card-foreground">Number of Locations</FormLabel>
+                {/* Service Tier Selection */}
+                <FormField
+                  control={form.control}
+                  name="tier"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-card-foreground">Enterprise Service Tier</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value} data-testid="select-tier">
                         <FormControl>
-                          <Input 
-                            {...field} 
-                            type="number"
-                            min="1"
-                            max="500"
-                            onChange={(e) => field.onChange(parseInt(e.target.value) || 1)}
-                            className="bg-muted border-gray-700 text-card-foreground"
-                            data-testid="input-location-count"
-                          />
+                          <SelectTrigger className="bg-muted border-gray-700 text-card-foreground">
+                            <SelectValue placeholder="Select service tier" />
+                          </SelectTrigger>
                         </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
+                        <SelectContent className="bg-muted border-gray-700">
+                          <SelectItem value="essential">Essential - 1-19 locations ($2,750/location)</SelectItem>
+                          <SelectItem value="professional">Professional - 20-49 locations ($2,400/location)</SelectItem>
+                          <SelectItem value="advanced">Advanced - 50-99 locations ($2,100/location)</SelectItem>
+                          <SelectItem value="enterprise">Enterprise - 100+ locations ($1,950/location)</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
                 {/* Pricing Preview */}
-                {form.watch('tier') && form.watch('locationCount') && (
+                {form.watch('tier') && (
                   <div className="bg-muted p-4 rounded-lg">
                     <h3 className="text-card-foreground font-semibold mb-3 flex items-center gap-2">
                       <DollarSign className="h-4 w-4" />
-                      Pricing Summary
+                      Service Tier Details
                     </h3>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
-                        <span className="text-muted-foreground">Plan:</span>
+                        <span className="text-muted-foreground">Service Tier:</span>
                         <span className="text-card-foreground capitalize">{form.watch('tier')}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-muted-foreground">Locations:</span>
-                        <span className="text-card-foreground">{form.watch('locationCount')}</span>
+                        <span className="text-muted-foreground">Location Range:</span>
+                        <span className="text-card-foreground">
+                          {(() => {
+                            const tierRanges = { 
+                              essential: '1-19 locations', 
+                              professional: '20-49 locations', 
+                              advanced: '50-99 locations', 
+                              enterprise: '100+ locations' 
+                            };
+                            return tierRanges[form.watch('tier') as keyof typeof tierRanges] || 'Select tier';
+                          })()}
+                        </span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">Per Location:</span>
                         <span className="text-card-foreground">
                           ${(() => {
                             const tierPricing = { essential: 2750, professional: 2400, advanced: 2100, enterprise: 1950 };
-                            return tierPricing[form.watch('tier') as keyof typeof tierPricing]?.toLocaleString() || '2,400';
+                            return tierPricing[form.watch('tier') as keyof typeof tierPricing]?.toLocaleString() || '1,950';
                           })()}/month
                         </span>
                       </div>
                       <div className="border-t border-gray-700 pt-2 flex justify-between text-lg">
-                        <span className="text-muted-foreground font-semibold">Monthly Total:</span>
+                        <span className="text-muted-foreground font-semibold">Starting At:</span>
                         <span className="text-primary font-bold" data-testid="text-pricing-total">
                           ${(() => {
                             const tierPricing = { essential: 2750, professional: 2400, advanced: 2100, enterprise: 1950 };
-                            const pricePerLocation = tierPricing[form.watch('tier') as keyof typeof tierPricing] || 2400;
-                            return (pricePerLocation * form.watch('locationCount')).toLocaleString();
+                            const tierMinLocations = { essential: 1, professional: 20, advanced: 50, enterprise: 100 };
+                            const pricePerLocation = tierPricing[form.watch('tier') as keyof typeof tierPricing] || 1950;
+                            const minLocations = tierMinLocations[form.watch('tier') as keyof typeof tierMinLocations] || 100;
+                            return (pricePerLocation * minLocations).toLocaleString();
                           })()}/month
                         </span>
                       </div>
@@ -433,12 +429,12 @@ export default function Billing() {
                   {createSubscriptionMutation.isPending ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Creating Subscription...
+                      Setting Up Enterprise Service...
                     </>
                   ) : (
                     <>
                       <Users className="mr-2 h-4 w-4" />
-                      Create NEXOS Subscription
+                      Begin Enterprise Implementation
                     </>
                   )}
                 </Button>
