@@ -74,19 +74,19 @@ export default function Subscription() {
             <CardHeader>
               <CardTitle className="text-card-foreground flex items-center gap-2">
                 <AlertCircle className="h-5 w-5 text-destructive" />
-                No NEXOS Subscription
+                Enterprise Service Access Required
               </CardTitle>
               <CardDescription className="text-muted-foreground">
-                Set up your automated restaurant operating system subscription
+                Activate NEXOS enterprise platform for hospitality operations
               </CardDescription>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-4">
-                Your restaurant doesn't have an active NEXOS subscription yet. 
-                Contact our sales team to start automating your restaurant operations.
+                This location requires enterprise-level NEXOS platform access. 
+                Contact our hospitality technology specialists to activate full automation capabilities.
               </p>
               <Button className="bg-primary hover:bg-primary/90 text-primary-foreground" data-testid="button-contact-sales">
-                Contact Sales Team
+                Contact Enterprise Sales
               </Button>
             </CardContent>
           </Card>
@@ -109,10 +109,10 @@ export default function Subscription() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-3xl font-bold text-foreground" data-testid="text-subscription-title">
-              NEXOS Subscription
+              NEXOS Enterprise Platform
             </h1>
             <p className="text-muted-foreground">
-              Universal AI-powered restaurant operating system
+              AI-powered operating system for hospitality organizations
             </p>
           </div>
           <Badge 
@@ -134,36 +134,36 @@ export default function Subscription() {
                 <TrendingUp className="h-5 w-5 text-primary" />
                 {subscription.tier.charAt(0).toUpperCase() + subscription.tier.slice(1)} Plan
               </CardTitle>
-              <CardDescription className="text-gray-400">
-                Your current NEXOS service tier
+              <CardDescription className="text-muted-foreground">
+                Enterprise service tier and coverage
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex justify-between items-center">
-                <span className="text-gray-300 flex items-center gap-2">
+                <span className="text-muted-foreground flex items-center gap-2">
                   <MapPin className="h-4 w-4" />
                   Locations Covered
                 </span>
-                <span className="text-white font-semibold" data-testid="text-location-count">
+                <span className="text-card-foreground font-semibold" data-testid="text-location-count">
                   {subscription.locationCount}
                 </span>
               </div>
               
               <div className="flex justify-between items-center">
-                <span className="text-gray-300 flex items-center gap-2">
+                <span className="text-muted-foreground flex items-center gap-2">
                   <DollarSign className="h-4 w-4" />
                   Per Location
                 </span>
-                <span className="text-white font-semibold" data-testid="text-price-per-location">
+                <span className="text-card-foreground font-semibold" data-testid="text-price-per-location">
                   ${parseInt(subscription.pricePerLocation).toLocaleString()}/month
                 </span>
               </div>
               
-              <Separator className="bg-gray-700" />
+              <Separator className="bg-border" />
               
               <div className="flex justify-between items-center text-lg">
-                <span className="text-gray-300 font-semibold">Monthly Total</span>
-                <span className="text-orange-500 font-bold" data-testid="text-monthly-total">
+                <span className="text-muted-foreground font-semibold">Monthly Investment</span>
+                <span className="text-primary font-bold" data-testid="text-monthly-total">
                   ${monthlyAmount.toLocaleString()}/month
                 </span>
               </div>
@@ -171,62 +171,62 @@ export default function Subscription() {
           </Card>
 
           {/* Billing Information */}
-          <Card className="bg-gray-900 border-gray-800">
+          <Card className="bg-card border-border">
             <CardHeader>
-              <CardTitle className="text-white flex items-center gap-2">
-                <Calendar className="h-5 w-5 text-blue-500" />
-                Billing Information
+              <CardTitle className="text-card-foreground flex items-center gap-2">
+                <Calendar className="h-5 w-5 text-accent" />
+                Enterprise Billing
               </CardTitle>
-              <CardDescription className="text-gray-400">
-                Automated monthly payments
+              <CardDescription className="text-muted-foreground">
+                Automated enterprise service billing
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex justify-between items-center">
-                <span className="text-gray-300">Next Billing</span>
-                <span className="text-white font-semibold" data-testid="text-next-billing">
+                <span className="text-muted-foreground">Next Billing</span>
+                <span className="text-card-foreground font-semibold" data-testid="text-next-billing">
                   {nextBillingDate.toLocaleDateString()}
                 </span>
               </div>
               
               <div className="flex justify-between items-center">
-                <span className="text-gray-300">Setup Fee</span>
-                <span className="text-white font-semibold" data-testid="text-setup-fee">
+                <span className="text-muted-foreground">Implementation Fee</span>
+                <span className="text-card-foreground font-semibold" data-testid="text-setup-fee">
                   ${setupFee.toLocaleString()} {subscription.setupFeePaid ? "(Paid)" : "(Pending)"}
                 </span>
               </div>
               
               <div className="flex justify-between items-center">
-                <span className="text-gray-300">Started</span>
-                <span className="text-white font-semibold" data-testid="text-start-date">
+                <span className="text-muted-foreground">Service Start</span>
+                <span className="text-card-foreground font-semibold" data-testid="text-start-date">
                   {new Date(subscription.startDate).toLocaleDateString()}
                 </span>
               </div>
               
-              <Separator className="bg-gray-700" />
+              <Separator className="bg-border" />
               
-              <div className="flex items-center gap-2 text-green-400">
+              <div className="flex items-center gap-2 text-chart-2">
                 <CheckCircle className="h-4 w-4" />
-                <span className="text-sm">Automatic billing enabled</span>
+                <span className="text-sm">Enterprise billing active</span>
               </div>
             </CardContent>
           </Card>
         </div>
 
         {/* Billing History */}
-        <Card className="bg-gray-900 border-gray-800">
+        <Card className="bg-card border-border">
           <CardHeader>
-            <CardTitle className="text-white flex items-center gap-2">
-              <CreditCard className="h-5 w-5 text-green-500" />
-              Billing History
+            <CardTitle className="text-card-foreground flex items-center gap-2">
+              <CreditCard className="h-5 w-5 text-chart-2" />
+              Transaction History
             </CardTitle>
-            <CardDescription className="text-gray-400">
-              Recent payment and subscription events
+            <CardDescription className="text-muted-foreground">
+              Enterprise service billing transactions
             </CardDescription>
           </CardHeader>
           <CardContent>
             {billingHistory.length === 0 ? (
-              <p className="text-gray-400 text-center py-8">
+              <p className="text-muted-foreground text-center py-8">
                 No billing events yet
               </p>
             ) : (
@@ -234,34 +234,34 @@ export default function Subscription() {
                 {billingHistory.map((event) => (
                   <div 
                     key={event.id} 
-                    className="flex justify-between items-center p-3 bg-gray-800 rounded-lg"
+                    className="flex justify-between items-center p-3 bg-muted rounded-lg"
                     data-testid={`billing-event-${event.id}`}
                   >
                     <div className="flex items-center gap-3">
                       <div className={`h-2 w-2 rounded-full ${
-                        event.eventType === 'payment_success' ? 'bg-green-500' :
-                        event.eventType === 'payment_failed' ? 'bg-red-500' :
-                        'bg-blue-500'
+                        event.eventType === 'payment_success' ? 'bg-chart-2' :
+                        event.eventType === 'payment_failed' ? 'bg-destructive' :
+                        'bg-primary'
                       }`} />
                       <div>
-                        <p className="text-white font-medium">
+                        <p className="text-card-foreground font-medium">
                           {event.eventType === 'payment_success' ? 'Payment Received' :
                            event.eventType === 'payment_failed' ? 'Payment Failed' :
                            event.eventType === 'subscription_created' ? 'Subscription Created' :
                            event.eventType}
                         </p>
-                        <p className="text-gray-400 text-sm">
+                        <p className="text-muted-foreground text-sm">
                           {new Date(event.timestamp).toLocaleDateString()} at {new Date(event.timestamp).toLocaleTimeString()}
                         </p>
                       </div>
                     </div>
                     
                     <div className="text-right">
-                      <p className="text-white font-semibold">
+                      <p className="text-card-foreground font-semibold">
                         ${parseFloat(event.amount).toLocaleString()}
                       </p>
                       {event.metadata && (
-                        <p className="text-gray-400 text-sm">
+                        <p className="text-muted-foreground text-sm">
                           {event.metadata.tier && `${event.metadata.tier} tier`}
                         </p>
                       )}
@@ -277,58 +277,58 @@ export default function Subscription() {
         <div className="flex gap-4">
           <Button 
             variant="outline" 
-            className="border-gray-700 text-white hover:bg-gray-800"
+            className="border-border text-card-foreground hover:bg-muted"
             data-testid="button-download-invoices"
           >
             Download Invoices
           </Button>
           <Button 
             variant="outline" 
-            className="border-gray-700 text-white hover:bg-gray-800"
+            className="border-border text-card-foreground hover:bg-muted"
             data-testid="button-update-payment"
           >
             Update Payment Method
           </Button>
           <Button 
             variant="outline" 
-            className="border-red-600 text-red-400 hover:bg-red-900/20"
+            className="border-destructive text-destructive hover:bg-destructive/10"
             data-testid="button-cancel-subscription"
           >
-            Cancel Subscription
+            Cancel Service
           </Button>
         </div>
 
         {/* Features Included */}
-        <Card className="bg-gray-900 border-gray-800">
+        <Card className="bg-card border-border">
           <CardHeader>
-            <CardTitle className="text-white">Features Included</CardTitle>
-            <CardDescription className="text-gray-400">
-              Your NEXOS {subscription.tier} plan includes
+            <CardTitle className="text-card-foreground">Enterprise Features</CardTitle>
+            <CardDescription className="text-muted-foreground">
+              Your NEXOS {subscription.tier} enterprise platform includes
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid gap-3 md:grid-cols-2">
-              <div className="flex items-center gap-2 text-green-400">
+              <div className="flex items-center gap-2 text-chart-2">
                 <CheckCircle className="h-4 w-4" />
                 <span>Universal POS Integration</span>
               </div>
-              <div className="flex items-center gap-2 text-green-400">
+              <div className="flex items-center gap-2 text-chart-2">
                 <CheckCircle className="h-4 w-4" />
                 <span>AI-Powered Vendor Ordering</span>
               </div>
-              <div className="flex items-center gap-2 text-green-400">
+              <div className="flex items-center gap-2 text-chart-2">
                 <CheckCircle className="h-4 w-4" />
                 <span>Automated End-of-Day Operations</span>
               </div>
-              <div className="flex items-center gap-2 text-green-400">
+              <div className="flex items-center gap-2 text-chart-2">
                 <CheckCircle className="h-4 w-4" />
                 <span>Real-time Data Synchronization</span>
               </div>
-              <div className="flex items-center gap-2 text-green-400">
+              <div className="flex items-center gap-2 text-chart-2">
                 <CheckCircle className="h-4 w-4" />
                 <span>Military-Grade Security</span>
               </div>
-              <div className="flex items-center gap-2 text-green-400">
+              <div className="flex items-center gap-2 text-chart-2">
                 <CheckCircle className="h-4 w-4" />
                 <span>24/7 System Monitoring</span>
               </div>
