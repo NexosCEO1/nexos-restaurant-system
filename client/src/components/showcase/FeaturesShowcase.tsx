@@ -221,17 +221,16 @@ export function FeaturesShowcase() {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-3 lg:grid-cols-9 mb-8">
+        <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 mb-8 h-auto p-2">
           {Object.entries(features).map(([key, feature]) => (
             <TabsTrigger 
               key={key} 
               value={key}
-              className="flex flex-col items-center gap-1 p-3 text-xs"
+              className="flex flex-col items-center gap-2 p-4 text-xs min-h-[80px] whitespace-normal text-center"
               data-testid={`tab-${key}`}
             >
               {feature.icon}
-              <span className="hidden lg:block">{feature.title}</span>
-              <span className="lg:hidden">{feature.title.split(' ')[0]}</span>
+              <span className="text-[10px] md:text-xs leading-tight">{feature.title}</span>
             </TabsTrigger>
           ))}
         </TabsList>
