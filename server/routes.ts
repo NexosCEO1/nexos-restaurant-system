@@ -13,6 +13,7 @@ import cron from "node-cron";
 import vendorOrderingRoutes from "./routes/vendorOrderingRoutes";
 import { multiPOSRoutes } from "./routes/multiPOSRoutes";
 import creditCardRoutes from "./routes/creditCardRoutes";
+import endOfDayRoutes from "./routes/endOfDayRoutes";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
@@ -451,6 +452,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Mount credit card batch processing routes
   app.use("/api/credit-cards", creditCardRoutes);
+  
+  // Mount end-of-day reconciliation routes
+  app.use("/api/end-of-day", endOfDayRoutes);
 
   // Periodic broadcast of sync status
   setInterval(async () => {
