@@ -12,6 +12,7 @@ const dailyReportService = new DailySalesReportService();
 import { insertUserSchema, insertStoreSchema } from "@shared/schema";
 import cron from "node-cron";
 import vendorOrderingRoutes from "./routes/vendorOrderingRoutes";
+import vendorManagementRoutes from "./routes/vendorManagementRoutes";
 import { multiPOSRoutes } from "./routes/multiPOSRoutes";
 import creditCardRoutes from "./routes/creditCardRoutes";
 import endOfDayRoutes from "./routes/endOfDayRoutes";
@@ -488,6 +489,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Mount vendor ordering routes
   app.use("/api/vendor-ordering", vendorOrderingRoutes);
+  
+  // Mount vendor management routes (unlimited expansion)
+  app.use("/api/vendor-management", vendorManagementRoutes);
   
   // Mount multi-POS integration routes  
   app.use("/api/multi-pos", multiPOSRoutes);

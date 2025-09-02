@@ -102,152 +102,56 @@ router.post('/demo/pfg', async (req, res) => {
 });
 
 /**
- * Get Vendor Schedules and Ordering Days
+ * Get Vendor Schedules and Ordering Days - DYNAMIC (no hardcoded limit)
  * GET /api/vendor-ordering/schedules
  */
 router.get('/schedules', async (req, res) => {
   try {
-    const schedules = [
-      {
-        vendorName: 'PFG (Performance Food Group)',
-        orderingDays: ['Tuesday', 'Thursday', 'Saturday'],
-        deliveryDays: ['Wednesday', 'Friday', 'Sunday'],
-        cutoffTime: '14:00',
-        minimumOrder: 350.00,
-        accountNumber: 'DOH-213847',
-        repName: 'Sarah Martinez - Territory Manager',
-        repPhone: '(973) 555-0147',
-        specialItems: [
-          'PROTEIN: Chicken Breast IQF 10lb', 
-          'PROTEIN: Beef Patties 1/4lb 40ct',
-          'FROZEN: Straight Cut Fries 6/5lb',
-          'DAIRY: Cheese American 5lb Loaf',
-          'PRODUCE: Lettuce Iceberg 24ct',
-          'CONDIMENTS: Ketchup Packets 1000ct',
-          'BREAD: Hamburger Buns 8/12ct',
-          'BEVERAGES: Coca-Cola Syrup 5gal'
-        ],
-        productCategories: {
-          proteins: ['Chicken', 'Beef', 'Pork', 'Seafood', 'Processed Meats'],
-          frozen: ['Fries', 'Vegetables', 'Appetizers', 'Desserts'],
-          dairy: ['Cheese', 'Milk', 'Butter', 'Eggs', 'Sour Cream'],
-          produce: ['Lettuce', 'Tomatoes', 'Onions', 'Potatoes'],
-          dry_goods: ['Flour', 'Rice', 'Pasta', 'Seasonings'],
-          beverages: ['Soda Syrups', 'Juices', 'Coffee', 'Tea']
-        },
-        deliveryTrucks: 'Refrigerated trucks with frozen/cooler sections',
-        paymentTerms: 'Net 30 days',
-        volumeDiscounts: 'Available for orders over $2,500/week',
-        nextOrderingDay: getNextOrderingDay(['Tuesday', 'Thursday', 'Saturday']),
-        nextDeliveryDay: getNextDeliveryDay(['Wednesday', 'Friday', 'Sunday'])
-      },
-      {
-        vendorName: 'Sysco',
-        orderingDays: ['Monday', 'Wednesday', 'Friday'],
-        deliveryDays: ['Tuesday', 'Thursday', 'Saturday'],
-        cutoffTime: '13:00',
-        minimumOrder: 400.00,
-        accountNumber: 'DOH-847521',
-        repName: 'Michael Thompson - Regional Sales',
-        repPhone: '(973) 555-0298',
-        specialItems: [
-          'PREMIUM: Ribeye Steaks 12oz 10ct',
-          'SEAFOOD: Atlantic Salmon Fillets 3lb',
-          'SPECIALTY: Truffle Oil 500ml',
-          'DESSERTS: Cheesecake Slices 12ct',
-          'GOURMET: Aged Balsamic Vinegar 750ml',
-          'PREMIUM: Wagyu Burger Patties 1/3lb 24ct'
-        ],
-        productCategories: {
-          premium_proteins: ['Steaks', 'Lamb', 'Duck', 'Premium Seafood'],
-          gourmet: ['Specialty Sauces', 'Artisan Items', 'Premium Oils'],
-          desserts: ['Cakes', 'Pastries', 'Ice Cream', 'Specialty Items']
-        },
-        deliveryTrucks: 'Temperature controlled with premium handling',
-        paymentTerms: 'Net 15 days',
-        volumeDiscounts: 'Tiered pricing available',
-        nextOrderingDay: getNextOrderingDay(['Monday', 'Wednesday', 'Friday']),
-        nextDeliveryDay: getNextDeliveryDay(['Tuesday', 'Thursday', 'Saturday'])
-      },
-      {
-        vendorName: 'DiCarlo Foods',
-        orderingDays: ['Monday', 'Thursday'],
-        deliveryDays: ['Tuesday', 'Friday'],
-        cutoffTime: '15:00',
-        minimumOrder: 200.00,
-        accountNumber: 'DOH-152893',
-        repName: 'Anthony DiCarlo Jr. - Owner',
-        repPhone: '(973) 555-0156',
-        specialItems: [
-          'PRODUCE: Romaine Hearts 24ct Case',
-          'PRODUCE: Beefsteak Tomatoes 25lb Case',
-          'PRODUCE: Yellow Onions 50lb Bag',
-          'DAIRY: Whole Milk 4/1gal',
-          'DAIRY: Heavy Cream 12/1qt',
-          'LOCAL: Fresh Mozzarella 5lb',
-          'ORGANIC: Mixed Greens 4/5lb'
-        ],
-        productCategories: {
-          fresh_produce: ['Lettuce', 'Tomatoes', 'Onions', 'Peppers', 'Herbs'],
-          dairy: ['Milk', 'Cream', 'Fresh Cheeses', 'Yogurt'],
-          local_specialties: ['NJ Tomatoes', 'Local Dairy', 'Regional Items']
-        },
-        deliveryTrucks: 'Refrigerated local delivery',
-        paymentTerms: 'Net 21 days',
-        volumeDiscounts: 'Family business - flexible pricing',
-        nextOrderingDay: getNextOrderingDay(['Monday', 'Thursday']),
-        nextDeliveryDay: getNextDeliveryDay(['Tuesday', 'Friday'])
-      },
-      {
-        vendorName: 'Clare Rose',
-        orderingDays: ['Wednesday'],
-        deliveryDays: ['Thursday'],
-        cutoffTime: '12:00',
-        minimumOrder: 200.00,
-        specialItems: ['Artisan Breads', 'Gourmet Items', 'Specialty Cheeses'],
-        nextOrderingDay: getNextOrderingDay(['Wednesday']),
-        nextDeliveryDay: getNextDeliveryDay(['Thursday'])
-      },
-      {
-        vendorName: 'Manhattan Beer Distributors',
-        orderingDays: ['Friday'],
-        deliveryDays: ['Monday'],
-        cutoffTime: '16:00',
-        minimumOrder: 400.00,
-        specialItems: ['Craft Beer', 'Wine', 'Spirits', 'Bar Supplies'],
-        nextOrderingDay: getNextOrderingDay(['Friday']),
-        nextDeliveryDay: getNextDeliveryDay(['Monday'])
-      },
-      {
-        vendorName: "Pete's Fruit & Vegetables",
-        orderingDays: ['Sunday', 'Wednesday'],
-        deliveryDays: ['Monday', 'Thursday'],
-        cutoffTime: '18:00',
-        minimumOrder: 100.00,
-        specialItems: ['Organic Produce', 'Seasonal Fruits', 'Fresh Vegetables'],
-        nextOrderingDay: getNextOrderingDay(['Sunday', 'Wednesday']),
-        nextDeliveryDay: getNextDeliveryDay(['Monday', 'Thursday'])
-      },
-      {
-        vendorName: '495 Express Foods',
-        orderingDays: ['Tuesday', 'Friday'],
-        deliveryDays: ['Wednesday', 'Saturday'],
-        cutoffTime: '11:00',
-        minimumOrder: 175.00,
-        specialItems: ['Dry Goods', 'Paper Products', 'Cleaning Supplies'],
-        nextOrderingDay: getNextOrderingDay(['Tuesday', 'Friday']),
-        nextDeliveryDay: getNextDeliveryDay(['Wednesday', 'Saturday'])
-      }
-    ];
+    // Get ALL vendors from database - unlimited scalability
+    const vendors = await storage.getVendors();
+    
+    const schedules = vendors.map(vendor => {
+      const deliverySchedule = vendor.deliverySchedule as any || {};
+      const contactInfo = vendor.contactInfo as any || {};
+      const orderingDays = deliverySchedule.orderingDays || [];
+      const deliveryDays = deliverySchedule.deliveryDays || [];
+      
+      return {
+        vendorId: vendor.id,
+        vendorName: vendor.name,
+        vendorType: vendor.type,
+        orderingSystem: vendor.orderingSystem,
+        orderingDays,
+        deliveryDays,
+        cutoffTime: deliverySchedule.cutoffTime || '12:00',
+        minimumOrder: parseFloat(vendor.minimumOrder || '0'),
+        accountNumber: contactInfo.accountNumber,
+        repName: contactInfo.repName,
+        repPhone: contactInfo.repPhone,
+        apiEndpoint: vendor.apiEndpoint,
+        paymentTerms: contactInfo.paymentTerms || 'Net 30 days',
+        isActive: vendor.isActive,
+        nextOrderingDay: getNextOrderingDay(orderingDays),
+        nextDeliveryDay: getNextDeliveryDay(deliveryDays),
+        createdAt: vendor.createdAt
+      };
+    });
+    
+    console.log(`📋 Retrieved ${schedules.length} vendors from database (unlimited capacity)`);
     
     res.json({
       success: true,
       schedules,
+      totalVendors: schedules.length,
+      activeVendors: schedules.filter(s => s.isActive).length,
+      vendorTypes: [...new Set(schedules.map(s => s.vendorType))],
       currentDay: new Date().toLocaleDateString('en-US', { weekday: 'long' }),
-      currentTime: new Date().toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit' })
+      currentTime: new Date().toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit' }),
+      scalability: 'UNLIMITED_VENDOR_SUPPORT'
     });
     
   } catch (error) {
+    console.error('Error retrieving vendor schedules:', error);
     res.status(500).json({
       success: false,
       error: 'Failed to get vendor schedules'

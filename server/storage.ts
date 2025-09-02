@@ -111,6 +111,9 @@ export class DatabaseStorage implements IStorage {
   // Database storage implementation using Drizzle ORM
 
   async ensureInitialData() {
+    // Import vendor seeding service dynamically to avoid circular imports
+    const { vendorSeedingService } = await import("./services/vendorSeedingService");
+    
     // Ensure we have at least one store for initial setup
     const existingStores = await db.select().from(stores).limit(1);
     if (existingStores.length === 0) {
@@ -122,16 +125,25 @@ export class DatabaseStorage implements IStorage {
         status: "active"
       };
       await db.insert(stores).values(store);
-
+      console.log("✅ Initial store created");
+    }
+    
+    // Seed vendors for unlimited expansion if needed
+    await vendorSeedingService.seedVendorsIfNeeded();
+    
+    // Ensure we have at least one user for initial setup
+    const existingUsers = await db.select().from(users).limit(1);
+    if (existingUsers.length === 0) {
       const userId = randomUUID();
       const user: User = {
         id: userId,
         username: "manager",
         password: "password",
         role: "manager",
-        storeId: storeId
+        storeId: "bbfd8b50-d1f8-4cd2-abac-cc736c229977"
       };
       await db.insert(users).values(user);
+      console.log("✅ Initial user created");
     }
   }
 
