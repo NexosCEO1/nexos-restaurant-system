@@ -52,6 +52,29 @@ export interface UniversalLaborData {
   department?: string;
 }
 
+export interface UniversalEndOfDayData {
+  storeId: string;
+  businessDate: string;
+  totalSales: number;
+  transactionCount: number;
+  averageTicket: number;
+  paymentBreakdown: {
+    creditCard: number;
+    debitCard: number;
+    cash: number;
+    giftCard: number;
+    other: number;
+  };
+  cardTypeBreakdown: {
+    [cardType: string]: { count: number; total: number };
+  };
+  taxTotal: number;
+  tipTotal: number;
+  discountTotal: number;
+  refundTotal: number;
+  voidTotal: number;
+}
+
 export abstract class BasePOSAdapter {
   protected apiKey: string;
   protected baseUrl: string;
@@ -68,6 +91,13 @@ export abstract class BasePOSAdapter {
   abstract getInventoryData(storeId: string): Promise<UniversalInventoryData[]>;
   abstract getLaborData(storeId: string, date: Date): Promise<UniversalLaborData[]>;
   abstract getMenuItems(storeId: string): Promise<any[]>;
+  
+  // Universal end-of-day reconciliation data (implemented by all POS systems)
+  async getEndOfDayData(storeId: string, date: Date): Promise<UniversalEndOfDayData> {
+    // Default implementation using sales data - POS systems can override for more detailed data
+    const salesData = await this.getSalesData(storeId, date);
+    return this.transformSalesToEndOfDay(salesData, storeId, date);
+  }
   
   // Universal credit card batch processing (optional - implemented by POS systems that support it)
   async processCreditCardBatch?(storeId: string, transactions: any[]): Promise<any> {
@@ -119,6 +149,79 @@ export abstract class BasePOSAdapter {
     return 0;
   }
 
+  // Transform sales data to end-of-day format (universal across all POS systems)
+  protected transformSalesToEndOfDay(salesData: UniversalSalesData[], storeId: string, date: Date): UniversalEndOfDayData {
+    let totalSales = 0;
+    let transactionCount = salesData.length;
+    let taxTotal = 0;
+    let tipTotal = 0;
+    let discountTotal = 0;
+    let refundTotal = 0;
+    let voidTotal = 0;
+
+    const paymentBreakdown = {
+      creditCard: 0,
+      debitCard: 0,
+      cash: 0,
+      giftCard: 0,
+      other: 0
+    };
+
+    const cardTypeBreakdown: { [cardType: string]: { count: number; total: number } } = {};
+
+    salesData.forEach(sale => {
+      totalSales += sale.totalAmount;
+      taxTotal += sale.taxes || 0;
+      tipTotal += sale.tips || 0;
+      discountTotal += sale.discounts || 0;
+
+      // Categorize payment methods
+      const paymentMethod = sale.paymentMethod?.toLowerCase() || '';
+      
+      if (paymentMethod.includes('credit') || 
+          ['visa', 'mastercard', 'amex', 'discover'].some(card => paymentMethod.includes(card))) {
+        paymentBreakdown.creditCard += sale.totalAmount;
+        
+        // Track specific card types
+        let cardType = 'Other';
+        if (paymentMethod.includes('visa')) cardType = 'Visa';
+        else if (paymentMethod.includes('master')) cardType = 'Mastercard';
+        else if (paymentMethod.includes('amex') || paymentMethod.includes('american')) cardType = 'American Express';
+        else if (paymentMethod.includes('discover')) cardType = 'Discover';
+        
+        if (!cardTypeBreakdown[cardType]) {
+          cardTypeBreakdown[cardType] = { count: 0, total: 0 };
+        }
+        cardTypeBreakdown[cardType].count++;
+        cardTypeBreakdown[cardType].total += sale.totalAmount;
+        
+      } else if (paymentMethod.includes('debit')) {
+        paymentBreakdown.debitCard += sale.totalAmount;
+      } else if (paymentMethod.includes('cash')) {
+        paymentBreakdown.cash += sale.totalAmount;
+      } else if (paymentMethod.includes('gift')) {
+        paymentBreakdown.giftCard += sale.totalAmount;
+      } else {
+        paymentBreakdown.other += sale.totalAmount;
+      }
+    });
+
+    return {
+      storeId,
+      businessDate: date.toISOString().split('T')[0],
+      totalSales,
+      transactionCount,
+      averageTicket: transactionCount > 0 ? totalSales / transactionCount : 0,
+      paymentBreakdown,
+      cardTypeBreakdown,
+      taxTotal,
+      tipTotal,
+      discountTotal,
+      refundTotal,
+      voidTotal
+    };
+  }
+
   // Standard health check for all POS systems
   async healthCheck(): Promise<{ status: string; accuracy: number; lastSync: Date }> {
     try {
@@ -151,7 +254,7 @@ export class POSAdapterFactory {
     if (!AdapterClass) {
       throw new Error(`POS adapter not found for: ${posSystemName}`);
     }
-    return new AdapterClass(posSystemName);
+    return new (AdapterClass as any)();
   }
 
   static getSupportedSystems(): string[] {

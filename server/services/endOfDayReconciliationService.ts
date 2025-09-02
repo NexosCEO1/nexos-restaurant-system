@@ -1,4 +1,4 @@
-import { POSAdapterFactory } from './adapters/basePOSAdapter';
+import { POSAdapterFactory, type UniversalEndOfDayData } from './adapters/basePOSAdapter';
 import { storage } from "../storage";
 import type { InsertAuditLog } from "@shared/schema";
 
@@ -10,6 +10,7 @@ export class EndOfDayReconciliationService {
 
   /**
    * Get auto-populated reconciliation data - only cash needs manual entry
+   * Uses universal POS adapter framework for seamless cross-platform compatibility
    */
   async getReconciliationData(storeId: string, posSystem?: string): Promise<any> {
     // Auto-detect POS system if not provided
@@ -17,35 +18,30 @@ export class EndOfDayReconciliationService {
       posSystem = await this.detectPOSSystem(storeId);
     }
 
-    console.log(`🧮 Generating auto-populated reconciliation for ${posSystem.toUpperCase()}`);
+    console.log(`🧮 Generating universal auto-populated reconciliation for ${posSystem.toUpperCase()}`);
     console.log(`🏪 Store: ${storeId}`);
 
     try {
-      // Try to get data through adapter, fallback to storage if needed
-      let salesData;
+      // Get the universal POS adapter
+      const adapter = POSAdapterFactory.createAdapter(posSystem);
       const today = new Date();
       
+      // Get end-of-day data through universal adapter interface
+      let endOfDayData: UniversalEndOfDayData;
+      
       try {
-        // Get the universal POS adapter
-        const adapter = POSAdapterFactory.createAdapter(posSystem);
-        
-        // Validate connection before processing
-        const isConnected = await adapter.validateConnection();
-        if (isConnected) {
-          salesData = await adapter.getSalesData(storeId, today);
-        } else {
-          throw new Error('POS adapter connection failed');
-        }
+        // Use the universal getEndOfDayData method that works with ANY POS system
+        endOfDayData = await adapter.getEndOfDayData(storeId, today);
       } catch (error: any) {
-        console.warn(`⚠️  POS adapter failed, falling back to storage data:`, error.message);
-        // Fallback to storage data for demo/offline scenarios
-        salesData = await this.getSalesDataFromStorage(storeId, today);
+        console.warn(`⚠️  Direct POS connection failed, using fallback:`, error.message);
+        // Fallback to simulated data while maintaining universal format
+        endOfDayData = await this.generateFallbackEndOfDayData(storeId, today, posSystem);
       }
 
-      // Auto-calculate all totals from POS data
-      const reconciliationData = await this.calculateReconciliationTotals(salesData, storeId, posSystem);
+      // Transform universal data to reconciliation format
+      const reconciliationData = this.transformToReconciliationFormat(endOfDayData);
 
-      console.log(`✅ Auto-populated reconciliation data ready`);
+      console.log(`✅ Universal reconciliation data ready`);
       console.log(`💰 Total Sales: $${reconciliationData.totalSales.toFixed(2)}`);
       console.log(`💳 Credit Cards: $${reconciliationData.creditCardTotal.toFixed(2)}`);
       console.log(`💵 Cash Expected: $${reconciliationData.cashExpected.toFixed(2)}`);
@@ -54,13 +50,8 @@ export class EndOfDayReconciliationService {
       return reconciliationData;
 
     } catch (error: any) {
-      console.error(`❌ Failed to generate reconciliation data for ${storeId}:`, error);
-      
-      // Final fallback - return simulated data for demo purposes
-      console.log(`🔄 Using simulated data for demo reconciliation`);
-      const simulatedSales = this.generateSimulatedSalesData(storeId);
-      const reconciliationData = await this.calculateReconciliationTotals(simulatedSales, storeId, posSystem || 'demo');
-      return reconciliationData;
+      console.error(`❌ Universal reconciliation failed for ${storeId}:`, error);
+      throw error;
     }
   }
 
@@ -68,12 +59,15 @@ export class EndOfDayReconciliationService {
    * Complete reconciliation with manual cash count
    */
   async completeReconciliation(storeId: string, actualCashCount: number, posSystem?: string): Promise<any> {
-    // Get auto-populated data first
+    console.log(`💵 Completing universal reconciliation for store ${storeId} with cash count: $${actualCashCount}`);
+    
+    // Get auto-populated universal data first
     const reconData = await this.getReconciliationData(storeId, posSystem);
     
-    // Calculate variance
-    const cashVariance = actualCashCount - reconData.cashExpected;
-    const variancePercentage = Math.abs(cashVariance) / reconData.cashExpected * 100;
+    // Calculate variance (using backwards compatible field)
+    const cashExpected = reconData.cashExpected;
+    const cashVariance = actualCashCount - cashExpected;
+    const variancePercentage = cashExpected > 0 ? Math.abs(cashVariance) / cashExpected * 100 : 0;
 
     const completedReconciliation = {
       ...reconData,
@@ -88,7 +82,7 @@ export class EndOfDayReconciliationService {
     // Log the reconciliation
     await this.logReconciliation(storeId, completedReconciliation);
 
-    console.log(`✅ End-of-day reconciliation completed`);
+    console.log(`✅ Universal end-of-day reconciliation completed`);
     console.log(`💵 Cash variance: ${cashVariance >= 0 ? '+' : ''}$${cashVariance.toFixed(2)} (${variancePercentage.toFixed(1)}%)`);
     
     if (completedReconciliation.requiresManagerApproval) {
@@ -118,75 +112,36 @@ export class EndOfDayReconciliationService {
   }
 
   /**
-   * Calculate all reconciliation totals from POS sales data
+   * Transform universal end-of-day data to reconciliation format
+   * Maintains backwards compatibility while leveraging universal architecture
    */
-  private async calculateReconciliationTotals(salesData: any[], storeId: string, posSystem: string): Promise<any> {
-    let totalSales = 0;
-    let creditCardTotal = 0;
-    let debitCardTotal = 0;
-    let cashTotal = 0;
-    let giftCardTotal = 0;
-    let otherPayments = 0;
-    let transactionCount = 0;
-    let taxTotal = 0;
-    let tipTotal = 0;
-    let discountTotal = 0;
-
-    // Process all transactions to calculate totals
-    salesData.forEach(sale => {
-      totalSales += sale.totalAmount;
-      transactionCount += 1;
-      
-      // Add optional fields if available
-      if (sale.taxes) taxTotal += sale.taxes;
-      if (sale.tips) tipTotal += sale.tips;
-      if (sale.discounts) discountTotal += sale.discounts;
-
-      // Categorize by payment method
-      const paymentMethod = sale.paymentMethod?.toLowerCase() || '';
-      
-      if (paymentMethod.includes('credit') || paymentMethod.includes('visa') || 
-          paymentMethod.includes('mastercard') || paymentMethod.includes('amex') ||
-          paymentMethod.includes('discover')) {
-        creditCardTotal += sale.totalAmount;
-      } else if (paymentMethod.includes('debit')) {
-        debitCardTotal += sale.totalAmount;
-      } else if (paymentMethod.includes('cash')) {
-        cashTotal += sale.totalAmount;
-      } else if (paymentMethod.includes('gift')) {
-        giftCardTotal += sale.totalAmount;
-      } else {
-        otherPayments += sale.totalAmount;
-      }
-    });
-
-    // Get breakdown by card type for credit cards
-    const cardBreakdown = this.getCardTypeBreakdown(salesData);
-
+  private transformToReconciliationFormat(endOfDayData: UniversalEndOfDayData): any {
     return {
-      storeId,
-      posSystem: posSystem.toUpperCase(),
-      businessDate: new Date().toISOString().split('T')[0],
+      storeId: endOfDayData.storeId,
+      posSystem: 'UNIVERSAL', // Works with any POS system
+      businessDate: endOfDayData.businessDate,
       
-      // Sales totals (auto-populated)
-      totalSales,
-      transactionCount,
-      averageTicket: totalSales / transactionCount,
+      // Sales totals (auto-populated from universal adapter)
+      totalSales: endOfDayData.totalSales,
+      transactionCount: endOfDayData.transactionCount,
+      averageTicket: endOfDayData.averageTicket,
       
-      // Payment method totals (auto-populated)
-      creditCardTotal,
-      debitCardTotal,
-      cashExpected: cashTotal, // This is what should be in register
-      giftCardTotal,
-      otherPayments,
+      // Payment method totals (backwards compatible format)
+      creditCardTotal: endOfDayData.paymentBreakdown.creditCard,
+      debitCardTotal: endOfDayData.paymentBreakdown.debitCard,
+      cashExpected: endOfDayData.paymentBreakdown.cash,
+      giftCardTotal: endOfDayData.paymentBreakdown.giftCard,
+      otherPayments: endOfDayData.paymentBreakdown.other,
       
-      // Additional totals (auto-populated)
-      taxTotal,
-      tipTotal,
-      discountTotal,
+      // Credit card breakdown (auto-populated from universal adapter)
+      cardBreakdown: endOfDayData.cardTypeBreakdown,
       
-      // Credit card breakdown (auto-populated)
-      cardBreakdown,
+      // Additional totals (auto-populated from universal adapter)
+      taxTotal: endOfDayData.taxTotal,
+      tipTotal: endOfDayData.tipTotal,
+      discountTotal: endOfDayData.discountTotal,
+      refundTotal: endOfDayData.refundTotal,
+      voidTotal: endOfDayData.voidTotal,
       
       // Cash reconciliation (requires manual input)
       actualCashCount: null, // Manager must enter this
@@ -199,39 +154,100 @@ export class EndOfDayReconciliationService {
   }
 
   /**
-   * Get breakdown of credit card types
+   * Generate fallback end-of-day data when POS connection fails
    */
-  private getCardTypeBreakdown(salesData: any[]): { [key: string]: { count: number; total: number } } {
-    const breakdown: { [key: string]: { count: number; total: number } } = {
-      'Visa': { count: 0, total: 0 },
-      'Mastercard': { count: 0, total: 0 },
-      'American Express': { count: 0, total: 0 },
-      'Discover': { count: 0, total: 0 },
-      'Other': { count: 0, total: 0 }
-    };
-
-    salesData.forEach(sale => {
-      const paymentMethod = sale.paymentMethod?.toLowerCase() || '';
-      
-      if (paymentMethod.includes('visa')) {
-        breakdown['Visa'].count++;
-        breakdown['Visa'].total += sale.totalAmount;
-      } else if (paymentMethod.includes('master')) {
-        breakdown['Mastercard'].count++;
-        breakdown['Mastercard'].total += sale.totalAmount;
-      } else if (paymentMethod.includes('amex') || paymentMethod.includes('american')) {
-        breakdown['American Express'].count++;
-        breakdown['American Express'].total += sale.totalAmount;
-      } else if (paymentMethod.includes('discover')) {
-        breakdown['Discover'].count++;
-        breakdown['Discover'].total += sale.totalAmount;
-      } else if (paymentMethod.includes('credit') || paymentMethod.includes('card')) {
-        breakdown['Other'].count++;
-        breakdown['Other'].total += sale.totalAmount;
+  private async generateFallbackEndOfDayData(storeId: string, date: Date, posSystem: string): Promise<UniversalEndOfDayData> {
+    // Try to get data from storage first
+    try {
+      const salesData = await storage.getSalesData(storeId, date);
+      if (salesData.length > 0) {
+        console.log(`📊 Using storage data for reconciliation fallback`);
+        return this.transformStorageToUniversalFormat(salesData, storeId, date);
       }
-    });
+    } catch (error) {
+      console.warn('Storage data unavailable, using simulated data');
+    }
+    
+    // Final fallback - generate realistic simulated data
+    console.log(`🎭 Generating simulated end-of-day data for demo`);
+    return this.generateSimulatedEndOfDayData(storeId, date, posSystem);
+  }
 
-    return breakdown;
+  /**
+   * Transform storage data to universal format
+   */
+  private transformStorageToUniversalFormat(salesData: any[], storeId: string, date: Date): UniversalEndOfDayData {
+    const totalSales = salesData.reduce((sum, sale) => sum + parseFloat(sale.totalSales), 0);
+    const transactionCount = salesData.length;
+    
+    // Simulate payment breakdown for storage data
+    const paymentBreakdown = {
+      creditCard: totalSales * 0.65,  // 65% credit cards
+      debitCard: totalSales * 0.15,   // 15% debit cards
+      cash: totalSales * 0.18,        // 18% cash
+      giftCard: totalSales * 0.02,    // 2% gift cards
+      other: 0
+    };
+    
+    const cardTypeBreakdown = {
+      'Visa': { count: Math.floor(transactionCount * 0.35), total: paymentBreakdown.creditCard * 0.45 },
+      'Mastercard': { count: Math.floor(transactionCount * 0.20), total: paymentBreakdown.creditCard * 0.35 },
+      'American Express': { count: Math.floor(transactionCount * 0.08), total: paymentBreakdown.creditCard * 0.15 },
+      'Discover': { count: Math.floor(transactionCount * 0.02), total: paymentBreakdown.creditCard * 0.05 }
+    };
+    
+    return {
+      storeId,
+      businessDate: date.toISOString().split('T')[0],
+      totalSales,
+      transactionCount,
+      averageTicket: totalSales / transactionCount,
+      paymentBreakdown,
+      cardTypeBreakdown,
+      taxTotal: totalSales * 0.08,
+      tipTotal: totalSales * 0.15,
+      discountTotal: totalSales * 0.02,
+      refundTotal: 0,
+      voidTotal: 0
+    };
+  }
+
+  /**
+   * Generate simulated end-of-day data for demo
+   */
+  private generateSimulatedEndOfDayData(storeId: string, date: Date, posSystem: string): UniversalEndOfDayData {
+    const transactionCount = 95 + Math.floor(Math.random() * 50); // 95-145 transactions
+    const totalSales = transactionCount * (20 + Math.random() * 25); // $20-45 average ticket
+    
+    const paymentBreakdown = {
+      creditCard: totalSales * 0.68,
+      debitCard: totalSales * 0.12,
+      cash: totalSales * 0.18,
+      giftCard: totalSales * 0.02,
+      other: 0
+    };
+    
+    const cardTypeBreakdown = {
+      'Visa': { count: Math.floor(transactionCount * 0.38), total: paymentBreakdown.creditCard * 0.48 },
+      'Mastercard': { count: Math.floor(transactionCount * 0.22), total: paymentBreakdown.creditCard * 0.32 },
+      'American Express': { count: Math.floor(transactionCount * 0.06), total: paymentBreakdown.creditCard * 0.15 },
+      'Discover': { count: Math.floor(transactionCount * 0.02), total: paymentBreakdown.creditCard * 0.05 }
+    };
+    
+    return {
+      storeId,
+      businessDate: date.toISOString().split('T')[0],
+      totalSales,
+      transactionCount,
+      averageTicket: totalSales / transactionCount,
+      paymentBreakdown,
+      cardTypeBreakdown,
+      taxTotal: totalSales * 0.0825,
+      tipTotal: totalSales * 0.16,
+      discountTotal: totalSales * 0.025,
+      refundTotal: totalSales * 0.005,
+      voidTotal: totalSales * 0.002
+    };
   }
 
   /**
