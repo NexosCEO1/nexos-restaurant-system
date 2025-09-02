@@ -24,7 +24,7 @@ export function Sidebar() {
           </div>
           <div>
             <h1 className="text-lg font-semibold text-foreground">Restaurant Bridge</h1>
-            <p className="text-sm text-muted-foreground">Doherty Enterprises</p>
+            <p className="text-sm text-muted-foreground">Nexos Solutions</p>
           </div>
         </div>
       </div>

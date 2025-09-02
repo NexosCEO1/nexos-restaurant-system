@@ -1,12 +1,6 @@
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Header } from "@/components/layout/Header";
-import { StatusCards } from "@/components/dashboard/StatusCards";
-import { FoodCostAnalyticsPanel } from "@/components/dashboard/FoodCostAnalyticsPanel";
-import { SyncStatusPanel } from "@/components/dashboard/SyncStatusPanel";
-import { PrepListPanel } from "@/components/dashboard/PrepListPanel";
-import { DataValidationPanel } from "@/components/dashboard/DataValidationPanel";
-import { SchedulingPanel } from "@/components/dashboard/SchedulingPanel";
-import { AdvancedSchedulingPanel } from "@/components/dashboard/AdvancedSchedulingPanel";
+import { FeaturesShowcase } from "@/components/showcase/FeaturesShowcase";
 import { useDashboardData } from "@/hooks/useDashboardData";
 import { useWebSocket } from "@/hooks/useWebSocket";
 
@@ -32,21 +26,8 @@ export default function Dashboard() {
       <main className="flex-1 flex flex-col">
         <Header dashboardData={dashboardData} isConnected={isConnected} />
         
-        <div className="flex-1 p-6 space-y-6">
-          <StatusCards data={dashboardData} />
-          
-          <FoodCostAnalyticsPanel />
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <SyncStatusPanel />
-            <PrepListPanel />
-          </div>
-
-          <SchedulingPanel />
-
-          <AdvancedSchedulingPanel />
-          
-          <DataValidationPanel />
+        <div className="flex-1">
+          <FeaturesShowcase />
         </div>
       </main>
     </div>
