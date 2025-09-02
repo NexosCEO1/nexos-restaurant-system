@@ -928,6 +928,8 @@ export class DatabaseStorage implements IStorage {
 
   async signServiceAgreement(agreementId: string, signatureData: {
     clientSignature: string;
+    executiveTitle: string;
+    companyName: string;
     clientSignedAt: Date;
     ipAddress: string;
     userAgent: string;

@@ -2,6 +2,7 @@ import { Router } from "express";
 import { storage } from "../storage";
 import { generateServiceAgreement, type AgreementData } from "../agreements/serviceAgreement";
 import { insertServiceAgreementSchema } from "@shared/schema";
+import { NEXOSNotificationService } from "../services/notificationService";
 
 const router = Router();
 
@@ -54,7 +55,7 @@ router.post('/create', async (req, res) => {
 // Sign service agreement
 router.post('/sign', async (req, res) => {
   try {
-    const { subscriptionId, clientSignature, ipAddress, userAgent } = req.body;
+    const { subscriptionId, clientSignature, executiveTitle, companyName, ipAddress, userAgent } = req.body;
     
     // Find pending agreement for this subscription
     const agreement = await storage.getServiceAgreementBySubscription(subscriptionId);
@@ -66,16 +67,36 @@ router.post('/sign', async (req, res) => {
       return res.status(400).json({ error: 'Agreement already signed' });
     }
 
-    // Update agreement with signature
+    // Update agreement with signature and executive verification
     const signedAgreement = await storage.signServiceAgreement(agreement.id, {
       clientSignature,
+      executiveTitle,
+      companyName,
       clientSignedAt: new Date(),
       ipAddress: ipAddress || req.ip || 'unknown',
       userAgent: userAgent || req.get('User-Agent') || 'unknown',
       status: 'signed'
     });
 
-    console.log(`✅ Service agreement signed by ${clientSignature} for subscription ${subscriptionId}`);
+    // Send notifications for signed agreement
+    try {
+      const subscription = await storage.getSubscriptionById(subscriptionId);
+      if (subscription) {
+        await NEXOSNotificationService.notifyClientStatusUpdate({
+          contactEmail: agreement.contactEmail,
+          contactName: agreement.clientName,
+          status: 'agreement_signed',
+          message: 'Your NEXOS Service Agreement has been successfully signed and activated.',
+          nextSteps: 'Our implementation team will contact you within 24 hours to begin system integration.'
+        });
+        
+        console.log(`📧 Agreement signed notifications sent for ${companyName}`);
+      }
+    } catch (error) {
+      console.error('⚠️ Failed to send agreement notifications:', error);
+    }
+
+    console.log(`✅ Service agreement signed by ${clientSignature} (${executiveTitle}) for ${companyName}`);
 
     res.json({
       success: true,

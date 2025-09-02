@@ -12,6 +12,8 @@ import Footer from "@/components/Footer";
 
 export default function ServiceAgreement() {
   const [digitalSignature, setDigitalSignature] = useState("");
+  const [executiveTitle, setExecutiveTitle] = useState("");
+  const [companyName, setCompanyName] = useState("");
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const { toast } = useToast();
@@ -23,7 +25,7 @@ export default function ServiceAgreement() {
     retry: false,
   });
   
-  const subscription = subscriptionData?.subscription;
+  const subscription = (subscriptionData as any)?.subscription;
 
   // Check for existing agreement
   const { data: existingAgreement } = useQuery({
@@ -39,9 +41,13 @@ export default function ServiceAgreement() {
     onSuccess: () => {
       toast({
         title: "Agreement Signed Successfully",
-        description: "NEXOS integration can now proceed. Implementation team will contact you within 24 hours.",
+        description: "Proceeding to secure $500 implementation fee payment...",
       });
       queryClient.invalidateQueries({ queryKey: ['/api/agreements/status'] });
+      // Redirect to payment after signing agreement
+      setTimeout(() => {
+        window.location.href = '/billing';
+      }, 2000);
     },
     onError: (error: any) => {
       toast({
@@ -73,9 +79,31 @@ export default function ServiceAgreement() {
 
     setIsProcessing(true);
 
+    if (!executiveTitle.trim()) {
+      toast({
+        title: "Executive Title Required",
+        description: "Please specify your executive title/position",
+        variant: "destructive",
+      });
+      setIsProcessing(false);
+      return;
+    }
+
+    if (!companyName.trim()) {
+      toast({
+        title: "Company Name Required",
+        description: "Please enter your company/restaurant name",
+        variant: "destructive",
+      });
+      setIsProcessing(false);
+      return;
+    }
+
     const signatureData = {
       subscriptionId: subscription?.id,
       clientSignature: digitalSignature,
+      executiveTitle: executiveTitle.trim(),
+      companyName: companyName.trim(),
       ipAddress: "client-ip", // Would be captured server-side
       userAgent: navigator.userAgent
     };
@@ -92,7 +120,7 @@ export default function ServiceAgreement() {
     );
   }
 
-  if (existingAgreement?.status === 'signed') {
+  if ((existingAgreement as any)?.status === 'signed') {
     return (
       <div className="min-h-screen bg-background p-6">
         <div className="max-w-4xl mx-auto">
@@ -108,7 +136,7 @@ export default function ServiceAgreement() {
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-6">
-                Your service agreement was signed on {new Date(existingAgreement.clientSignedAt).toLocaleDateString()}.
+                Your service agreement was signed on {new Date((existingAgreement as any).clientSignedAt).toLocaleDateString()}.
                 NEXOS now has full authorization to integrate with your restaurant systems.
               </p>
               <Button 
@@ -229,6 +257,39 @@ export default function ServiceAgreement() {
                 
                 <div className="space-y-4">
                   <div>
+                    <Label htmlFor="company" className="text-card-foreground">
+                      Company/Restaurant Name *
+                    </Label>
+                    <Input
+                      id="company"
+                      data-testid="input-company-name"
+                      value={companyName}
+                      onChange={(e) => setCompanyName(e.target.value)}
+                      placeholder="Restaurant or company name"
+                      className="mb-4"
+                      required
+                    />
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="title" className="text-card-foreground">
+                      Executive Title/Position *
+                    </Label>
+                    <Input
+                      id="title"
+                      data-testid="input-executive-title"
+                      value={executiveTitle}
+                      onChange={(e) => setExecutiveTitle(e.target.value)}
+                      placeholder="CEO, President, General Manager, Operating Partner, etc."
+                      className="mb-4"
+                      required
+                    />
+                    <p className="text-xs text-muted-foreground">
+                      Must be an executive with authority to bind the business to agreements
+                    </p>
+                  </div>
+                  
+                  <div>
                     <Label htmlFor="signature" className="text-card-foreground">
                       Full Legal Name (Digital Signature) *
                     </Label>
@@ -277,7 +338,7 @@ export default function ServiceAgreement() {
                 {/* Sign Button */}
                 <Button 
                   onClick={handleSignAgreement}
-                  disabled={!digitalSignature.trim() || !agreedToTerms || isProcessing}
+                  disabled={!digitalSignature.trim() || !executiveTitle.trim() || !companyName.trim() || !agreedToTerms || isProcessing}
                   className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-lg py-6"
                   data-testid="button-sign-agreement"
                 >
@@ -295,7 +356,7 @@ export default function ServiceAgreement() {
                 </Button>
 
                 <p className="text-center text-sm text-muted-foreground">
-                  After signing, NEXOS implementation team will contact you within 24 hours to begin system integration.
+                  After signing, you'll proceed to secure $500 implementation fee payment, then NEXOS integration begins immediately.
                 </p>
               </div>
             </div>

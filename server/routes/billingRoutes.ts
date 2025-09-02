@@ -33,14 +33,14 @@ router.post('/create-subscription', async (req, res) => {
     
     const setupFees = {
       'essential': 500,
-      'professional': 750,
-      'advanced': 1000,
-      'enterprise': 1500
+      'professional': 500,
+      'advanced': 500,
+      'enterprise': 500
     };
     
     const pricePerLocation = tierPricing[tier as keyof typeof tierPricing] || 1950;
     const monthlyAmount = pricePerLocation * locationCount;
-    const setupFee = setupFees[tier as keyof typeof setupFees] || 1000;
+    const setupFee = setupFees[tier as keyof typeof setupFees] || 500;
     
     console.log(`💰 Creating NEXOS ${tier} service for ${contactName} - ${locationCount} locations`);
     
@@ -71,41 +71,34 @@ router.post('/create-subscription', async (req, res) => {
       }
     });
     
-    // Create Stripe price for monthly billing
+    // Create Stripe price for implementation fee only (monthly billing starts after implementation)
     const price = await stripe.prices.create({
       product: product.id,
-      unit_amount: monthlyAmount * 100, // Convert to cents
+      unit_amount: setupFee * 100, // Convert to cents - ONLY IMPLEMENTATION FEE
       currency: 'usd',
-      recurring: {
-        interval: 'month'
-      },
+      // No recurring - this is one-time implementation fee
       metadata: {
         tier,
-        locationCount: locationCount.toString()
+        locationCount: locationCount.toString(),
+        chargeType: 'implementation_fee'
       }
     });
     
-    // Create Stripe subscription for automatic monthly billing
-    const stripeSubscription = await stripe.subscriptions.create({
+    // Create one-time payment intent for implementation fee only
+    const paymentIntent = await stripe.paymentIntents.create({
+      amount: setupFee * 100, // Only implementation fee
+      currency: 'usd',
       customer: customer.id,
-      items: [{
-        price: price.id,
-        quantity: 1
-      }],
-      payment_behavior: 'default_incomplete',
-      payment_settings: {
-        payment_method_types: ['card'],
-        save_default_payment_method: 'on_subscription'
-      },
-      expand: ['latest_invoice.payment_intent'],
+      description: `NEXOS ${tier} Implementation Fee - ${locationCount} locations`,
       metadata: {
-        storeId,
         tier,
-        locationCount: locationCount.toString()
+        locationCount: locationCount.toString(),
+        storeId,
+        chargeType: 'implementation_fee'
       }
     });
     
-    console.log(`🔄 Stripe subscription created: ${stripeSubscription.id}`);
+    console.log(`💳 Stripe payment intent created: ${paymentIntent.id}`);
     
     // Create subscription record in NEXOS database
     const nextBillingDate = new Date();
@@ -118,7 +111,7 @@ router.post('/create-subscription', async (req, res) => {
       locationCount,
       monthlyAmount: monthlyAmount.toString(),
       stripeCustomerId: customer.id,
-      stripeSubscriptionId: stripeSubscription.id,
+      stripeSubscriptionId: null, // Monthly billing starts after implementation
       nextBillingDate,
       setupFee: setupFee.toString(),
       status: 'active'
@@ -129,7 +122,7 @@ router.post('/create-subscription', async (req, res) => {
       subscriptionId: subscription.id,
       eventType: 'subscription_created',
       amount: monthlyAmount.toString(),
-      stripeEventId: stripeSubscription.id,
+      stripeEventId: paymentIntent.id,
       metadata: {
         tier,
         locationCount,
@@ -147,9 +140,9 @@ router.post('/create-subscription', async (req, res) => {
         setupFee,
         nextBillingDate,
         stripeCustomerId: customer.id,
-        stripeSubscriptionId: stripeSubscription.id
+        paymentIntentId: paymentIntent.id
       },
-      clientSecret: (stripeSubscription.latest_invoice as any)?.payment_intent?.client_secret,
+      clientSecret: paymentIntent.client_secret,
       message: `NEXOS enterprise service created: $${monthlyAmount}/month for ${locationCount} locations`
     });
     

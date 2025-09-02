@@ -517,18 +517,23 @@ const ImplementationRequestForm = ({ subscription }: { subscription: any }) => {
 
   const requestImplementation = useMutation({
     mutationFn: async (data: any) => {
-      return await apiRequest("POST", "/api/implementation/request-implementation", data);
+      const response = await apiRequest("POST", "/api/implementation/request-implementation", data);
+      return response.json();
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       toast({
         title: "🚀 Implementation Request Sent!",
         description: "NEXOS team will contact you within 24 hours to begin setup.",
       });
       setIsRequesting(false);
+      // Redirect to service agreement signing
+      setTimeout(() => {
+        window.location.href = '/service-agreement';
+      }, 2000);
     },
     onError: (error) => {
       toast({
-        title: "Request Failed",
+        title: "Request Failed", 
         description: "Please try again or contact support.",
         variant: "destructive",
       });

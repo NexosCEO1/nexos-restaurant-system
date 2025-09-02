@@ -388,6 +388,8 @@ export const serviceAgreements = pgTable("service_agreements", {
   contactEmail: text("contact_email").notNull(),
   agreementHtml: text("agreement_html").notNull(),
   clientSignature: text("client_signature"), // Digital signature data
+  executiveTitle: text("executive_title"), // Executive position/title for verification
+  companyName: text("company_name"), // Company/restaurant name for verification
   clientSignedAt: timestamp("client_signed_at"),
   nexosSignedAt: timestamp("nexos_signed_at").defaultNow(),
   status: text("status").notNull().default("pending"), // 'pending', 'signed', 'executed'
