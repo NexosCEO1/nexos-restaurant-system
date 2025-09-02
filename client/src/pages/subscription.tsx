@@ -52,13 +52,13 @@ export default function Subscription() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-black text-white p-6">
+      <div className="min-h-screen bg-background p-6">
         <div className="max-w-6xl mx-auto">
           <div className="animate-pulse">
-            <div className="h-8 bg-gray-800 rounded w-64 mb-6"></div>
+            <div className="h-8 bg-muted rounded w-64 mb-6"></div>
             <div className="grid gap-6 md:grid-cols-2">
-              <div className="h-48 bg-gray-800 rounded"></div>
-              <div className="h-48 bg-gray-800 rounded"></div>
+              <div className="h-48 bg-muted rounded"></div>
+              <div className="h-48 bg-muted rounded"></div>
             </div>
           </div>
         </div>
@@ -68,24 +68,24 @@ export default function Subscription() {
 
   if (error || !subscriptionData) {
     return (
-      <div className="min-h-screen bg-black text-white p-6">
+      <div className="min-h-screen bg-background p-6">
         <div className="max-w-6xl mx-auto">
-          <Card className="bg-gray-900 border-gray-800">
+          <Card className="bg-card border-border">
             <CardHeader>
-              <CardTitle className="text-white flex items-center gap-2">
-                <AlertCircle className="h-5 w-5 text-red-500" />
+              <CardTitle className="text-card-foreground flex items-center gap-2">
+                <AlertCircle className="h-5 w-5 text-destructive" />
                 No NEXOS Subscription
               </CardTitle>
-              <CardDescription className="text-gray-400">
+              <CardDescription className="text-muted-foreground">
                 Set up your automated restaurant operating system subscription
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="text-gray-300 mb-4">
+              <p className="text-muted-foreground mb-4">
                 Your restaurant doesn't have an active NEXOS subscription yet. 
                 Contact our sales team to start automating your restaurant operations.
               </p>
-              <Button className="bg-orange-600 hover:bg-orange-700 text-white" data-testid="button-contact-sales">
+              <Button className="bg-primary hover:bg-primary/90 text-primary-foreground" data-testid="button-contact-sales">
                 Contact Sales Team
               </Button>
             </CardContent>
@@ -102,22 +102,22 @@ export default function Subscription() {
   const setupFee = parseFloat(subscription.setupFee);
 
   return (
-    <div className="min-h-screen bg-black text-white p-6">
+    <div className="min-h-screen bg-background p-6">
       <div className="max-w-6xl mx-auto space-y-6">
         
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-white" data-testid="text-subscription-title">
+            <h1 className="text-3xl font-bold text-foreground" data-testid="text-subscription-title">
               NEXOS Subscription
             </h1>
-            <p className="text-gray-400">
+            <p className="text-muted-foreground">
               Universal AI-powered restaurant operating system
             </p>
           </div>
           <Badge 
             variant={isActive ? "default" : "destructive"}
-            className={isActive ? "bg-green-600" : "bg-red-600"}
+            className={isActive ? "bg-chart-2" : "bg-destructive"}
             data-testid="badge-subscription-status"
           >
             {isActive ? "Active" : subscription.status}
@@ -128,10 +128,10 @@ export default function Subscription() {
         <div className="grid gap-6 md:grid-cols-2">
           
           {/* Plan Details */}
-          <Card className="bg-gray-900 border-gray-800">
+          <Card className="bg-card border-border">
             <CardHeader>
-              <CardTitle className="text-white flex items-center gap-2">
-                <TrendingUp className="h-5 w-5 text-orange-500" />
+              <CardTitle className="text-card-foreground flex items-center gap-2">
+                <TrendingUp className="h-5 w-5 text-primary" />
                 {subscription.tier.charAt(0).toUpperCase() + subscription.tier.slice(1)} Plan
               </CardTitle>
               <CardDescription className="text-gray-400">

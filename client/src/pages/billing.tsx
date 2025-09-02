@@ -74,15 +74,15 @@ const PaymentForm = ({ subscriptionData, onSuccess }: {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="p-4 bg-gray-800 rounded-lg">
-        <h3 className="text-white font-semibold mb-2">Payment Details</h3>
+      <div className="p-4 bg-muted rounded-lg">
+        <h3 className="text-card-foreground font-semibold mb-2">Payment Details</h3>
         <PaymentElement />
       </div>
       
       <Button 
         type="submit" 
         disabled={!stripe || isProcessing}
-        className="w-full bg-orange-600 hover:bg-orange-700 text-white"
+        className="w-full bg-primary hover:bg-primary/90 text-card-foreground"
         data-testid="button-complete-payment"
       >
         {isProcessing ? (
@@ -151,26 +151,26 @@ export default function Billing() {
 
   if (currentStep === 'success') {
     return (
-      <div className="min-h-screen bg-black text-white p-6">
+      <div className="min-h-screen bg-background p-6">
         <div className="max-w-2xl mx-auto">
-          <Card className="bg-gray-900 border-gray-800 text-center">
+          <Card className="bg-card border-border text-center">
             <CardHeader className="pb-4">
-              <div className="mx-auto w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mb-4">
-                <CheckCircle className="h-8 w-8 text-white" />
+              <div className="mx-auto w-16 h-16 bg-chart-2 rounded-full flex items-center justify-center mb-4">
+                <CheckCircle className="h-8 w-8 text-card-foreground" />
               </div>
-              <CardTitle className="text-2xl text-white">NEXOS Activated!</CardTitle>
-              <CardDescription className="text-gray-400">
+              <CardTitle className="text-2xl text-card-foreground">NEXOS Activated!</CardTitle>
+              <CardDescription className="text-muted-foreground">
                 Your universal restaurant operating system is now running
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <p className="text-gray-300">
+              <p className="text-muted-foreground">
                 Your restaurants are now connected to NEXOS and automated vendor ordering is active.
                 You'll start seeing 23.1% waste reduction and complete elimination of manual processes.
               </p>
               <Button 
                 onClick={() => window.location.href = '/subscription'} 
-                className="bg-orange-600 hover:bg-orange-700 text-white"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground"
                 data-testid="button-view-subscription"
               >
                 View Subscription Dashboard
@@ -184,40 +184,40 @@ export default function Billing() {
 
   if (currentStep === 'payment' && subscriptionResponse) {
     return (
-      <div className="min-h-screen bg-black text-white p-6">
+      <div className="min-h-screen bg-background p-6">
         <div className="max-w-2xl mx-auto">
-          <Card className="bg-gray-900 border-gray-800">
+          <Card className="bg-card border-border">
             <CardHeader>
-              <CardTitle className="text-white flex items-center gap-2">
-                <CreditCard className="h-5 w-5 text-orange-500" />
+              <CardTitle className="text-card-foreground flex items-center gap-2">
+                <CreditCard className="h-5 w-5 text-primary" />
                 Complete Your NEXOS Subscription
               </CardTitle>
-              <CardDescription className="text-gray-400">
+              <CardDescription className="text-muted-foreground">
                 Secure payment processing for your automated restaurant operating system
               </CardDescription>
             </CardHeader>
             <CardContent>
               {/* Subscription Summary */}
-              <div className="bg-gray-800 p-4 rounded-lg mb-6">
-                <h3 className="text-white font-semibold mb-3">Subscription Summary</h3>
+              <div className="bg-muted p-4 rounded-lg mb-6">
+                <h3 className="text-card-foreground font-semibold mb-3">Subscription Summary</h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-gray-400">Plan:</span>
-                    <span className="text-white capitalize">{form.getValues('tier')}</span>
+                    <span className="text-muted-foreground">Plan:</span>
+                    <span className="text-card-foreground capitalize">{form.getValues('tier')}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-400">Locations:</span>
-                    <span className="text-white">{form.getValues('locationCount')}</span>
+                    <span className="text-muted-foreground">Locations:</span>
+                    <span className="text-card-foreground">{form.getValues('locationCount')}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-400">Monthly Total:</span>
-                    <span className="text-orange-500 font-semibold">
+                    <span className="text-muted-foreground">Monthly Total:</span>
+                    <span className="text-primary font-semibold">
                       ${subscriptionResponse.billing.monthlyAmount.toLocaleString()}/month
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-400">Setup Fee:</span>
-                    <span className="text-white">${subscriptionResponse.billing.setupFee.toLocaleString()}</span>
+                    <span className="text-muted-foreground">Setup Fee:</span>
+                    <span className="text-card-foreground">${subscriptionResponse.billing.setupFee.toLocaleString()}</span>
                   </div>
                 </div>
               </div>
@@ -247,15 +247,15 @@ export default function Billing() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white p-6">
+    <div className="min-h-screen bg-background p-6">
       <div className="max-w-2xl mx-auto">
-        <Card className="bg-gray-900 border-gray-800">
+        <Card className="bg-card border-border">
           <CardHeader>
-            <CardTitle className="text-white flex items-center gap-2">
-              <Building2 className="h-5 w-5 text-orange-500" />
+            <CardTitle className="text-card-foreground flex items-center gap-2">
+              <Building2 className="h-5 w-5 text-primary" />
               Start Your NEXOS Subscription
             </CardTitle>
-            <CardDescription className="text-gray-400">
+            <CardDescription className="text-muted-foreground">
               Transform your restaurant operations with AI-powered automation
             </CardDescription>
           </CardHeader>
@@ -270,12 +270,12 @@ export default function Billing() {
                     name="contactName"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-white">Contact Name</FormLabel>
+                        <FormLabel className="text-card-foreground">Contact Name</FormLabel>
                         <FormControl>
                           <Input 
                             {...field} 
                             placeholder="Your full name"
-                            className="bg-gray-800 border-gray-700 text-white"
+                            className="bg-muted border-gray-700 text-card-foreground"
                             data-testid="input-contact-name"
                           />
                         </FormControl>
@@ -289,13 +289,13 @@ export default function Billing() {
                     name="contactEmail"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-white">Email Address</FormLabel>
+                        <FormLabel className="text-card-foreground">Email Address</FormLabel>
                         <FormControl>
                           <Input 
                             {...field} 
                             type="email"
                             placeholder="contact@restaurant.com"
-                            className="bg-gray-800 border-gray-700 text-white"
+                            className="bg-muted border-gray-700 text-card-foreground"
                             data-testid="input-contact-email"
                           />
                         </FormControl>
@@ -312,14 +312,14 @@ export default function Billing() {
                     name="tier"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-white">NEXOS Tier</FormLabel>
+                        <FormLabel className="text-card-foreground">NEXOS Tier</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value} data-testid="select-tier">
                           <FormControl>
-                            <SelectTrigger className="bg-gray-800 border-gray-700 text-white">
+                            <SelectTrigger className="bg-muted border-gray-700 text-card-foreground">
                               <SelectValue placeholder="Select your tier" />
                             </SelectTrigger>
                           </FormControl>
-                          <SelectContent className="bg-gray-800 border-gray-700">
+                          <SelectContent className="bg-muted border-gray-700">
                             <SelectItem value="essential">Essential - $2,750/location</SelectItem>
                             <SelectItem value="professional">Professional - $2,400/location</SelectItem>
                             <SelectItem value="advanced">Advanced - $2,100/location</SelectItem>
@@ -336,7 +336,7 @@ export default function Billing() {
                     name="locationCount"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-white">Number of Locations</FormLabel>
+                        <FormLabel className="text-card-foreground">Number of Locations</FormLabel>
                         <FormControl>
                           <Input 
                             {...field} 
@@ -344,7 +344,7 @@ export default function Billing() {
                             min="1"
                             max="500"
                             onChange={(e) => field.onChange(parseInt(e.target.value) || 1)}
-                            className="bg-gray-800 border-gray-700 text-white"
+                            className="bg-muted border-gray-700 text-card-foreground"
                             data-testid="input-location-count"
                           />
                         </FormControl>
@@ -356,23 +356,23 @@ export default function Billing() {
 
                 {/* Pricing Preview */}
                 {form.watch('tier') && form.watch('locationCount') && (
-                  <div className="bg-gray-800 p-4 rounded-lg">
-                    <h3 className="text-white font-semibold mb-3 flex items-center gap-2">
+                  <div className="bg-muted p-4 rounded-lg">
+                    <h3 className="text-card-foreground font-semibold mb-3 flex items-center gap-2">
                       <DollarSign className="h-4 w-4" />
                       Pricing Summary
                     </h3>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
-                        <span className="text-gray-400">Plan:</span>
-                        <span className="text-white capitalize">{form.watch('tier')}</span>
+                        <span className="text-muted-foreground">Plan:</span>
+                        <span className="text-card-foreground capitalize">{form.watch('tier')}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-gray-400">Locations:</span>
-                        <span className="text-white">{form.watch('locationCount')}</span>
+                        <span className="text-muted-foreground">Locations:</span>
+                        <span className="text-card-foreground">{form.watch('locationCount')}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-gray-400">Per Location:</span>
-                        <span className="text-white">
+                        <span className="text-muted-foreground">Per Location:</span>
+                        <span className="text-card-foreground">
                           ${(() => {
                             const tierPricing = { essential: 2750, professional: 2400, advanced: 2100, enterprise: 1950 };
                             return tierPricing[form.watch('tier') as keyof typeof tierPricing]?.toLocaleString() || '2,400';
@@ -380,8 +380,8 @@ export default function Billing() {
                         </span>
                       </div>
                       <div className="border-t border-gray-700 pt-2 flex justify-between text-lg">
-                        <span className="text-gray-300 font-semibold">Monthly Total:</span>
-                        <span className="text-orange-500 font-bold" data-testid="text-pricing-total">
+                        <span className="text-muted-foreground font-semibold">Monthly Total:</span>
+                        <span className="text-primary font-bold" data-testid="text-pricing-total">
                           ${(() => {
                             const tierPricing = { essential: 2750, professional: 2400, advanced: 2100, enterprise: 1950 };
                             const pricePerLocation = tierPricing[form.watch('tier') as keyof typeof tierPricing] || 2400;
@@ -394,8 +394,8 @@ export default function Billing() {
                 )}
 
                 {/* Features Included */}
-                <div className="bg-gray-800 p-4 rounded-lg">
-                  <h3 className="text-white font-semibold mb-3">What's Included</h3>
+                <div className="bg-muted p-4 rounded-lg">
+                  <h3 className="text-card-foreground font-semibold mb-3">What's Included</h3>
                   <div className="grid gap-2 md:grid-cols-2 text-sm">
                     <div className="flex items-center gap-2 text-green-400">
                       <CheckCircle className="h-3 w-3" />
@@ -427,7 +427,7 @@ export default function Billing() {
                 <Button 
                   type="submit" 
                   disabled={createSubscriptionMutation.isPending}
-                  className="w-full bg-orange-600 hover:bg-orange-700 text-white"
+                  className="w-full bg-primary hover:bg-primary/90 text-card-foreground"
                   data-testid="button-create-subscription"
                 >
                   {createSubscriptionMutation.isPending ? (
