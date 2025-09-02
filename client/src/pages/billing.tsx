@@ -63,8 +63,8 @@ const PaymentForm = ({ subscriptionData, onSuccess }: {
       });
     } else {
       toast({
-        title: "NEXOS Subscription Activated!",
-        description: "Your automated restaurant operating system is now active.",
+        title: "NEXOS Platform Activated",
+        description: "Enterprise hospitality automation system is now operational.",
       });
       onSuccess();
     }
@@ -93,7 +93,7 @@ const PaymentForm = ({ subscriptionData, onSuccess }: {
         ) : (
           <>
             <CreditCard className="mr-2 h-4 w-4" />
-            Activate NEXOS Subscription
+            Activate Enterprise Platform
           </>
         )}
       </Button>
@@ -127,8 +127,8 @@ export default function Billing() {
       setSubscriptionResponse(data);
       setCurrentStep('payment');
       toast({
-        title: "Subscription Created",
-        description: `Monthly billing: $${data.billing.monthlyAmount.toLocaleString()}`,
+        title: "Enterprise Service Configured",
+        description: `Monthly investment: $${data.billing.monthlyAmount.toLocaleString()}`,
       });
     },
     onError: (error: any) => {
@@ -158,22 +158,22 @@ export default function Billing() {
               <div className="mx-auto w-16 h-16 bg-chart-2 rounded-full flex items-center justify-center mb-4">
                 <CheckCircle className="h-8 w-8 text-card-foreground" />
               </div>
-              <CardTitle className="text-2xl text-card-foreground">NEXOS Activated!</CardTitle>
+              <CardTitle className="text-2xl text-card-foreground">NEXOS Platform Active</CardTitle>
               <CardDescription className="text-muted-foreground">
-                Your universal restaurant operating system is now running
+                Enterprise hospitality automation platform is now operational
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-muted-foreground">
-                Your restaurants are now connected to NEXOS and automated vendor ordering is active.
-                You'll start seeing 23.1% waste reduction and complete elimination of manual processes.
+                Your hospitality operations are now integrated with NEXOS enterprise automation.
+                Advanced AI-powered vendor ordering and operational intelligence are now active.
               </p>
               <Button 
                 onClick={() => window.location.href = '/subscription'} 
                 className="bg-primary hover:bg-primary/90 text-primary-foreground"
                 data-testid="button-view-subscription"
               >
-                View Subscription Dashboard
+                Access Enterprise Dashboard
               </Button>
             </CardContent>
           </Card>
@@ -190,16 +190,16 @@ export default function Billing() {
             <CardHeader>
               <CardTitle className="text-card-foreground flex items-center gap-2">
                 <CreditCard className="h-5 w-5 text-primary" />
-                Complete Your NEXOS Subscription
+                Complete NEXOS Enterprise Setup
               </CardTitle>
               <CardDescription className="text-muted-foreground">
-                Secure payment processing for your automated restaurant operating system
+                Secure enterprise payment processing for hospitality automation platform
               </CardDescription>
             </CardHeader>
             <CardContent>
               {/* Subscription Summary */}
               <div className="bg-muted p-4 rounded-lg mb-6">
-                <h3 className="text-card-foreground font-semibold mb-3">Subscription Summary</h3>
+                <h3 className="text-card-foreground font-semibold mb-3">Enterprise Service Summary</h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Plan:</span>
@@ -229,7 +229,7 @@ export default function Billing() {
                   appearance: {
                     theme: 'night',
                     variables: {
-                      colorPrimary: '#ea580c',
+                      colorPrimary: '#0891b2',
                     }
                   }
                 }}
@@ -253,10 +253,10 @@ export default function Billing() {
           <CardHeader>
             <CardTitle className="text-card-foreground flex items-center gap-2">
               <Building2 className="h-5 w-5 text-primary" />
-              Start Your NEXOS Subscription
+              NEXOS Enterprise Implementation
             </CardTitle>
             <CardDescription className="text-muted-foreground">
-              Transform your restaurant operations with AI-powered automation
+              Implement enterprise-grade AI automation for hospitality operations
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -312,11 +312,11 @@ export default function Billing() {
                     name="tier"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-card-foreground">NEXOS Tier</FormLabel>
+                        <FormLabel className="text-card-foreground">Service Tier</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value} data-testid="select-tier">
                           <FormControl>
                             <SelectTrigger className="bg-muted border-gray-700 text-card-foreground">
-                              <SelectValue placeholder="Select your tier" />
+                              <SelectValue placeholder="Select service tier" />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent className="bg-muted border-gray-700">
@@ -397,27 +397,27 @@ export default function Billing() {
                 <div className="bg-muted p-4 rounded-lg">
                   <h3 className="text-card-foreground font-semibold mb-3">What's Included</h3>
                   <div className="grid gap-2 md:grid-cols-2 text-sm">
-                    <div className="flex items-center gap-2 text-green-400">
+                    <div className="flex items-center gap-2 text-chart-2">
                       <CheckCircle className="h-3 w-3" />
                       <span>Universal POS Integration</span>
                     </div>
-                    <div className="flex items-center gap-2 text-green-400">
+                    <div className="flex items-center gap-2 text-chart-2">
                       <CheckCircle className="h-3 w-3" />
                       <span>AI Vendor Ordering (96.3% accuracy)</span>
                     </div>
-                    <div className="flex items-center gap-2 text-green-400">
+                    <div className="flex items-center gap-2 text-chart-2">
                       <CheckCircle className="h-3 w-3" />
                       <span>23.1% Waste Reduction</span>
                     </div>
-                    <div className="flex items-center gap-2 text-green-400">
+                    <div className="flex items-center gap-2 text-chart-2">
                       <CheckCircle className="h-3 w-3" />
                       <span>Automated End-of-Day Operations</span>
                     </div>
-                    <div className="flex items-center gap-2 text-green-400">
+                    <div className="flex items-center gap-2 text-chart-2">
                       <CheckCircle className="h-3 w-3" />
                       <span>Military-Grade Security</span>
                     </div>
-                    <div className="flex items-center gap-2 text-green-400">
+                    <div className="flex items-center gap-2 text-chart-2">
                       <CheckCircle className="h-3 w-3" />
                       <span>24/7 System Monitoring</span>
                     </div>

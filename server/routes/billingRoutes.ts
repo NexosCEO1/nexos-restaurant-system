@@ -1,7 +1,9 @@
 import { Router } from "express";
 import Stripe from "stripe";
 import { storage } from "../storage";
-import { insertSubscriptionSchema } from "@shared/schema";
+import { insertSubscriptionSchema, subscriptions } from "@shared/schema";
+import { db } from "../db";
+import { eq } from "drizzle-orm";
 
 const router = Router();
 
@@ -10,7 +12,7 @@ if (!process.env.STRIPE_SECRET_KEY) {
 }
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: "2023-10-16",
+  apiVersion: "2025-08-27.basil",
 });
 
 // NEXOS Automated Subscription Billing System
@@ -140,7 +142,7 @@ router.post('/create-subscription', async (req, res) => {
         stripeCustomerId: customer.id,
         stripeSubscriptionId: stripeSubscription.id
       },
-      clientSecret: stripeSubscription.latest_invoice?.payment_intent?.client_secret,
+      clientSecret: (stripeSubscription.latest_invoice as any)?.payment_intent?.client_secret,
       message: `NEXOS subscription created: $${monthlyAmount}/month for ${locationCount} locations`
     });
     
