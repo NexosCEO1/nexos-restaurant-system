@@ -12,6 +12,7 @@ import { insertUserSchema, insertStoreSchema } from "@shared/schema";
 import cron from "node-cron";
 import vendorOrderingRoutes from "./routes/vendorOrderingRoutes";
 import { multiPOSRoutes } from "./routes/multiPOSRoutes";
+import creditCardRoutes from "./routes/creditCardRoutes";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
@@ -58,7 +59,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const stores = await storage.getStores();
       for (const store of stores) {
-        await syncService.performEndOfDayClose(store.id);
+        // Determine POS system for each store (defaulting to Toast for existing stores)
+        const posSystem = store.id.includes('tray') || store.id.includes('ihop') || store.id.includes('applebees') ? 'tray' : 'toast';
+        await syncService.performEndOfDayClose(store.id, posSystem);
         broadcast({
           type: 'eod_closure',
           storeId: store.id,
@@ -445,6 +448,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Mount multi-POS integration routes  
   app.use("/api/multi-pos", multiPOSRoutes);
+  
+  // Mount credit card batch processing routes
+  app.use("/api/credit-cards", creditCardRoutes);
 
   // Periodic broadcast of sync status
   setInterval(async () => {

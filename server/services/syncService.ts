@@ -3,6 +3,7 @@ import { toastAPI } from "./toastAPI";
 import { rosnetAPI } from "./rosnetAPI";
 import { validationService } from "./validationService";
 import { POSAdapterFactory } from './adapters/basePOSAdapter';
+import { creditCardBatchService } from "./creditCardBatchService";
 import type { InsertSyncOperation, InsertAuditLog, InsertSalesData, InsertInventoryData } from "@shared/schema";
 
 // Register all POS adapters
@@ -256,13 +257,14 @@ export class SyncService {
     return accuracy;
   }
 
-  async performEndOfDayClose(storeId: string): Promise<void> {
-    console.log('Performing automated end-of-day close...');
+  async performEndOfDayClose(storeId: string, posSystem: string = 'toast'): Promise<void> {
+    console.log('🌙 Performing automated end-of-day close...');
+    console.log('💳 Including automatic credit card batch processing');
 
     try {
       const syncOperation = await storage.createSyncOperation({
         operationType: 'end_of_day',
-        source: 'toast',
+        source: posSystem,
         target: 'rosnet',
         status: 'in_progress',
         totalRecords: 1
@@ -279,7 +281,7 @@ export class SyncService {
       const totalSales = salesData.reduce((sum, sale) => parseFloat(sale.totalSales), 0);
       const totalTransactions = salesData.reduce((sum, sale) => sum + sale.transactionCount, 0);
 
-      const eodData = {
+      const eodData: any = {
         date: today,
         totalSales,
         transactionCount: totalTransactions,
@@ -290,6 +292,23 @@ export class SyncService {
       const validationResult = await validationService.validateEndOfDayData(eodData);
       if (!validationResult.isValid) {
         throw new Error(`End-of-day validation failed: ${validationResult.errors.join(', ')}`);
+      }
+
+      // **NEW: Automatic Credit Card Batch Processing**
+      console.log('💳 Processing credit card batch automatically...');
+      try {
+        const batchSuccess = await creditCardBatchService.processBatch(storeId, posSystem);
+        if (batchSuccess) {
+          console.log('✅ Credit card batch processed successfully');
+          eodData.creditCardBatchStatus = 'completed';
+        } else {
+          console.warn('⚠️  Credit card batch processing had issues');
+          eodData.creditCardBatchStatus = 'partial';
+        }
+      } catch (batchError) {
+        console.error('❌ Credit card batch processing failed:', batchError);
+        eodData.creditCardBatchStatus = 'failed';
+        // Continue with end-of-day process even if batch fails
       }
 
       // Send to Rosnet
@@ -305,14 +324,16 @@ export class SyncService {
       // Create audit log
       await storage.createAuditLog({
         operation: 'End of Day Close',
-        source: 'Toast POS',
+        source: `${posSystem.toUpperCase()} POS`,
         recordCount: 1,
         status: 'Success',
         accuracy: '99.95',
         details: eodData
       });
 
-      console.log('End-of-day close completed successfully');
+      console.log('✅ Complete end-of-day process finished successfully');
+      console.log('💳 Credit card batch: ' + eodData.creditCardBatchStatus);
+      console.log('🔄 Ready for tomorrow\'s automated prep list generation at 5:00 AM');
 
     } catch (error) {
       console.error('End-of-day close failed:', error);
