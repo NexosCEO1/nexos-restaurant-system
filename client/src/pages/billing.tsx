@@ -24,6 +24,7 @@ const subscriptionSchema = z.object({
   contactName: z.string().min(2, "Contact name must be at least 2 characters"),
   contactEmail: z.string().email("Please enter a valid email address"),
   tier: z.enum(["essential", "professional", "advanced", "enterprise"]),
+  locationCount: z.number().min(1, "Must have at least 1 location").max(500, "Maximum 500 locations"),
   storeId: z.string().min(1, "Store ID is required")
 });
 
@@ -112,6 +113,7 @@ export default function Billing() {
       contactName: "",
       contactEmail: "",
       tier: "enterprise",
+      locationCount: 100,
       storeId: "bbfd8b50-d1f8-4cd2-abac-cc736c229977"
     }
   });
@@ -204,21 +206,11 @@ export default function Billing() {
                     <span className="text-card-foreground capitalize">{form.getValues('tier')}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Location Range:</span>
-                    <span className="text-card-foreground">
-                      {(() => {
-                        const tierRanges = { 
-                          essential: '1-19 locations', 
-                          professional: '20-49 locations', 
-                          advanced: '50-99 locations', 
-                          enterprise: '100+ locations' 
-                        };
-                        return tierRanges[form.getValues('tier') as keyof typeof tierRanges] || 'Select tier';
-                      })()}
-                    </span>
+                    <span className="text-muted-foreground">Locations:</span>
+                    <span className="text-card-foreground">{form.getValues('locationCount')}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Starting At:</span>
+                    <span className="text-muted-foreground">Monthly Total:</span>
                     <span className="text-primary font-semibold">
                       ${subscriptionResponse.billing.monthlyAmount.toLocaleString()}/month
                     </span>
@@ -313,37 +305,61 @@ export default function Billing() {
                   />
                 </div>
 
-                {/* Service Tier Selection */}
-                <FormField
-                  control={form.control}
-                  name="tier"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-card-foreground">Enterprise Service Tier</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value} data-testid="select-tier">
+                {/* Service Configuration */}
+                <div className="grid gap-4 md:grid-cols-2">
+                  <FormField
+                    control={form.control}
+                    name="tier"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-card-foreground">Enterprise Service Tier</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value} data-testid="select-tier">
+                          <FormControl>
+                            <SelectTrigger className="bg-muted border-gray-700 text-card-foreground">
+                              <SelectValue placeholder="Select service tier" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent className="bg-muted border-gray-700">
+                            <SelectItem value="essential">Essential - 1-19 locations ($2,750/location)</SelectItem>
+                            <SelectItem value="professional">Professional - 20-49 locations ($2,400/location)</SelectItem>
+                            <SelectItem value="advanced">Advanced - 50-99 locations ($2,100/location)</SelectItem>
+                            <SelectItem value="enterprise">Enterprise - 100+ locations ($1,950/location)</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  
+                  <FormField
+                    control={form.control}
+                    name="locationCount"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-card-foreground">Number of Locations</FormLabel>
                         <FormControl>
-                          <SelectTrigger className="bg-muted border-gray-700 text-card-foreground">
-                            <SelectValue placeholder="Select service tier" />
-                          </SelectTrigger>
+                          <Input 
+                            {...field} 
+                            type="number"
+                            min="1"
+                            max="500"
+                            onChange={(e) => field.onChange(parseInt(e.target.value) || 1)}
+                            className="bg-muted border-gray-700 text-card-foreground"
+                            data-testid="input-location-count"
+                          />
                         </FormControl>
-                        <SelectContent className="bg-muted border-gray-700">
-                          <SelectItem value="essential">Essential - 1-19 locations ($2,750/location)</SelectItem>
-                          <SelectItem value="professional">Professional - 20-49 locations ($2,400/location)</SelectItem>
-                          <SelectItem value="advanced">Advanced - 50-99 locations ($2,100/location)</SelectItem>
-                          <SelectItem value="enterprise">Enterprise - 100+ locations ($1,950/location)</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
 
                 {/* Pricing Preview */}
-                {form.watch('tier') && (
+                {form.watch('tier') && form.watch('locationCount') && (
                   <div className="bg-muted p-4 rounded-lg">
                     <h3 className="text-card-foreground font-semibold mb-3 flex items-center gap-2">
                       <DollarSign className="h-4 w-4" />
-                      Service Tier Details
+                      Pricing Summary
                     </h3>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
@@ -351,18 +367,8 @@ export default function Billing() {
                         <span className="text-card-foreground capitalize">{form.watch('tier')}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-muted-foreground">Location Range:</span>
-                        <span className="text-card-foreground">
-                          {(() => {
-                            const tierRanges = { 
-                              essential: '1-19 locations', 
-                              professional: '20-49 locations', 
-                              advanced: '50-99 locations', 
-                              enterprise: '100+ locations' 
-                            };
-                            return tierRanges[form.watch('tier') as keyof typeof tierRanges] || 'Select tier';
-                          })()}
-                        </span>
+                        <span className="text-muted-foreground">Locations:</span>
+                        <span className="text-card-foreground">{form.watch('locationCount')}</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">Per Location:</span>
@@ -374,14 +380,12 @@ export default function Billing() {
                         </span>
                       </div>
                       <div className="border-t border-gray-700 pt-2 flex justify-between text-lg">
-                        <span className="text-muted-foreground font-semibold">Starting At:</span>
+                        <span className="text-muted-foreground font-semibold">Monthly Total:</span>
                         <span className="text-primary font-bold" data-testid="text-pricing-total">
                           ${(() => {
                             const tierPricing = { essential: 2750, professional: 2400, advanced: 2100, enterprise: 1950 };
-                            const tierMinLocations = { essential: 1, professional: 20, advanced: 50, enterprise: 100 };
                             const pricePerLocation = tierPricing[form.watch('tier') as keyof typeof tierPricing] || 1950;
-                            const minLocations = tierMinLocations[form.watch('tier') as keyof typeof tierMinLocations] || 100;
-                            return (pricePerLocation * minLocations).toLocaleString();
+                            return (pricePerLocation * form.watch('locationCount')).toLocaleString();
                           })()}/month
                         </span>
                       </div>
