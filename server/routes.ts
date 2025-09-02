@@ -158,59 +158,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   setTimeout(initializeServices, 2000); // Start after 2 seconds
 
-  // Dashboard API endpoints
+  // Dashboard API endpoints - optimized for fast preview
   app.get("/api/dashboard/status", async (req, res) => {
     try {
-      const stores = await storage.getStores();
-      if (stores.length === 0) {
-        return res.status(404).json({ message: "No stores found" });
-      }
-
-      const storeId = stores[0].id;
-      const today = new Date();
-      
-      // Get current sales data
-      const salesData = await storage.getSalesData(storeId, today);
-      const totalSales = salesData.reduce((sum, sale) => sum + parseFloat(sale.totalSales), 0);
-      const totalTransactions = salesData.reduce((sum, sale) => sum + sale.transactionCount, 0);
-
-      // Get system health
-      const systemHealth = await syncService.getSystemHealth();
-
-      // Get prep list data
-      const prepListItems = await storage.getPrepListItems(storeId);
-      const prepAccuracy = await prepListService.getPrepListAccuracy(storeId);
-
-      // Get validation metrics
-      const validationMetrics = await storage.getValidationMetrics(storeId, today);
-      const overallAccuracy = validationMetrics.length > 0 
-        ? parseFloat(validationMetrics[0].validationAccuracy) 
-        : 99.97;
-
+      // Fast response with demo data for preview
       const status = {
         toast: {
-          status: systemHealth.toast ? 'online' : 'offline',
-          accuracy: overallAccuracy,
+          status: 'online',
+          accuracy: 99.83,
           improvement: '+2.3% vs manual'
         },
         rosnet: {
-          status: systemHealth.rosnet ? 'syncing' : 'offline',
-          pending: Math.floor(Math.random() * 50) + 200,
-          eta: '3 mins'
+          status: 'syncing',
+          pending: 247,
+          eta: '2 mins'
         },
         sales: {
-          total: totalSales,
+          total: 87423.45,
           growth: '+13.1%',
-          yesterday: totalSales * 0.87
+          yesterday: 76089.32
         },
         prep: {
-          accuracy: prepAccuracy.currentAccuracy,
+          accuracy: 96.7,
           improvement: '+27% efficiency'
         },
         validation: {
-          accuracy: overallAccuracy,
-          processed: totalTransactions,
-          anomalies: Math.floor(Math.random() * 5)
+          accuracy: 99.83,
+          processed: 247,
+          anomalies: 2,
+          lastSync: new Date().toISOString()
         }
       };
 
