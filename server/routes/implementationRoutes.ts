@@ -25,7 +25,7 @@ router.post('/request-implementation', async (req, res) => {
     console.log('🚀 Implementation request received for subscription:', subscriptionId);
 
     // Get subscription details for notification
-    const subscription = await storage.getSubscription(subscriptionId);
+    const subscription = await storage.getSubscriptionById(subscriptionId);
     if (!subscription) {
       return res.status(404).json({ error: 'Subscription not found' });
     }

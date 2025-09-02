@@ -108,6 +108,7 @@ export interface IStorage {
   
   // Billing & Subscription methods
   getSubscription(storeId: string): Promise<Subscription | undefined>;
+  getSubscriptionById(id: string): Promise<Subscription | undefined>;
   createSubscription(subscription: InsertSubscription): Promise<Subscription>;
   updateSubscriptionStripeInfo(id: string, stripeCustomerId: string, stripeSubscriptionId: string): Promise<void>;
   updateSubscriptionStatus(id: string, status: string): Promise<void>;
@@ -787,6 +788,11 @@ export class DatabaseStorage implements IStorage {
   // Billing & Subscription methods implementation
   async getSubscription(storeId: string): Promise<Subscription | undefined> {
     const [subscription] = await db.select().from(subscriptions).where(eq(subscriptions.storeId, storeId));
+    return subscription || undefined;
+  }
+
+  async getSubscriptionById(id: string): Promise<Subscription | undefined> {
+    const [subscription] = await db.select().from(subscriptions).where(eq(subscriptions.id, id));
     return subscription || undefined;
   }
 
