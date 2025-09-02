@@ -23,6 +23,7 @@ import { securityMonitoring } from "./services/securityMonitoringService";
 import billingRoutes from "./routes/billingRoutes";
 import implementationRoutes from "./routes/implementationRoutes";
 import { testRoutes } from "./routes/testRoutes";
+import { debugEmailRoutes } from "./routes/debugEmailRoutes";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
@@ -491,6 +492,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.use("/api/billing", billingRoutes);
   app.use("/api/implementation", implementationRoutes);
   app.use("/api", testRoutes);
+  app.use("/api", debugEmailRoutes);
 
   // Periodic broadcast of sync status
   setInterval(async () => {
