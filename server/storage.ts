@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Store, type InsertStore, type SalesData, type InsertSalesData, type InventoryData, type InsertInventoryData, type PrepListItem, type InsertPrepListItem, type SyncOperation, type InsertSyncOperation, type AuditLog, type InsertAuditLog, type ValidationMetric, type InsertValidationMetric, type Employee, type InsertEmployee, type Shift, type InsertShift, type TimeOffRequest, type InsertTimeOffRequest, type ShiftSwapRequest, type InsertShiftSwapRequest, type LaborBudget, type InsertLaborBudget, type ComplianceRule, type InsertComplianceRule, type Vendor, type InsertVendor, type StoreVendorCredential, type InsertStoreVendorCredential, type VendorProduct, type InsertVendorProduct, type ProductMapping, type InsertProductMapping, type OrderingRule, type InsertOrderingRule, type VendorOrder, type InsertVendorOrder, type VendorOrderItem, type InsertVendorOrderItem, type OrderingAnalytics, type InsertOrderingAnalytics, type Subscription, type InsertSubscription, type BillingEvent, type InsertBillingEvent, users, stores, salesData, inventoryData, prepListItems, syncOperations, auditLogs, validationMetrics, employees, shifts, timeOffRequests, shiftSwapRequests, laborBudgets, complianceRules, vendors, storeVendorCredentials, vendorProducts, productMapping, orderingRules, vendorOrders, vendorOrderItems, orderingAnalytics, subscriptions, billingEvents } from "@shared/schema";
+import { type User, type InsertUser, type Store, type InsertStore, type SalesData, type InsertSalesData, type InventoryData, type InsertInventoryData, type PrepListItem, type InsertPrepListItem, type SyncOperation, type InsertSyncOperation, type AuditLog, type InsertAuditLog, type ValidationMetric, type InsertValidationMetric, type Employee, type InsertEmployee, type Shift, type InsertShift, type TimeOffRequest, type InsertTimeOffRequest, type ShiftSwapRequest, type InsertShiftSwapRequest, type LaborBudget, type InsertLaborBudget, type ComplianceRule, type InsertComplianceRule, type Vendor, type InsertVendor, type StoreVendorCredential, type InsertStoreVendorCredential, type VendorProduct, type InsertVendorProduct, type ProductMapping, type InsertProductMapping, type OrderingRule, type InsertOrderingRule, type VendorOrder, type InsertVendorOrder, type VendorOrderItem, type InsertVendorOrderItem, type OrderingAnalytics, type InsertOrderingAnalytics, type Subscription, type InsertSubscription, type BillingEvent, type InsertBillingEvent, type ImplementationRequest, type InsertImplementationRequest, type ClientCredential, type InsertClientCredential, type ImplementationStep, type InsertImplementationStep, type ImplementationNotification, type InsertImplementationNotification, users, stores, salesData, inventoryData, prepListItems, syncOperations, auditLogs, validationMetrics, employees, shifts, timeOffRequests, shiftSwapRequests, laborBudgets, complianceRules, vendors, storeVendorCredentials, vendorProducts, productMapping, orderingRules, vendorOrders, vendorOrderItems, orderingAnalytics, subscriptions, billingEvents, implementationRequests, clientCredentials, implementationSteps, implementationNotifications } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, gte, lte } from "drizzle-orm";
 import { randomUUID } from "crypto";
@@ -114,6 +114,20 @@ export interface IStorage {
   
   createBillingEvent(event: InsertBillingEvent): Promise<BillingEvent>;
   getBillingEvents(subscriptionId: string): Promise<BillingEvent[]>;
+
+  // Implementation management methods
+  getImplementationRequest(id: string): Promise<ImplementationRequest | undefined>;
+  createImplementationRequest(request: InsertImplementationRequest): Promise<ImplementationRequest>;
+  updateImplementationRequest(id: string, updates: Partial<ImplementationRequest>): Promise<void>;
+  
+  createClientCredential(credential: InsertClientCredential): Promise<ClientCredential>;
+  getClientCredentials(implementationId: string): Promise<ClientCredential[]>;
+  
+  getImplementationSteps(implementationId: string): Promise<ImplementationStep[]>;
+  createImplementationStep(step: InsertImplementationStep): Promise<ImplementationStep>;
+  updateImplementationStep(implementationId: string, stepName: string, updates: Partial<ImplementationStep>): Promise<void>;
+  
+  createImplementationNotification(notification: InsertImplementationNotification): Promise<ImplementationNotification>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -814,6 +828,78 @@ export class DatabaseStorage implements IStorage {
 
   async getBillingEvents(subscriptionId: string): Promise<BillingEvent[]> {
     return await db.select().from(billingEvents).where(eq(billingEvents.subscriptionId, subscriptionId)).orderBy(desc(billingEvents.timestamp));
+  }
+
+  // Implementation management methods
+  async getImplementationRequest(id: string): Promise<ImplementationRequest | undefined> {
+    const [request] = await db.select().from(implementationRequests).where(eq(implementationRequests.id, id));
+    return request || undefined;
+  }
+
+  async createImplementationRequest(insertRequest: InsertImplementationRequest): Promise<ImplementationRequest> {
+    const id = randomUUID();
+    const request: ImplementationRequest = { 
+      ...insertRequest, 
+      id,
+      requestedAt: new Date(),
+      updatedAt: new Date()
+    };
+    const [createdRequest] = await db.insert(implementationRequests).values(request).returning();
+    return createdRequest;
+  }
+
+  async updateImplementationRequest(id: string, updates: Partial<ImplementationRequest>): Promise<void> {
+    await db.update(implementationRequests)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(implementationRequests.id, id));
+  }
+
+  async createClientCredential(insertCredential: InsertClientCredential): Promise<ClientCredential> {
+    const id = randomUUID();
+    const credential: ClientCredential = { 
+      ...insertCredential, 
+      id,
+      submittedAt: new Date()
+    };
+    const [createdCredential] = await db.insert(clientCredentials).values(credential).returning();
+    return createdCredential;
+  }
+
+  async getClientCredentials(implementationId: string): Promise<ClientCredential[]> {
+    return await db.select().from(clientCredentials)
+      .where(eq(clientCredentials.implementationId, implementationId));
+  }
+
+  async getImplementationSteps(implementationId: string): Promise<ImplementationStep[]> {
+    return await db.select().from(implementationSteps)
+      .where(eq(implementationSteps.implementationId, implementationId));
+  }
+
+  async createImplementationStep(insertStep: InsertImplementationStep): Promise<ImplementationStep> {
+    const id = randomUUID();
+    const step: ImplementationStep = { ...insertStep, id };
+    const [createdStep] = await db.insert(implementationSteps).values(step).returning();
+    return createdStep;
+  }
+
+  async updateImplementationStep(implementationId: string, stepName: string, updates: Partial<ImplementationStep>): Promise<void> {
+    await db.update(implementationSteps)
+      .set(updates)
+      .where(and(
+        eq(implementationSteps.implementationId, implementationId),
+        eq(implementationSteps.stepName, stepName)
+      ));
+  }
+
+  async createImplementationNotification(insertNotification: InsertImplementationNotification): Promise<ImplementationNotification> {
+    const id = randomUUID();
+    const notification: ImplementationNotification = { 
+      ...insertNotification, 
+      id,
+      sentAt: new Date()
+    };
+    const [createdNotification] = await db.insert(implementationNotifications).values(notification).returning();
+    return createdNotification;
   }
 }
 

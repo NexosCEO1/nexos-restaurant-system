@@ -12,7 +12,8 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import { CreditCard, Building2, Users, DollarSign, CheckCircle, Loader2 } from "lucide-react";
+import { CreditCard, Building2, Users, DollarSign, CheckCircle, Loader2, Rocket, Calendar, Phone, Mail } from "lucide-react";
+import { Label } from "@/components/ui/label";
 
 if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
   throw new Error('Missing required Stripe key: VITE_STRIPE_PUBLIC_KEY');
@@ -470,6 +471,178 @@ export default function Billing() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Implementation Request Section - Only show for active subscriptions */}
+      {(subscription as any) && (subscription as any).status === 'active' && (
+        <div className="mt-8 space-y-6">
+          <div className="text-center">
+            <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-200 mb-2">Ready to Go Live?</h2>
+            <p className="text-slate-600 dark:text-slate-400">
+              Your NEXOS subscription is active. Begin implementation to automate your restaurant operations.
+            </p>
+          </div>
+          <ImplementationRequestForm subscription={subscription as any} />
+        </div>
+      )}
     </div>
+  );
+};
+
+// Implementation Request Component
+const ImplementationRequestForm = ({ subscription }: { subscription: any }) => {
+  const { toast } = useToast();
+  const [isRequesting, setIsRequesting] = useState(false);
+  const [formData, setFormData] = useState({
+    contactName: '',
+    contactEmail: '',
+    contactPhone: '',
+    preferredStartDate: ''
+  });
+
+  const requestImplementation = useMutation({
+    mutationFn: async (data: any) => {
+      return await apiRequest("POST", "/api/implementation/request-implementation", data);
+    },
+    onSuccess: () => {
+      toast({
+        title: "🚀 Implementation Request Sent!",
+        description: "NEXOS team will contact you within 24 hours to begin setup.",
+      });
+      setIsRequesting(false);
+    },
+    onError: (error) => {
+      toast({
+        title: "Request Failed",
+        description: "Please try again or contact support.",
+        variant: "destructive",
+      });
+      setIsRequesting(false);
+    }
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.contactName || !formData.contactEmail) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in all required fields.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsRequesting(true);
+    requestImplementation.mutate({
+      subscriptionId: subscription.id,
+      ...formData
+    });
+  };
+
+  return (
+    <Card className="border-cyan-200 dark:border-cyan-800">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-cyan-700 dark:text-cyan-300">
+          <Rocket className="h-5 w-5" />
+          Begin NEXOS Implementation
+        </CardTitle>
+        <CardDescription>
+          Ready to automate your restaurant operations? Our team will implement NEXOS and eliminate manual processes.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <Label htmlFor="contactName" className="flex items-center gap-2">
+                <Users className="h-4 w-4" />
+                Primary Contact Name *
+              </Label>
+              <Input
+                id="contactName"
+                data-testid="input-contact-name"
+                value={formData.contactName}
+                onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
+                placeholder="Manager name"
+                required
+              />
+            </div>
+            <div>
+              <Label htmlFor="contactEmail" className="flex items-center gap-2">
+                <Mail className="h-4 w-4" />
+                Email Address *
+              </Label>
+              <Input
+                id="contactEmail"
+                data-testid="input-contact-email"
+                type="email"
+                value={formData.contactEmail}
+                onChange={(e) => setFormData({ ...formData, contactEmail: e.target.value })}
+                placeholder="manager@restaurant.com"
+                required
+              />
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <Label htmlFor="contactPhone" className="flex items-center gap-2">
+                <Phone className="h-4 w-4" />
+                Phone Number
+              </Label>
+              <Input
+                id="contactPhone"
+                data-testid="input-contact-phone"
+                value={formData.contactPhone}
+                onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
+                placeholder="(555) 123-4567"
+              />
+            </div>
+            <div>
+              <Label htmlFor="preferredStartDate" className="flex items-center gap-2">
+                <Calendar className="h-4 w-4" />
+                Preferred Start Date
+              </Label>
+              <Input
+                id="preferredStartDate"
+                data-testid="input-preferred-start-date"
+                type="date"
+                value={formData.preferredStartDate}
+                onChange={(e) => setFormData({ ...formData, preferredStartDate: e.target.value })}
+              />
+            </div>
+          </div>
+
+          <div className="bg-cyan-50 dark:bg-cyan-950 p-4 rounded-lg border border-cyan-200 dark:border-cyan-800">
+            <h4 className="font-semibold text-cyan-900 dark:text-cyan-100 mb-2">Implementation Includes:</h4>
+            <ul className="text-sm text-cyan-800 dark:text-cyan-200 space-y-1">
+              <li>• Toast POS → Rosnet automatic sync setup</li>
+              <li>• AI-powered prep list generation</li>
+              <li>• Automated vendor ordering system</li>
+              <li>• Real-time data validation</li>
+              <li>• Training and go-live support</li>
+            </ul>
+          </div>
+
+          <Button 
+            type="submit" 
+            data-testid="button-begin-implementation"
+            className="w-full bg-cyan-600 hover:bg-cyan-700 text-white"
+            disabled={isRequesting}
+          >
+            {isRequesting ? (
+              <>
+                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                Sending Request...
+              </>
+            ) : (
+              <>
+                <Rocket className="h-4 w-4 mr-2" />
+                Begin Implementation
+              </>
+            )}
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
   );
 }

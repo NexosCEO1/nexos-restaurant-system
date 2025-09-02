@@ -21,6 +21,7 @@ import { DailySalesReportService } from "./services/dailySalesReportService";
 import { registerSecurityRoutes } from "./routes/securityRoutes";
 import { securityMonitoring } from "./services/securityMonitoringService";
 import billingRoutes from "./routes/billingRoutes";
+import implementationRoutes from "./routes/implementationRoutes";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
@@ -487,6 +488,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Mount NEXOS automated billing routes
   app.use("/api/billing", billingRoutes);
+  app.use("/api/implementation", implementationRoutes);
 
   // Periodic broadcast of sync status
   setInterval(async () => {
