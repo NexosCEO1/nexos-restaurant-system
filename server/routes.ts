@@ -11,6 +11,7 @@ const schedulingService = new AISchedulingService(storage);
 import { insertUserSchema, insertStoreSchema } from "@shared/schema";
 import cron from "node-cron";
 import vendorOrderingRoutes from "./routes/vendorOrderingRoutes";
+import { multiPOSRoutes } from "./routes/multiPOSRoutes";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
@@ -441,6 +442,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Mount vendor ordering routes
   app.use("/api/vendor-ordering", vendorOrderingRoutes);
+  
+  // Mount multi-POS integration routes  
+  app.use("/api/multi-pos", multiPOSRoutes);
 
   // Periodic broadcast of sync status
   setInterval(async () => {

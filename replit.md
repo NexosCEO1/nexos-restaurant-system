@@ -51,3 +51,24 @@ Preferred communication style: Simple, everyday language.
 - **Data Validation**: Multi-layer validation including completeness, consistency, accuracy, and timeliness metrics
 
 The architecture emphasizes real-time data flow, automated validation, and AI-enhanced operational efficiency while maintaining data integrity and providing comprehensive audit trails for restaurant operations.
+
+## Multi-POS System Integration
+
+NEXOS now supports universal POS system integration, enabling seamless operation across different restaurant technology platforms:
+
+### Supported POS Systems
+- **Toast POS**: Leading restaurant POS with comprehensive API integration
+- **TRAY POS**: Dine Brands enterprise system (IHOP, Applebee's) with employee clock-in functionality  
+- **Clover POS**: Enterprise-grade payment processing and inventory management (available for future integration)
+
+### Universal Data Translation
+- **Unified Interface**: All POS systems translate to standardized data formats
+- **Real-time Sync**: Automatic synchronization regardless of POS platform
+- **Seamless Migration**: Easy transition between different POS systems during rollout
+
+### Enterprise Deployment Strategy
+- **Gradual Rollout**: Deploy across existing Toast locations while integrating TRAY locations
+- **Brand Agnostic**: Works with IHOP, Applebee's, and independent restaurant operations
+- **Credential Management**: Secure API key management for multiple POS systems
+
+This multi-POS capability ensures smooth enterprise deployment across Doherty Enterprises' diverse restaurant portfolio without disrupting existing operational workflows.

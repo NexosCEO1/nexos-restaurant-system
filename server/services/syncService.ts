@@ -2,40 +2,80 @@ import { storage } from "../storage";
 import { toastAPI } from "./toastAPI";
 import { rosnetAPI } from "./rosnetAPI";
 import { validationService } from "./validationService";
+import { POSAdapterFactory } from './adapters/basePOSAdapter';
 import type { InsertSyncOperation, InsertAuditLog, InsertSalesData, InsertInventoryData } from "@shared/schema";
+
+// Register all POS adapters
+import './adapters/toastAdapter';
+import './adapters/cloverAdapter'; 
+import './adapters/trayAdapter'; // Dine Brands TRAY POS
 
 export class SyncService {
   private isRunning: boolean = false;
   private syncQueue: Array<{ type: string; priority: number; data: any }> = [];
+  private supportedPOSSystems: string[] = ['toast', 'tray']; // Support both Toast and TRAY POS
 
-  async startRealtimeSync(storeId: string): Promise<void> {
+  async startRealtimeSync(storeId: string, posSystem: string = 'toast'): Promise<void> {
     if (this.isRunning) {
       console.log('Sync service already running');
       return;
     }
 
     this.isRunning = true;
-    console.log('Starting real-time sync service...');
+    console.log(`Starting real-time sync service for ${posSystem.toUpperCase()} POS...`);
+    
+    // Validate POS system support
+    if (!this.supportedPOSSystems.includes(posSystem.toLowerCase())) {
+      console.warn(`POS system '${posSystem}' not supported. Defaulting to Toast.`);
+      posSystem = 'toast';
+    }
 
     // Run sync every 2 minutes for real-time updates
     setInterval(async () => {
       if (this.isRunning) {
-        await this.performIncrementalSync(storeId);
+        await this.performIncrementalSync(storeId, posSystem);
       }
     }, 2 * 60 * 1000);
 
     // Initial sync
-    await this.performFullSync(storeId);
+    await this.performFullSync(storeId, posSystem);
+  }
+  
+  /**
+   * Multi-POS sync method - supports both Toast and TRAY POS systems
+   */
+  async startMultiPOSSync(locations: Array<{ storeId: string; posSystem: string }>): Promise<void> {
+    console.log('🔄 Starting Multi-POS synchronization across all Doherty Enterprises locations...');
+    console.log(`📊 Syncing ${locations.length} locations: Toast + TRAY POS systems`);
+    
+    for (const location of locations) {
+      try {
+        // Validate POS adapter exists
+        const adapter = POSAdapterFactory.createAdapter(location.posSystem);
+        const isConnected = await adapter.validateConnection();
+        
+        if (isConnected) {
+          console.log(`✅ ${location.posSystem.toUpperCase()} POS connected for store ${location.storeId}`);
+          await this.performFullSync(location.storeId, location.posSystem);
+        } else {
+          console.warn(`⚠️  ${location.posSystem.toUpperCase()} POS connection failed for store ${location.storeId}`);
+        }
+      } catch (error) {
+        console.error(`❌ Multi-POS sync failed for ${location.storeId} (${location.posSystem}):`, error);
+      }
+    }
+    
+    console.log('🎯 Multi-POS synchronization complete across all locations');
   }
 
-  async performFullSync(storeId: string): Promise<void> {
+  async performFullSync(storeId: string, posSystem: string = 'toast'): Promise<void> {
     console.log('Performing full data synchronization...');
 
     try {
-      // Create sync operation record
+      // Create sync operation record  
       const syncOperation = await storage.createSyncOperation({
         operationType: 'full_sync',
-        source: 'toast',
+        source: posSystem,
         target: 'rosnet',
         status: 'in_progress',
         totalRecords: 0
@@ -93,7 +133,7 @@ export class SyncService {
     }
   }
 
-  async performIncrementalSync(storeId: string): Promise<void> {
+  async performIncrementalSync(storeId: string, posSystem: string = 'toast'): Promise<void> {
     console.log('Performing incremental sync...');
 
     try {
