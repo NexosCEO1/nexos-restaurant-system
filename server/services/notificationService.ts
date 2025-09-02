@@ -35,7 +35,7 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
 // NEXOS Implementation Notification Service
 export class NEXOSNotificationService {
   private static readonly NEXOS_TEAM_EMAIL = "implementations@nexos.io"; // Your business email
-  private static readonly FROM_EMAIL = "noreply@nexos.io" as string; // Must be verified in SendGrid
+  private static readonly FROM_EMAIL = process.env.SENDGRID_FROM_EMAIL || "noreply@nexos.io"; // Must be verified in SendGrid
 
   // Notify NEXOS team when client requests implementation
   static async notifyImplementationRequested(data: {
