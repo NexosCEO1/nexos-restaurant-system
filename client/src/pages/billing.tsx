@@ -111,7 +111,7 @@ export default function Billing() {
 
   // Fetch existing subscription if any
   const { data: subscription, isLoading: subscriptionLoading } = useQuery({
-    queryKey: ['/api/billing/subscription'],
+    queryKey: ['/api/billing/subscription/bbfd8b50-d1f8-4cd2-abac-cc736c229977'],
     retry: false,
   });
 
@@ -480,7 +480,7 @@ export default function Billing() {
       </div>
 
       {/* Implementation Request Section - Only show for active subscriptions */}
-      {(subscription as any) && (subscription as any).status === 'active' && (
+      {subscription && (subscription as any)?.subscription?.status === 'active' ? (
         <div className="mt-8 space-y-6">
           <div className="text-center">
             <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-200 mb-2">Ready to Go Live?</h2>
@@ -488,9 +488,9 @@ export default function Billing() {
               Your NEXOS subscription is active. Begin implementation to automate your restaurant operations.
             </p>
           </div>
-          <ImplementationRequestForm subscription={subscription as any} />
+          <ImplementationRequestForm subscription={(subscription as any)?.subscription} />
         </div>
-      )}
+      ) : null}
       
       <Footer />
     </div>
