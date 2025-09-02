@@ -402,8 +402,78 @@ export type InsertVendorOrderItem = z.infer<typeof insertVendorOrderItemSchema>;
 export type OrderingAnalytics = typeof orderingAnalytics.$inferSelect;
 export type InsertOrderingAnalytics = z.infer<typeof insertOrderingAnalyticsSchema>;
 
+// Implementation Management System
+export const implementationRequests = pgTable("implementation_requests", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  subscriptionId: text("subscription_id").notNull(),
+  storeId: text("store_id").notNull(),
+  contactName: text("contact_name").notNull(),
+  contactEmail: text("contact_email").notNull(),
+  contactPhone: text("contact_phone"),
+  status: text("status").notNull().default("requested"), // 'requested', 'credential_collection', 'testing', 'live', 'completed'
+  tier: text("tier").notNull(),
+  locationCount: integer("location_count").notNull(),
+  preferredStartDate: timestamp("preferred_start_date"),
+  actualStartDate: timestamp("actual_start_date"),
+  completedDate: timestamp("completed_date"),
+  nexosTeamAssigned: text("nexos_team_assigned"), // NEXOS team member handling implementation
+  implementationNotes: text("implementation_notes"),
+  requestedAt: timestamp("requested_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const clientCredentials = pgTable("client_credentials", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  implementationId: text("implementation_id").notNull(),
+  systemType: text("system_type").notNull(), // 'toast', 'clover', 'rosnet', 'square', 'tray'
+  credentialType: text("credential_type").notNull(), // 'api_key', 'username_password', 'oauth_token'
+  encryptedCredentials: text("encrypted_credentials").notNull(), // Military-grade encrypted credentials
+  testSuccessful: boolean("test_successful").default(false),
+  lastTested: timestamp("last_tested"),
+  isActive: boolean("is_active").default(true),
+  submittedAt: timestamp("submitted_at").defaultNow(),
+});
+
+export const implementationSteps = pgTable("implementation_steps", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  implementationId: text("implementation_id").notNull(),
+  stepName: text("step_name").notNull(), // 'credentials_received', 'toast_connected', 'rosnet_connected', 'test_sync', 'go_live'
+  status: text("status").notNull().default("pending"), // 'pending', 'in_progress', 'completed', 'failed'
+  startedAt: timestamp("started_at"),
+  completedAt: timestamp("completed_at"),
+  completedBy: text("completed_by"), // NEXOS team member who completed step
+  notes: text("notes"),
+  errorMessage: text("error_message"),
+});
+
+export const implementationNotifications = pgTable("implementation_notifications", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  implementationId: text("implementation_id").notNull(),
+  notificationType: text("notification_type").notNull(), // 'implementation_requested', 'credentials_needed', 'testing_complete', 'go_live_ready'
+  sentTo: text("sent_to").notNull(), // Email address
+  sentAt: timestamp("sent_at").defaultNow(),
+  emailProvider: text("email_provider").default("sendgrid"),
+  status: text("status").default("sent"), // 'sent', 'failed', 'bounced'
+});
+
+// Implementation insert schemas
+export const insertImplementationRequestSchema = createInsertSchema(implementationRequests).omit({ id: true, requestedAt: true, updatedAt: true });
+export const insertClientCredentialSchema = createInsertSchema(clientCredentials).omit({ id: true, submittedAt: true });
+export const insertImplementationStepSchema = createInsertSchema(implementationSteps).omit({ id: true });
+export const insertImplementationNotificationSchema = createInsertSchema(implementationNotifications).omit({ id: true, sentAt: true });
+
 // Billing types
 export type Subscription = typeof subscriptions.$inferSelect;
 export type InsertSubscription = z.infer<typeof insertSubscriptionSchema>;
 export type BillingEvent = typeof billingEvents.$inferSelect;
 export type InsertBillingEvent = z.infer<typeof insertBillingEventSchema>;
+
+// Implementation types
+export type ImplementationRequest = typeof implementationRequests.$inferSelect;
+export type InsertImplementationRequest = z.infer<typeof insertImplementationRequestSchema>;
+export type ClientCredential = typeof clientCredentials.$inferSelect;
+export type InsertClientCredential = z.infer<typeof insertClientCredentialSchema>;
+export type ImplementationStep = typeof implementationSteps.$inferSelect;
+export type InsertImplementationStep = z.infer<typeof insertImplementationStepSchema>;
+export type ImplementationNotification = typeof implementationNotifications.$inferSelect;
+export type InsertImplementationNotification = z.infer<typeof insertImplementationNotificationSchema>;
