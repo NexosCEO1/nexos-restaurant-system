@@ -253,23 +253,30 @@ export default function Billing() {
                 </div>
               </div>
 
-              <Elements 
-                stripe={stripePromise} 
-                options={{ 
-                  clientSecret: subscriptionResponse.clientSecret,
-                  appearance: {
-                    theme: 'night',
-                    variables: {
-                      colorPrimary: '#0891b2',
+              {subscriptionResponse?.clientSecret ? (
+                <Elements 
+                  stripe={stripePromise} 
+                  options={{ 
+                    clientSecret: subscriptionResponse.clientSecret,
+                    appearance: {
+                      theme: 'night',
+                      variables: {
+                        colorPrimary: '#0891b2',
+                      }
                     }
-                  }
-                }}
-              >
-                <PaymentForm 
-                  subscriptionData={{ ...form.getValues(), clientSecret: subscriptionResponse.clientSecret }}
-                  onSuccess={handlePaymentSuccess}
-                />
-              </Elements>
+                  }}
+                >
+                  <PaymentForm 
+                    subscriptionData={{ ...form.getValues(), clientSecret: subscriptionResponse.clientSecret }}
+                    onSuccess={handlePaymentSuccess}
+                  />
+                </Elements>
+              ) : (
+                <div className="text-center py-8">
+                  <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full mx-auto mb-4" />
+                  <p className="text-muted-foreground">Setting up secure payment processing...</p>
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>
