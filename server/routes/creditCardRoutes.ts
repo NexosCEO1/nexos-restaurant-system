@@ -11,9 +11,9 @@ const router = Router();
 router.post('/batch/:storeId', async (req, res) => {
   try {
     const { storeId } = req.params;
-    const { posSystem = 'toast' } = req.body;
+    const { posSystem } = req.body; // Let service auto-detect if not provided
 
-    console.log(`🔐 Manual credit card batch requested for store ${storeId}`);
+    console.log(`🔐 Universal credit card batch requested for store ${storeId}`);
 
     const result = await creditCardBatchService.processBatch(storeId, posSystem);
 

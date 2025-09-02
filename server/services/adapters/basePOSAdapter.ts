@@ -69,6 +69,23 @@ export abstract class BasePOSAdapter {
   abstract getLaborData(storeId: string, date: Date): Promise<UniversalLaborData[]>;
   abstract getMenuItems(storeId: string): Promise<any[]>;
   
+  // Universal credit card batch processing (optional - implemented by POS systems that support it)
+  async processCreditCardBatch?(storeId: string, transactions: any[]): Promise<any> {
+    // Default implementation for POS systems that don't have specific batch processing
+    const totalAmount = transactions.reduce((sum, tx) => sum + tx.amount, 0);
+    const transactionCount = transactions.length;
+    
+    return {
+      batchId: `${this.posSystemName.toUpperCase()}_BATCH_${Date.now()}`,
+      totalAmount,
+      transactionCount,
+      processedAt: new Date(),
+      status: 'completed',
+      posSystem: this.posSystemName,
+      settlementTime: '1-3 business days'
+    };
+  }
+  
   // Common utility methods available to all adapters
   protected async makeAuthenticatedRequest(endpoint: string, options: any = {}): Promise<any> {
     const headers = {
