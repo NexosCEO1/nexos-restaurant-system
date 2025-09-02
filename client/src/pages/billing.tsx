@@ -32,6 +32,154 @@ const subscriptionSchema = z.object({
 
 type SubscriptionFormData = z.infer<typeof subscriptionSchema>;
 
+// Embedded Service Agreement Component for billing workflow
+const ServiceAgreementComponent = ({ 
+  subscriptionId, 
+  onAgreementSigned 
+}: { 
+  subscriptionId: string; 
+  onAgreementSigned: () => void;
+}) => {
+  const [clientSignature, setClientSignature] = useState('');
+  const [executiveTitle, setExecutiveTitle] = useState('');
+  const [companyName, setCompanyName] = useState('');
+  const { toast } = useToast();
+
+  const signAgreementMutation = useMutation({
+    mutationFn: async (signatureData: any) => {
+      const response = await apiRequest("POST", "/api/agreements/sign", signatureData);
+      return response.json();
+    },
+    onSuccess: () => {
+      onAgreementSigned();
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error Signing Agreement",
+        description: error.message || "Failed to process signature",
+        variant: "destructive",
+      });
+    }
+  });
+
+  const handleSign = () => {
+    if (!clientSignature.trim() || !executiveTitle.trim() || !companyName.trim()) {
+      toast({
+        title: "Missing Information",
+        description: "All fields are required for executive verification",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    signAgreementMutation.mutate({
+      subscriptionId,
+      clientSignature: clientSignature.trim(),
+      executiveTitle: executiveTitle.trim(),
+      companyName: companyName.trim(),
+      ipAddress: undefined,
+      userAgent: navigator.userAgent
+    });
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="bg-muted p-6 rounded-lg max-h-96 overflow-y-auto">
+        <h3 className="font-bold text-lg mb-4">NEXOS Enterprise Service Agreement</h3>
+        
+        <div className="space-y-4 text-sm">
+          <div>
+            <h4 className="font-semibold mb-2">1. SERVICE AUTHORIZATION</h4>
+            <p>Client authorizes NEXOS to integrate with existing POS and operational systems for automated restaurant management.</p>
+          </div>
+
+          <div>
+            <h4 className="font-semibold mb-2">2. IMPLEMENTATION TERMS</h4>
+            <ul className="list-disc pl-5 space-y-1">
+              <li>$500 implementation fee due immediately upon signing</li>
+              <li>Monthly service fees begin after 30-day integration period</li>
+              <li>Full system automation within 14 business days</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-semibold mb-2">3. DATA SECURITY</h4>
+            <p>NEXOS employs military-grade AES-256 encryption and maintains SOC 2 Type II compliance for all client data.</p>
+          </div>
+
+          <div>
+            <h4 className="font-semibold mb-2">4. OPERATIONAL GUARANTEE</h4>
+            <p>NEXOS guarantees 99.9% uptime and 24/7 system monitoring for uninterrupted restaurant operations.</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-4 p-4 bg-amber-50 dark:bg-amber-950 rounded-lg border border-amber-200 dark:border-amber-800">
+        <h3 className="font-semibold text-amber-900 dark:text-amber-100">Executive Authorization Required</h3>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <Label htmlFor="executiveTitle" className="text-amber-800 dark:text-amber-200">Executive Title *</Label>
+            <Input
+              id="executiveTitle"
+              data-testid="input-executive-title"
+              value={executiveTitle}
+              onChange={(e) => setExecutiveTitle(e.target.value)}
+              placeholder="CEO, President, Owner, etc."
+              className="bg-background"
+            />
+          </div>
+          <div>
+            <Label htmlFor="companyName" className="text-amber-800 dark:text-amber-200">Legal Company Name *</Label>
+            <Input
+              id="companyName"
+              data-testid="input-company-name"
+              value={companyName}
+              onChange={(e) => setCompanyName(e.target.value)}
+              placeholder="Company LLC, Inc., etc."
+              className="bg-background"
+            />
+          </div>
+        </div>
+
+        <div>
+          <Label htmlFor="clientSignature" className="text-amber-800 dark:text-amber-200">Digital Signature *</Label>
+          <Input
+            id="clientSignature"
+            data-testid="input-digital-signature"
+            value={clientSignature}
+            onChange={(e) => setClientSignature(e.target.value)}
+            placeholder="Type your full legal name"
+            className="bg-background"
+          />
+          <p className="text-xs text-amber-700 dark:text-amber-300 mt-1">
+            By typing your name, you agree to the terms above and authorize NEXOS enterprise implementation
+          </p>
+        </div>
+
+        <Button
+          onClick={handleSign}
+          disabled={signAgreementMutation.isPending || !clientSignature.trim() || !executiveTitle.trim() || !companyName.trim()}
+          className="w-full bg-amber-600 hover:bg-amber-700 text-white"
+          data-testid="button-sign-agreement"
+        >
+          {signAgreementMutation.isPending ? (
+            <>
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              Processing Signature...
+            </>
+          ) : (
+            <>
+              <CheckCircle className="mr-2 h-4 w-4" />
+              Sign Agreement & Authorize Implementation
+            </>
+          )}
+        </Button>
+      </div>
+    </div>
+  );
+};
+
 const PaymentForm = ({ subscriptionData, onSuccess }: { 
   subscriptionData: SubscriptionFormData & { clientSecret: string };
   onSuccess: () => void;
@@ -95,7 +243,7 @@ const PaymentForm = ({ subscriptionData, onSuccess }: {
         ) : (
           <>
             <CreditCard className="mr-2 h-4 w-4" />
-            Begin Enterprise Implementation
+            Pay $500 Implementation Fee
           </>
         )}
       </Button>
@@ -104,7 +252,7 @@ const PaymentForm = ({ subscriptionData, onSuccess }: {
 };
 
 export default function Billing() {
-  const [currentStep, setCurrentStep] = useState<'form' | 'payment' | 'success'>('form');
+  const [currentStep, setCurrentStep] = useState<'form' | 'agreement' | 'payment' | 'success'>('form');
   const [subscriptionResponse, setSubscriptionResponse] = useState<any>(null);
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -156,10 +304,10 @@ export default function Billing() {
     },
     onSuccess: (data) => {
       setSubscriptionResponse(data);
-      setCurrentStep('payment');
+      setCurrentStep('agreement'); // FORCE agreement step before payment
       toast({
         title: "Enterprise Service Configured",
-        description: `Monthly investment: $${data.billing.monthlyAmount.toLocaleString()}`,
+        description: `Monthly investment: $${data.billing.monthlyAmount.toLocaleString()}. Please sign service agreement to proceed.`,
       });
     },
     onError: (error: any) => {
@@ -180,6 +328,7 @@ export default function Billing() {
     queryClient.invalidateQueries({ queryKey: ['/api/billing/subscription'] });
   };
 
+  // Success page
   if (currentStep === 'success') {
     return (
       <div className="min-h-screen bg-background p-6">
@@ -213,6 +362,72 @@ export default function Billing() {
     );
   }
 
+  // Agreement step - MANDATORY before payment
+  if (currentStep === 'agreement' && subscriptionResponse) {
+    return (
+      <div className="min-h-screen bg-background p-6">
+        <div className="max-w-4xl mx-auto">
+          <Card className="bg-card border-border">
+            <CardHeader>
+              <CardTitle className="text-card-foreground flex items-center gap-2">
+                <Building2 className="h-5 w-5 text-primary" />
+                NEXOS Service Agreement Required
+              </CardTitle>
+              <CardDescription className="text-muted-foreground">
+                Legal service agreement must be signed before payment processing begins
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="bg-muted p-4 rounded-lg mb-6">
+                <h3 className="text-card-foreground font-semibold mb-3">Enterprise Service Summary</h3>
+                <div className="grid grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <span className="text-muted-foreground">Contact:</span>
+                    <span className="text-card-foreground ml-2">{form.getValues('contactName')}</span>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">Service Tier:</span>
+                    <span className="text-card-foreground ml-2 capitalize">{form.getValues('tier')}</span>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">Locations:</span>
+                    <span className="text-card-foreground ml-2">{form.getValues('locationCount')}</span>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">Monthly Investment:</span>
+                    <span className="text-primary font-semibold ml-2">
+                      ${subscriptionResponse.billing.monthlyAmount.toLocaleString()}/month
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Agreement Component */}
+              <ServiceAgreementComponent 
+                subscriptionId={subscriptionResponse.subscriptionId}
+                onAgreementSigned={() => {
+                  toast({
+                    title: "Agreement Signed Successfully", 
+                    description: "Proceeding to secure $500 implementation fee payment..."
+                  });
+                  setCurrentStep('payment');
+                }}
+              />
+
+              <div className="mt-6 p-4 bg-amber-50 dark:bg-amber-950 rounded-lg border border-amber-200 dark:border-amber-800">
+                <p className="text-amber-800 dark:text-amber-200 text-sm flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4" />
+                  <strong>Payment Security:</strong> No payment will be processed until service agreement is legally signed
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    );
+  }
+
+  // Payment step - only accessible after agreement signed
   if (currentStep === 'payment' && subscriptionResponse) {
     return (
       <div className="min-h-screen bg-background p-6">
@@ -224,13 +439,13 @@ export default function Billing() {
                 Complete NEXOS Enterprise Setup
               </CardTitle>
               <CardDescription className="text-muted-foreground">
-                Secure enterprise payment processing for hospitality automation platform
+                Secure $500 implementation fee payment (agreement signed ✓)
               </CardDescription>
             </CardHeader>
             <CardContent>
               {/* Service Summary */}
               <div className="bg-muted p-4 rounded-lg mb-6">
-                <h3 className="text-card-foreground font-semibold mb-3">Enterprise Service Summary</h3>
+                <h3 className="text-card-foreground font-semibold mb-3">Implementation Fee Payment</h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Service Tier:</span>
@@ -241,14 +456,14 @@ export default function Billing() {
                     <span className="text-card-foreground">{form.getValues('locationCount')}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Monthly Total:</span>
-                    <span className="text-primary font-semibold">
-                      ${subscriptionResponse.billing.monthlyAmount.toLocaleString()}/month
+                    <span className="text-muted-foreground">Monthly Service Value:</span>
+                    <span className="text-muted-foreground">
+                      ${subscriptionResponse.billing.monthlyAmount.toLocaleString()}/month (starts after integration)
                     </span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-muted-foreground">Implementation Fee:</span>
-                    <span className="text-card-foreground">${subscriptionResponse.billing.setupFee.toLocaleString()}</span>
+                  <div className="flex justify-between font-semibold">
+                    <span className="text-card-foreground">Implementation Fee Due Now:</span>
+                    <span className="text-primary">${subscriptionResponse.billing.setupFee.toLocaleString()}</span>
                   </div>
                 </div>
               </div>
@@ -284,6 +499,7 @@ export default function Billing() {
     );
   }
 
+  // Information collection form (step 1)
   return (
     <div className="min-h-screen bg-background p-6">
       <div className="max-w-2xl mx-auto">
@@ -302,73 +518,56 @@ export default function Billing() {
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 
                 {/* Contact Information */}
-                <div className="grid gap-4 md:grid-cols-2">
-                  <FormField
-                    control={form.control}
-                    name="contactName"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-card-foreground">Contact Name</FormLabel>
-                        <FormControl>
-                          <Input 
-                            {...field} 
-                            placeholder="Your full name"
-                            className="bg-muted border-gray-700 text-card-foreground"
-                            data-testid="input-contact-name"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <FormField
-                    control={form.control}
-                    name="contactEmail"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-card-foreground">Email Address</FormLabel>
-                        <FormControl>
-                          <Input 
-                            {...field} 
-                            type="email"
-                            placeholder="contact@restaurant.com"
-                            className="bg-muted border-gray-700 text-card-foreground"
-                            data-testid="input-contact-email"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                <div className="space-y-4">
+                  <h3 className="text-card-foreground font-semibold flex items-center gap-2">
+                    <Users className="h-4 w-4" />
+                    Primary Contact Information
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="contactName"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-card-foreground">Contact Name</FormLabel>
+                          <FormControl>
+                            <Input 
+                              placeholder="Primary contact name" 
+                              {...field} 
+                              data-testid="input-contact-name"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="contactEmail"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-card-foreground">Email Address</FormLabel>
+                          <FormControl>
+                            <Input 
+                              placeholder="contact@restaurant.com" 
+                              type="email" 
+                              {...field} 
+                              data-testid="input-contact-email"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
                 </div>
 
-                {/* Service Configuration */}
-                <div className="grid gap-4 md:grid-cols-2">
-                  <FormField
-                    control={form.control}
-                    name="tier"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-card-foreground">Enterprise Service Tier</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value} data-testid="select-tier">
-                          <FormControl>
-                            <SelectTrigger className="bg-muted border-gray-700 text-card-foreground">
-                              <SelectValue placeholder="Select service tier" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent className="bg-muted border-gray-700">
-                            <SelectItem value="essential">Essential - 1-19 locations ($2,750/location)</SelectItem>
-                            <SelectItem value="professional">Professional - 20-49 locations ($2,400/location)</SelectItem>
-                            <SelectItem value="advanced">Advanced - 50-99 locations ($2,100/location)</SelectItem>
-                            <SelectItem value="enterprise">Enterprise - 100+ locations ($1,950/location)</SelectItem>
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
+                {/* Location Information */}
+                <div className="space-y-4">
+                  <h3 className="text-card-foreground font-semibold flex items-center gap-2">
+                    <Building2 className="h-4 w-4" />
+                    Restaurant Locations
+                  </h3>
                   <FormField
                     control={form.control}
                     name="locationCount"
@@ -377,12 +576,10 @@ export default function Billing() {
                         <FormLabel className="text-card-foreground">Number of Locations</FormLabel>
                         <FormControl>
                           <Input 
-                            {...field} 
-                            type="number"
-                            min="1"
-                            max="500"
-                            onChange={(e) => field.onChange(parseInt(e.target.value) || 1)}
-                            className="bg-muted border-gray-700 text-card-foreground"
+                            type="number" 
+                            placeholder="100" 
+                            {...field}
+                            onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}
                             data-testid="input-location-count"
                           />
                         </FormControl>
@@ -392,91 +589,52 @@ export default function Billing() {
                   />
                 </div>
 
-                {/* Pricing Preview */}
-                {form.watch('tier') && form.watch('locationCount') && (
-                  <div className="bg-muted p-4 rounded-lg">
-                    <h3 className="text-card-foreground font-semibold mb-3 flex items-center gap-2">
-                      <DollarSign className="h-4 w-4" />
-                      Pricing Summary
-                    </h3>
-                    <div className="space-y-2 text-sm">
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">Service Tier:</span>
-                        <span className="text-card-foreground capitalize">{form.watch('tier')}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">Locations:</span>
-                        <span className="text-card-foreground">{form.watch('locationCount')}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">Per Location:</span>
-                        <span className="text-card-foreground">
-                          ${(() => {
-                            const tierPricing = { essential: 2750, professional: 2400, advanced: 2100, enterprise: 1950 };
-                            return tierPricing[form.watch('tier') as keyof typeof tierPricing]?.toLocaleString() || '1,950';
-                          })()}/month
-                        </span>
-                      </div>
-                      <div className="border-t border-gray-700 pt-2 flex justify-between text-lg">
-                        <span className="text-muted-foreground font-semibold">Monthly Total:</span>
-                        <span className="text-primary font-bold" data-testid="text-pricing-total">
-                          ${(() => {
-                            const tierPricing = { essential: 2750, professional: 2400, advanced: 2100, enterprise: 1950 };
-                            const pricePerLocation = tierPricing[form.watch('tier') as keyof typeof tierPricing] || 1950;
-                            return (pricePerLocation * form.watch('locationCount')).toLocaleString();
-                          })()}/month
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* Features Included */}
-                <div className="bg-muted p-4 rounded-lg">
-                  <h3 className="text-card-foreground font-semibold mb-3">What's Included</h3>
-                  <div className="grid gap-2 md:grid-cols-2 text-sm">
-                    <div className="flex items-center gap-2 text-chart-2">
-                      <CheckCircle className="h-3 w-3" />
-                      <span>Universal POS Integration</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-chart-2">
-                      <CheckCircle className="h-3 w-3" />
-                      <span>AI Vendor Ordering (96.3% accuracy)</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-chart-2">
-                      <CheckCircle className="h-3 w-3" />
-                      <span>23.1% Waste Reduction</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-chart-2">
-                      <CheckCircle className="h-3 w-3" />
-                      <span>Automated End-of-Day Operations</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-chart-2">
-                      <CheckCircle className="h-3 w-3" />
-                      <span>Military-Grade Security</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-chart-2">
-                      <CheckCircle className="h-3 w-3" />
-                      <span>24/7 System Monitoring</span>
-                    </div>
-                  </div>
+                {/* Service Tier */}
+                <div className="space-y-4">
+                  <h3 className="text-card-foreground font-semibold flex items-center gap-2">
+                    <DollarSign className="h-4 w-4" />
+                    Service Tier
+                  </h3>
+                  <FormField
+                    control={form.control}
+                    name="tier"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-card-foreground">Enterprise Tier</FormLabel>
+                        <Select onValueChange={field.onChange} value={field.value}>
+                          <FormControl>
+                            <SelectTrigger data-testid="select-tier">
+                              <SelectValue placeholder="Select service tier" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="essential">Essential (1-19 locations) - $1,500/location/month</SelectItem>
+                            <SelectItem value="professional">Professional (20-49 locations) - $1,200/location/month</SelectItem>
+                            <SelectItem value="advanced">Advanced (50-99 locations) - $1,000/location/month</SelectItem>
+                            <SelectItem value="enterprise">Enterprise (100+ locations) - $800/location/month</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                 </div>
 
                 <Button 
                   type="submit" 
                   disabled={createSubscriptionMutation.isPending}
-                  className="w-full bg-primary hover:bg-primary/90 text-card-foreground"
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
                   data-testid="button-create-subscription"
                 >
                   {createSubscriptionMutation.isPending ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Setting Up Enterprise Service...
+                      Configuring Enterprise Service...
                     </>
                   ) : (
                     <>
-                      <Users className="mr-2 h-4 w-4" />
-                      Begin Enterprise Implementation
+                      <Rocket className="mr-2 h-4 w-4" />
+                      Configure NEXOS Enterprise Service
                     </>
                   )}
                 </Button>
@@ -485,185 +643,6 @@ export default function Billing() {
           </CardContent>
         </Card>
       </div>
-
-      {/* Implementation Request Section - Only show for active subscriptions */}
-      {subscription && (subscription as any)?.subscription?.status === 'active' ? (
-        <div className="mt-8 space-y-6">
-          <div className="text-center">
-            <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-200 mb-2">Ready to Go Live?</h2>
-            <p className="text-slate-600 dark:text-slate-400">
-              Your NEXOS subscription is active. Begin implementation to automate your restaurant operations.
-            </p>
-          </div>
-          <ImplementationRequestForm subscription={(subscription as any)?.subscription} />
-        </div>
-      ) : null}
-      
-      <Footer />
     </div>
-  );
-};
-
-// Implementation Request Component
-const ImplementationRequestForm = ({ subscription }: { subscription: any }) => {
-  const { toast } = useToast();
-  const [isRequesting, setIsRequesting] = useState(false);
-  const [formData, setFormData] = useState({
-    contactName: '',
-    contactEmail: '',
-    contactPhone: '',
-    preferredStartDate: ''
-  });
-
-  const requestImplementation = useMutation({
-    mutationFn: async (data: any) => {
-      const response = await apiRequest("POST", "/api/implementation/request-implementation", data);
-      return response.json();
-    },
-    onSuccess: (data) => {
-      toast({
-        title: "🚀 Implementation Request Sent!",
-        description: "NEXOS team will contact you within 24 hours to begin setup.",
-      });
-      setIsRequesting(false);
-      // Redirect to service agreement signing
-      setTimeout(() => {
-        window.location.href = '/service-agreement';
-      }, 2000);
-    },
-    onError: (error) => {
-      toast({
-        title: "Request Failed", 
-        description: "Please try again or contact support.",
-        variant: "destructive",
-      });
-      setIsRequesting(false);
-    }
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.contactName || !formData.contactEmail) {
-      toast({
-        title: "Missing Information",
-        description: "Please fill in all required fields.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    setIsRequesting(true);
-    requestImplementation.mutate({
-      subscriptionId: subscription.id,
-      ...formData
-    });
-  };
-
-  return (
-    <Card className="border-cyan-200 dark:border-cyan-800">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-cyan-700 dark:text-cyan-300">
-          <Rocket className="h-5 w-5" />
-          Begin NEXOS Implementation
-        </CardTitle>
-        <CardDescription>
-          Ready to automate your restaurant operations? Our team will implement NEXOS and eliminate manual processes.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <Label htmlFor="contactName" className="flex items-center gap-2">
-                <Users className="h-4 w-4" />
-                Primary Contact Name *
-              </Label>
-              <Input
-                id="contactName"
-                data-testid="input-contact-name"
-                value={formData.contactName}
-                onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
-                placeholder="Manager name"
-                required
-              />
-            </div>
-            <div>
-              <Label htmlFor="contactEmail" className="flex items-center gap-2">
-                <Mail className="h-4 w-4" />
-                Email Address *
-              </Label>
-              <Input
-                id="contactEmail"
-                data-testid="input-contact-email"
-                type="email"
-                value={formData.contactEmail}
-                onChange={(e) => setFormData({ ...formData, contactEmail: e.target.value })}
-                placeholder="manager@restaurant.com"
-                required
-              />
-            </div>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <Label htmlFor="contactPhone" className="flex items-center gap-2">
-                <Phone className="h-4 w-4" />
-                Phone Number
-              </Label>
-              <Input
-                id="contactPhone"
-                data-testid="input-contact-phone"
-                value={formData.contactPhone}
-                onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
-                placeholder="(555) 123-4567"
-              />
-            </div>
-            <div>
-              <Label htmlFor="preferredStartDate" className="flex items-center gap-2">
-                <Calendar className="h-4 w-4" />
-                Preferred Start Date
-              </Label>
-              <Input
-                id="preferredStartDate"
-                data-testid="input-preferred-start-date"
-                type="date"
-                value={formData.preferredStartDate}
-                onChange={(e) => setFormData({ ...formData, preferredStartDate: e.target.value })}
-              />
-            </div>
-          </div>
-
-          <div className="bg-cyan-50 dark:bg-cyan-950 p-4 rounded-lg border border-cyan-200 dark:border-cyan-800">
-            <h4 className="font-semibold text-cyan-900 dark:text-cyan-100 mb-2">Implementation Includes:</h4>
-            <ul className="text-sm text-cyan-800 dark:text-cyan-200 space-y-1">
-              <li>• Toast POS → Rosnet automatic sync setup</li>
-              <li>• AI-powered prep list generation</li>
-              <li>• Automated vendor ordering system</li>
-              <li>• Real-time data validation</li>
-              <li>• Training and go-live support</li>
-            </ul>
-          </div>
-
-          <Button 
-            type="submit" 
-            data-testid="button-begin-implementation"
-            className="w-full bg-cyan-600 hover:bg-cyan-700 text-white"
-            disabled={isRequesting}
-          >
-            {isRequesting ? (
-              <>
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                Sending Request...
-              </>
-            ) : (
-              <>
-                <Rocket className="h-4 w-4 mr-2" />
-                Begin Implementation
-              </>
-            )}
-          </Button>
-        </form>
-      </CardContent>
-    </Card>
   );
 }
