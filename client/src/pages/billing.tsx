@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -117,6 +117,29 @@ export default function Billing() {
       storeId: "bbfd8b50-d1f8-4cd2-abac-cc736c229977"
     }
   });
+
+  // Auto-adjust tier based on location count
+  const locationCount = form.watch('locationCount');
+  useEffect(() => {
+    if (locationCount) {
+      let newTier: string;
+      if (locationCount >= 1 && locationCount <= 19) {
+        newTier = 'essential';
+      } else if (locationCount >= 20 && locationCount <= 49) {
+        newTier = 'professional';
+      } else if (locationCount >= 50 && locationCount <= 99) {
+        newTier = 'advanced';
+      } else if (locationCount >= 100) {
+        newTier = 'enterprise';
+      } else {
+        return; // Invalid location count, don't change tier
+      }
+      
+      if (form.getValues('tier') !== newTier) {
+        form.setValue('tier', newTier as any);
+      }
+    }
+  }, [locationCount, form]);
 
   const createSubscriptionMutation = useMutation({
     mutationFn: async (data: SubscriptionFormData) => {
