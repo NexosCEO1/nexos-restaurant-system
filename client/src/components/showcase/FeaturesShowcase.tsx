@@ -14,7 +14,8 @@ import {
   DollarSign,
   Shield,
   Globe,
-  CheckCircle
+  CheckCircle,
+  Lock
 } from "lucide-react";
 
 export function FeaturesShowcase() {
@@ -171,6 +172,32 @@ export function FeaturesShowcase() {
         "Real-time Updates": "Every 30 seconds",
         "Forecasting Accuracy": "96.8%",
         "ROI Tracking": "Real-time dashboard"
+      }
+    },
+    "security-ai-safety": {
+      icon: <Lock className="w-6 h-6" />,
+      title: "Security & AI Safety",
+      subtitle: "125% Safe with Zero Risk Guarantee",
+      description: "NEXOS employs military-grade security with AI systems that are completely controlled and limited. Our AI will NEVER exceed its programmed functions, corrupt your systems, or take autonomous actions. We guarantee that NEXOS operates in a completely sandboxed environment with read-only access to your data. The AI cannot and will not make any unauthorized changes to your POS, modify transactions, access customer data, or perform any actions beyond its specifically programmed tasks. Every single operation is pre-defined, monitored in real-time, and can be instantly reversed. Your restaurant operations remain 100% under your control at all times.",
+      benefits: [
+        "🔒 AI is 100% controlled and cannot exceed programmed functions",
+        "🚫 Zero autonomous decision-making outside designated parameters", 
+        "🏛️ Complete system isolation - AI cannot access unauthorized areas",
+        "👁️ Read-only access to POS data with no ability to modify transactions",
+        "📋 All AI actions are logged, monitored, and instantly reversible",
+        "🛡️ Military-grade AES-256 encryption and enterprise security protocols",
+        "✅ SOC 2 Type II compliance with regular third-party security audits",
+        "🔍 24/7 security monitoring and automated threat detection",
+        "🔐 Multi-layer authentication and role-based access control",
+        "📊 Complete audit trails for every system interaction",
+        "⚡ Instant emergency shutdown capabilities if needed",
+        "🏢 Your restaurant staff maintains 100% operational control"
+      ],
+      metrics: {
+        "Security Compliance": "SOC 2 Type II Certified",
+        "Data Encryption": "AES-256 Military Grade",
+        "AI Safety Rating": "125% Safe & Controlled",
+        "System Isolation": "100% Sandboxed Operations"
       }
     },
     "pricing-roi": {
