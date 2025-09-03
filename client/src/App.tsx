@@ -13,7 +13,6 @@ import Settings from '@/pages/settings';
 import Billing from '@/pages/billing';
 import Subscription from '@/pages/subscription';
 import AuditLogs from '@/pages/audit-logs';
-import NotFound from '@/pages/not-found';
 import Pricing from '@/pages/pricing';
 import TermsOfService from '@/pages/TermsOfService';
 import PrivacyPolicy from '@/pages/PrivacyPolicy';
@@ -106,7 +105,6 @@ function AppContent() {
               <Route path="/terms" component={TermsOfService} />
               <Route path="/privacy" component={PrivacyPolicy} />
               <Route path="/service-agreement" component={ServiceAgreement} />
-              <Route component={NotFound} />
             </main>
           </div>
         </div>
