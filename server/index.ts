@@ -6,7 +6,7 @@ import { syncService } from './services/syncService';
 import { prepListService } from './services/prepListService';
 import { setupRoutes } from './routes';
 import { errorMonitoringMiddleware } from './middleware/errorMonitoring';
-import { autoCorrection } from './middleware/autoCorrection';
+import { autoFixMiddleware, autoFixErrorHandler } from './middleware/autoCorrection';
 
 // Global error handlers to prevent crashes
 process.on('unhandledRejection', (reason, promise) => {
@@ -24,7 +24,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
 // Enable automatic error fixing
-app.use(autoCorrection.middleware);
+app.use(autoFixMiddleware);
 
 app.use((req, res, next) => {
   const start = Date.now();
@@ -63,7 +63,7 @@ app.use((req, res, next) => {
   const server = await registerRoutes(app);
 
   // Use auto-fixing error handler
-  app.use(autoCorrection.errorHandler);
+  app.use(autoFixErrorHandler);
 
   // importantly only setup vite in development and after
   // setting up all the other routes so the catch-all route
