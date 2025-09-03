@@ -1,8 +1,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Router, Route } from "wouter";
+import { Router, Route, Switch } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
-import { Header } from "@/components/layout/Header";
-import { Sidebar } from "@/components/layout/Sidebar";
+import Header from "@/components/layout/Header";
+import Sidebar from "@/components/layout/Sidebar";
 import Footer from "@/components/Footer";
 import Dashboard from "@/pages/dashboard";
 import VendorManagement from "@/pages/vendor-management";
@@ -84,44 +84,40 @@ const queryClient = new QueryClient({
   },
 });
 
-function AppContent() {
+function App() {
   const { connected, error: wsError } = useWebSocket();
 
   return (
-    <Router>
-      <div className="min-h-screen bg-background">
-        <Header />
-        <div className="flex">
-          <Sidebar />
-          <main className="flex-1 ml-64">
-            <Route path="/" component={Dashboard} />
-            <Route path="/vendor-management" component={VendorManagement} />
-            <Route path="/pricing" component={Pricing} />
-            <Route path="/subscription" component={Subscription} />
-            <Route path="/billing" component={Billing} />
-            <Route path="/data-folder-sync" component={DataFolderSync} />
-            <Route path="/prep-lists" component={PrepLists} />
-            <Route path="/analytics" component={Analytics} />
-            <Route path="/audit-logs" component={AuditLogs} />
-            <Route path="/settings" component={Settings} />
-            <Route path="/service-agreement" component={ServiceAgreement} />
-            <Route path="/privacy-policy" component={PrivacyPolicy} />
-            <Route path="/terms-of-service" component={TermsOfService} />
-            <Route component={NotFound} />
-          </main>
-        </div>
-        <Footer />
-        <Toaster />
-      </div>
-    </Router>
-  );
-}
-
-function App() {
-  return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
-        <AppContent />
+        <Router>
+          <div className="min-h-screen bg-background">
+            <Header />
+            <div className="flex">
+              <Sidebar />
+              <main className="flex-1 ml-64">
+                <Switch>
+                  <Route path="/" component={Dashboard} />
+                  <Route path="/vendor-management" component={VendorManagement} />
+                  <Route path="/pricing" component={Pricing} />
+                  <Route path="/subscription" component={Subscription} />
+                  <Route path="/billing" component={Billing} />
+                  <Route path="/data-folder-sync" component={DataFolderSync} />
+                  <Route path="/prep-lists" component={PrepLists} />
+                  <Route path="/analytics" component={Analytics} />
+                  <Route path="/audit-logs" component={AuditLogs} />
+                  <Route path="/settings" component={Settings} />
+                  <Route path="/service-agreement" component={ServiceAgreement} />
+                  <Route path="/privacy-policy" component={PrivacyPolicy} />
+                  <Route path="/terms-of-service" component={TermsOfService} />
+                  <Route component={NotFound} />
+                </Switch>
+              </main>
+            </div>
+            <Footer />
+            <Toaster />
+          </div>
+        </Router>
       </QueryClientProvider>
     </ErrorBoundary>
   );

@@ -1,14 +1,13 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+
+import { useQuery } from '@tanstack/react-query';
 
 export const useDashboardData = () => {
-  const queryClient = useQueryClient();
-
   const dashboardQuery = useQuery({
-    queryKey: ['/api/dashboard/status'],
+    queryKey: ['dashboard-status'],
     queryFn: async () => {
       const response = await fetch('/api/dashboard/status');
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        throw new Error(`Dashboard API error: ${response.status}`);
       }
       return response.json();
     },
@@ -23,11 +22,11 @@ export const useDashboardData = () => {
   });
 
   const syncOperationsQuery = useQuery({
-    queryKey: ['/api/sync/operations'],
+    queryKey: ['sync-operations'],
     queryFn: async () => {
       const response = await fetch('/api/sync/operations');
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        throw new Error(`Sync operations API error: ${response.status}`);
       }
       return response.json();
     },
@@ -47,4 +46,4 @@ export const useDashboardData = () => {
     isLoading: dashboardQuery.isLoading || syncOperationsQuery.isLoading,
     error: dashboardQuery.error || syncOperationsQuery.error,
   };
-}
+};
