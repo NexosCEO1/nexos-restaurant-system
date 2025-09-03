@@ -111,10 +111,11 @@ export function useWebSocket() {
       ws.onclose = (event) => {
         console.log('WebSocket disconnected:', event.code, event.reason);
         setConnected(false);
-        setLastMessage(null); // Clear last message on disconnect
+        setLastMessage(null);
 
-        if (reconnectAttempts.current < maxReconnectAttempts) {
-          const delay = Math.min(1000 * Math.pow(2, reconnectAttempts.current), 30000);
+        // Only attempt reconnect if it wasn't a normal closure
+        if (event.code !== 1000 && reconnectAttempts.current < maxReconnectAttempts) {
+          const delay = Math.min(1000 * Math.pow(2, reconnectAttempts.current), 15000); // Max 15s delay
           console.log(`Attempting to reconnect in ${delay}ms... (attempt ${reconnectAttempts.current + 1}/${maxReconnectAttempts})`);
 
           reconnectTimeoutRef.current = setTimeout(() => {
@@ -124,7 +125,7 @@ export function useWebSocket() {
               setError('Reconnection failed');
             });
           }, delay);
-        } else {
+        } else if (event.code !== 1000) {
           console.error('Max reconnection attempts reached');
           setError('Failed to connect after multiple attempts');
           toast({

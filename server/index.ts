@@ -59,7 +59,7 @@ app.use((req, res, next) => {
 (async () => {
   const { registerRoutes } = await import('./routes');
   const { setupVite } = await import('./vite');
-  
+
   const server = await registerRoutes(app);
 
   // Use auto-fixing error handler
@@ -88,3 +88,94 @@ app.use((req, res, next) => {
     console.log(`🚀 NEXOS Server running on port ${port}`);
   });
 })();
+
+// WebSocket server setup and connection handling
+const httpServer = createServer(app);
+const ws = new WebSocketServer({ server: httpServer });
+
+// WebSocket connection handler with improved error handling
+ws.on('connection', (socket) => {
+  console.log('WebSocket client connected');
+  let interval: NodeJS.Timeout | null = null;
+
+  try {
+    // Send initial connection confirmation
+    socket.send(JSON.stringify({
+      type: 'connection',
+      status: 'connected',
+      timestamp: new Date().toISOString()
+    }));
+
+    // Send initial sync status
+    const sendSyncStatus = async () => {
+      try {
+        if (socket.readyState !== 1) { // WebSocket.OPEN
+          return;
+        }
+
+        const operations = await storage.getRecentSyncOperations(3);
+        const systemHealth = await syncService.getSystemHealth();
+
+        socket.send(JSON.stringify({
+          type: 'sync_status_update',
+          operations,
+          systemHealth,
+          timestamp: new Date().toISOString()
+        }));
+      } catch (error) {
+        console.error('Error sending sync status:', error);
+        if (interval) {
+          clearInterval(interval);
+          interval = null;
+        }
+      }
+    };
+
+    // Initial status send
+    sendSyncStatus().catch(console.error);
+
+    // Send updates every 5 seconds
+    interval = setInterval(() => {
+      sendSyncStatus().catch(console.error);
+    }, 5000);
+
+    socket.on('close', (code, reason) => {
+      console.log(`WebSocket client disconnected: ${code} ${reason}`);
+      if (interval) {
+        clearInterval(interval);
+        interval = null;
+      }
+    });
+
+    socket.on('error', (error) => {
+      console.error('WebSocket error:', error);
+      if (interval) {
+        clearInterval(interval);
+        interval = null;
+      }
+    });
+
+    socket.on('pong', () => {
+      console.log('WebSocket pong received');
+    });
+
+    // Send ping every 30 seconds to keep connection alive
+    const pingInterval = setInterval(() => {
+      if (socket.readyState === 1) {
+        socket.ping();
+      } else {
+        clearInterval(pingInterval);
+      }
+    }, 30000);
+
+    socket.on('close', () => {
+      clearInterval(pingInterval);
+    });
+
+  } catch (error) {
+    console.error('WebSocket connection setup error:', error);
+    if (interval) {
+      clearInterval(interval);
+    }
+  }
+});

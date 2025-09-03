@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
 
 interface DashboardData {
   status: {
@@ -11,8 +11,6 @@ interface DashboardData {
     pending: number;
     eta: string;
   };
-  // Assuming these were part of the original /api/dashboard/data structure
-  // If not, they should be removed or adjusted based on actual API responses.
   sales?: {
     total: number;
     growth: string;
@@ -31,25 +29,13 @@ interface DashboardData {
 }
 
 export function useDashboardData() {
-  const [data, setData] = useState<DashboardData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const fetchData = async () => {
+  const { data, isLoading: loading, error } = useQuery({
+    queryKey: ['dashboard-data'],
+    queryFn: async (): Promise<DashboardData> => {
       try {
-        setLoading(true);
-        setError(null);
-
         const [statusResponse, operationsResponse] = await Promise.all([
-          fetch('/api/dashboard/status').catch(err => {
-            console.error('Status fetch error:', err);
-            throw new Error('Failed to fetch status');
-          }),
-          fetch('/api/sync/operations').catch(err => {
-            console.error('Operations fetch error:', err);
-            throw new Error('Failed to fetch operations');
-          })
+          fetch('/api/dashboard/status'),
+          fetch('/api/sync/operations')
         ]);
 
         if (!statusResponse.ok) {
@@ -61,40 +47,24 @@ export function useDashboardData() {
         }
 
         const [status, operations] = await Promise.all([
-          statusResponse.json().catch(err => {
-            console.error('Status JSON parse error:', err);
-            throw new Error('Failed to parse status data');
-          }),
-          operationsResponse.json().catch(err => {
-            console.error('Operations JSON parse error:', err);
-            throw new Error('Failed to parse operations data');
-          })
+          statusResponse.json(),
+          operationsResponse.json()
         ]);
 
-        setData({ status, operations });
-        setError(null);
+        return { status, operations };
       } catch (error) {
         console.error('Failed to fetch dashboard data:', error);
-        setError(error instanceof Error ? error.message : 'Unknown error');
-        setData(null);
-      } finally {
-        setLoading(false);
+        throw error;
       }
-    };
+    },
+    refetchInterval: 30000, // Refresh every 30 seconds
+    retry: 3,
+    retryDelay: 1000,
+  });
 
-    fetchData().catch(error => {
-      console.error('Initial dashboard data fetch failed:', error);
-    });
-
-    // Refresh every 30 seconds
-    const interval = setInterval(() => {
-      fetchData().catch(error => {
-        console.error('Periodic dashboard data fetch failed:', error);
-      });
-    }, 30000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  return { data, loading, error };
+  return { 
+    data, 
+    loading, 
+    error: error ? (error as Error).message : null 
+  };
 }
