@@ -1,7 +1,8 @@
 import { Router } from "express";
 import { storage } from "../storage";
 import { generateServiceAgreement, type AgreementData } from "../agreements/serviceAgreement";
-import { insertServiceAgreementSchema } from "@shared/schema";
+import { insertServiceAgreementSchema, subscriptions } from "@shared/schema";
+import { db } from "../db";
 import { NEXOSNotificationService } from "../services/notificationService";
 
 const router = Router();
@@ -114,8 +115,21 @@ router.post('/sign', async (req, res) => {
 // Get agreement status
 router.get('/status', async (req, res) => {
   try {
-    // For demo purposes, using default subscription
-    const subscriptionId = "8d68e60b-222d-4a76-859a-f39b42703b4e";
+    // Get subscription ID from query parameter or use latest
+    let subscriptionId = req.query.subscriptionId as string;
+    
+    if (!subscriptionId) {
+      // If no subscription ID provided, get the latest one
+      const allSubscriptions = await db.select().from(subscriptions).orderBy(subscriptions.id);
+      const latestSubscription = allSubscriptions[allSubscriptions.length - 1];
+      if (latestSubscription) {
+        subscriptionId = latestSubscription.id;
+      }
+    }
+    
+    if (!subscriptionId) {
+      return res.json({ status: 'no_subscription', message: 'No subscription found' });
+    }
     
     const agreement = await storage.getServiceAgreementBySubscription(subscriptionId);
     

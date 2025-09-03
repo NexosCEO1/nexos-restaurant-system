@@ -19,17 +19,18 @@ export default function ServiceAgreement() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  // Get subscription data to pre-fill agreement
+  // Get latest subscription data to pre-fill agreement
   const { data: subscriptionData, isLoading } = useQuery({
-    queryKey: ['/api/billing/subscription/bbfd8b50-d1f8-4cd2-abac-cc736c229977'],
+    queryKey: ['/api/billing/subscription/latest'],
     retry: false,
   });
   
   const subscription = (subscriptionData as any)?.subscription;
 
-  // Check for existing agreement
+  // Check for existing agreement using dynamic subscription ID
   const { data: existingAgreement } = useQuery({
-    queryKey: ['/api/agreements/status'],
+    queryKey: ['/api/agreements/status?subscriptionId=' + subscription?.id],
+    enabled: !!subscription?.id,
     retry: false,
   });
 
@@ -190,7 +191,7 @@ export default function ServiceAgreement() {
                 <div className="text-sm space-y-4">
                   <div className="border-b border-border pb-4">
                     <h3 className="text-lg font-semibold text-primary">NEXOS ENTERPRISE SERVICE AGREEMENT</h3>
-                    <p className="text-muted-foreground">Universal AI-Powered Restaurant Operating System</p>
+                    <p className="text-muted-foreground">Universal Next-Generation Restaurant Operating System</p>
                     <p className="text-sm text-muted-foreground">Titan Innovations LLC</p>
                   </div>
 
@@ -215,7 +216,7 @@ export default function ServiceAgreement() {
                     <h4 className="font-semibold text-card-foreground">2. ENTERPRISE SERVICES INCLUDED</h4>
                     <div className="grid grid-cols-2 gap-2 text-sm">
                       <div>✅ Toast POS → Rosnet Auto-Sync</div>
-                      <div>✅ AI-Powered Vendor Ordering</div>
+                      <div>✅ Intelligent Vendor Ordering</div>
                       <div>✅ Automated Prep List Generation</div>
                       <div>✅ Real-time Sales Validation</div>
                       <div>✅ End-of-Day Automation</div>

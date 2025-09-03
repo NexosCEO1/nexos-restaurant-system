@@ -183,6 +183,31 @@ router.post('/create-subscription', async (req, res) => {
   }
 });
 
+// Get latest active subscription (for agreement signing)
+router.get('/subscription/latest', async (req, res) => {
+  try {
+    // Get the most recent subscription
+    const allSubscriptions = await db.select().from(subscriptions).orderBy(subscriptions.id);
+    const latestSubscription = allSubscriptions[allSubscriptions.length - 1];
+    
+    if (!latestSubscription) {
+      return res.status(404).json({ error: 'No subscription found' });
+    }
+    
+    const billingEvents = await storage.getBillingEvents(latestSubscription.id);
+    
+    res.json({
+      subscription: latestSubscription,
+      billingHistory: billingEvents,
+      status: latestSubscription.status,
+      nextBilling: latestSubscription.nextBillingDate,
+      monthlyRevenue: latestSubscription.monthlyAmount
+    });
+  } catch (error: any) {
+    res.status(500).json({ error: 'Failed to get latest subscription: ' + error.message });
+  }
+});
+
 // Get subscription status and billing history
 router.get('/subscription/:storeId', async (req, res) => {
   try {
