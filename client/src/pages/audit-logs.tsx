@@ -1,4 +1,3 @@
-import { Sidebar } from "@/components/layout/Sidebar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -6,11 +5,7 @@ import { FileText, Shield, Eye, Clock, AlertTriangle, CheckCircle } from "lucide
 
 export default function AuditLogs() {
   return (
-    <div className="flex min-h-screen bg-background">
-      <Sidebar />
-      
-      <main className="flex-1 p-6">
-        <div className="max-w-6xl mx-auto">
+    <div className="max-w-6xl mx-auto">
           {/* Header */}
           <div className="mb-8">
             <div className="flex items-center gap-3 mb-4">
@@ -223,7 +218,5 @@ export default function AuditLogs() {
             </CardContent>
           </Card>
         </div>
-      </main>
-    </div>
   );
 }

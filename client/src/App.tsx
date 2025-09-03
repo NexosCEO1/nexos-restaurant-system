@@ -98,8 +98,8 @@ function AppContent() {
             </main>
           </div>
         </div>
+        <Toaster />
       </div>
-      <Toaster />
     </Router>
   );
 }
