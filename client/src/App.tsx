@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Router, Route } from 'wouter';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/Header';
@@ -69,45 +69,46 @@ const queryClient = new QueryClient({
   },
 });
 
-function App() {
+function AppContent() {
+  // WebSocket hook can now safely use QueryClient context
   const { connected, error: wsError } = useWebSocket();
 
   return (
+    <Router>
+      <div className="min-h-screen bg-background">
+        <div className="flex h-screen overflow-hidden">
+          <Sidebar />
+          <div className="flex-1 flex flex-col overflow-hidden">
+            <Header />
+            <main className="flex-1 overflow-auto p-6">
+              <Route path="/" component={Dashboard} />
+              <Route path="/analytics" component={Analytics} />
+              <Route path="/prep-lists" component={PrepLists} />
+              <Route path="/data-folder-sync" component={DataFolderSync} />
+              <Route path="/vendor-management" component={VendorManagement} />
+              <Route path="/settings" component={Settings} />
+              <Route path="/billing" component={Billing} />
+              <Route path="/subscription" component={Subscription} />
+              <Route path="/audit-logs" component={AuditLogs} />
+              <Route path="/pricing" component={Pricing} />
+              <Route path="/terms" component={TermsOfService} />
+              <Route path="/privacy" component={PrivacyPolicy} />
+              <Route path="/service-agreement" component={ServiceAgreement} />
+              <Route component={NotFound} />
+            </main>
+          </div>
+        </div>
+      </div>
+      <Toaster />
+    </Router>
+  );
+}
+
+function App() {
+  return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
-        <Router>
-          <div className="min-h-screen bg-background">
-            <Routes>
-              <Route path="/pricing" element={<Pricing />} />
-              <Route path="/terms" element={<TermsOfService />} />
-              <Route path="/privacy" element={<PrivacyPolicy />} />
-              <Route path="/service-agreement" element={<ServiceAgreement />} />
-              <Route path="/*" element={
-                <div className="flex h-screen overflow-hidden">
-                  <Sidebar />
-                  <div className="flex-1 flex flex-col overflow-hidden">
-                    <Header />
-                    <main className="flex-1 overflow-auto p-6">
-                      <Routes>
-                        <Route path="/" element={<Dashboard />} />
-                        <Route path="/analytics" element={<Analytics />} />
-                        <Route path="/prep-lists" element={<PrepLists />} />
-                        <Route path="/data-folder-sync" element={<DataFolderSync />} />
-                        <Route path="/vendor-management" element={<VendorManagement />} />
-                        <Route path="/settings" element={<Settings />} />
-                        <Route path="/billing" element={<Billing />} />
-                        <Route path="/subscription" element={<Subscription />} />
-                        <Route path="/audit-logs" element={<AuditLogs />} />
-                        <Route path="*" element={<NotFound />} />
-                      </Routes>
-                    </main>
-                  </div>
-                </div>
-              } />
-            </Routes>
-          </div>
-          <Toaster />
-        </Router>
+        <AppContent />
       </QueryClientProvider>
     </ErrorBoundary>
   );
