@@ -6,15 +6,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Calculator, TrendingUp, DollarSign, Building2, CheckCircle } from "lucide-react";
-import { calculateROI, calculateMonthlyPrice, formatCurrency, formatPercentage } from "@/utils/pricing";
+import { calculateROI, calculateMonthlyPrice, formatCurrency, formatPercentage, pricingTiers } from "@/utils/pricing";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import Footer from "@/components/Footer";
 
 export default function Pricing() {
   const [locationCount, setLocationCount] = useState<number>(50);
+  const [selectedTierName, setSelectedTierName] = useState<string>("NEXOS Professional");
   const [showCalculator, setShowCalculator] = useState(false);
 
-  const pricingCalc = calculateMonthlyPrice(locationCount);
-  const roiCalc = calculateROI(locationCount);
+  const selectedTier = pricingTiers.find(tier => tier.name === selectedTierName) || pricingTiers[1];
+  const pricingCalc = calculateMonthlyPrice(locationCount, selectedTier);
+  const roiCalc = calculateROI(locationCount, 15247, selectedTier);
 
   return (
     <div className="min-h-screen bg-background" data-testid="page-pricing">
@@ -32,7 +35,7 @@ export default function Pricing() {
           {/* Quick Stats */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
             <div className="bg-card p-4 rounded-lg shadow-sm">
-              <div className="text-2xl font-bold text-accent">127%</div>
+              <div className="text-2xl font-bold text-primary">127%</div>
               <div className="text-sm text-muted-foreground">Better than manual</div>
             </div>
             <div className="bg-card p-4 rounded-lg shadow-sm">
@@ -78,6 +81,27 @@ export default function Pricing() {
                       data-testid="input-location-count"
                     />
                   </div>
+
+                  <div>
+                    <Label htmlFor="tier" className="text-base font-medium">
+                      Choose Your Tier
+                    </Label>
+                    <Select value={selectedTierName} onValueChange={setSelectedTierName}>
+                      <SelectTrigger className="text-lg" data-testid="select-tier">
+                        <SelectValue placeholder="Select a tier" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {pricingTiers.map((tier) => (
+                          <SelectItem key={tier.name} value={tier.name}>
+                            {tier.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <p className="text-sm text-muted-foreground mt-2">
+                      Choose any tier regardless of location count - pricing adjusts automatically
+                    </p>
+                  </div>
                   
                   <div className="bg-muted p-4 rounded-lg">
                     <h4 className="font-semibold text-card-foreground mb-2">
@@ -85,20 +109,16 @@ export default function Pricing() {
                     </h4>
                     <div className="space-y-1 text-sm">
                       <div className="flex justify-between">
-                        <span>Base price per location:</span>
-                        <span className="font-medium">{formatCurrency(pricingCalc.basePrice)}/month</span>
+                        <span>Locations:</span>
+                        <span className="font-medium">{locationCount} locations</span>
                       </div>
-                      {pricingCalc.volumeDiscount > 0 && (
-                        <div className="flex justify-between text-green-600">
-                          <span>Volume discount ({pricingCalc.volumeDiscount}%):</span>
-                          <span className="font-medium">
-                            -{formatCurrency(pricingCalc.basePrice - pricingCalc.finalPrice)}/month
-                          </span>
-                        </div>
-                      )}
                       <div className="flex justify-between font-semibold text-lg border-t pt-2">
-                        <span>Final price per location:</span>
+                        <span>Price per location:</span>
                         <span>{formatCurrency(pricingCalc.finalPrice)}/month</span>
+                      </div>
+                      <div className="flex justify-between font-bold text-xl text-primary border-t pt-2">
+                        <span>Total Monthly Cost:</span>
+                        <span>{formatCurrency(pricingCalc.monthlyCost)}</span>
                       </div>
                     </div>
                   </div>

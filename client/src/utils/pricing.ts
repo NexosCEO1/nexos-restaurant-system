@@ -32,7 +32,6 @@ export const pricingTiers: PricingTier[] = [
     pricePerLocation: 2100,
     yearlyIncrease: 5,
     setupFee: 1000,
-    volumeDiscount: 5, // 5% discount for 25+ locations
   },
   {
     name: "NEXOS Elite",
@@ -41,7 +40,6 @@ export const pricingTiers: PricingTier[] = [
     pricePerLocation: 1950,
     yearlyIncrease: 5,
     setupFee: 1500,
-    volumeDiscount: 10, // 10% discount for 50+ locations
   },
   {
     name: "NEXOS Enterprise",
@@ -50,7 +48,6 @@ export const pricingTiers: PricingTier[] = [
     pricePerLocation: 1800,
     yearlyIncrease: 5,
     setupFee: 0,
-    volumeDiscount: 15, // 15% discount for 200+ locations
   }
 ];
 
@@ -65,7 +62,7 @@ export function getPricingTier(locationCount: number): PricingTier {
   return tier || pricingTiers[pricingTiers.length - 1]; // Default to Enterprise if not found
 }
 
-export function calculateMonthlyPrice(locationCount: number): {
+export function calculateMonthlyPrice(locationCount: number, customTier?: PricingTier): {
   basePrice: number;
   volumeDiscount: number;
   finalPrice: number;
@@ -73,17 +70,14 @@ export function calculateMonthlyPrice(locationCount: number): {
   monthlyCost: number;
   annualCost: number;
 } {
-  const tier = getPricingTier(locationCount);
-  const basePrice = tier.pricePerLocation;
-  const volumeDiscount = tier.volumeDiscount || 0;
-  const discountAmount = (basePrice * volumeDiscount) / 100;
-  const finalPrice = basePrice - discountAmount;
+  const tier = customTier || getPricingTier(locationCount);
+  const finalPrice = tier.pricePerLocation;
   const monthlyCost = finalPrice * locationCount;
   const annualCost = monthlyCost * 12;
 
   return {
-    basePrice,
-    volumeDiscount,
+    basePrice: finalPrice, // No separate base price - just the tier price
+    volumeDiscount: 0, // No volume discount - pricing is straightforward
     finalPrice,
     tier,
     monthlyCost,
@@ -91,7 +85,7 @@ export function calculateMonthlyPrice(locationCount: number): {
   };
 }
 
-export function calculateROI(locationCount: number, avgSavingsPerLocation: number = 15247): {
+export function calculateROI(locationCount: number, avgSavingsPerLocation: number = 15247, customTier?: PricingTier): {
   monthlySavings: number;
   monthlyCost: number;
   netProfit: number;
@@ -99,7 +93,7 @@ export function calculateROI(locationCount: number, avgSavingsPerLocation: numbe
   roiRatio: number;
   paybackPeriodMonths: number;
 } {
-  const pricing = calculateMonthlyPrice(locationCount);
+  const pricing = calculateMonthlyPrice(locationCount, customTier);
   const monthlySavings = avgSavingsPerLocation * locationCount;
   const monthlyCost = pricing.monthlyCost;
   const netProfit = monthlySavings - monthlyCost;
