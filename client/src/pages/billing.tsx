@@ -227,7 +227,27 @@ const PaymentForm = ({ subscriptionData, onSuccess }: {
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="p-4 bg-muted rounded-lg">
         <h3 className="text-card-foreground font-semibold mb-2">Payment Details</h3>
-        <PaymentElement />
+        <PaymentElement 
+          options={{
+            // Configure payment methods - Add ACH, remove Link
+            paymentMethodTypes: ['card', 'us_bank_account'],
+            wallets: {
+              applePay: 'never',
+              googlePay: 'never'
+            },
+            fields: {
+              billingDetails: {
+                address: 'never'
+              }
+            }
+          }}
+        />
+        <div className="mt-4 p-3 bg-blue-50 dark:bg-blue-950 rounded-lg border border-blue-200 dark:border-blue-800">
+          <p className="text-sm text-blue-800 dark:text-blue-200">
+            <strong>ACH Bank Transfer Available:</strong> For enhanced security, you can pay via ACH bank transfer. 
+            ACH payments typically process within 1-2 business days and provide direct bank-to-bank transfers.
+          </p>
+        </div>
       </div>
       
       <Button 
@@ -244,7 +264,7 @@ const PaymentForm = ({ subscriptionData, onSuccess }: {
         ) : (
           <>
             <CreditCard className="mr-2 h-4 w-4" />
-            Pay $500 Implementation Fee
+            Pay $500 Implementation Fee (Card or ACH)
           </>
         )}
       </Button>
@@ -483,7 +503,9 @@ export default function Billing() {
                       variables: {
                         colorPrimary: '#0891b2',
                       }
-                    }
+                    },
+                    // Configure payment methods - adding ACH and removing Link
+                    paymentMethodCreation: 'manual'
                   }}
                 >
                   <PaymentForm 

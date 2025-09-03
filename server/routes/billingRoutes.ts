@@ -96,6 +96,8 @@ router.post('/create-subscription', async (req, res) => {
       currency: 'usd',
       customer: customer.id,
       description: `NEXOS ${tier} Implementation Fee - ${locationCount} locations`,
+      // Configure payment methods - card and ACH (us_bank_account)
+      payment_method_types: ['card', 'us_bank_account'],
       metadata: {
         tier,
         locationCount: locationCount.toString(),
