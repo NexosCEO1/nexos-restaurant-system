@@ -1,7 +1,7 @@
 import { Utensils, TrendingUp, FolderSync, ClipboardList, BarChart, FileText, Settings, ShoppingCart, DollarSign, CreditCard, Plus } from "lucide-react";
 import { Link, useLocation } from "wouter";
 
-export default function Sidebar() {
+export function Sidebar() {
   const [location] = useLocation();
   
   const menuItems = [

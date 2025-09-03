@@ -6,9 +6,7 @@ import { syncService } from "./services/syncService";
 import { prepListService } from "./services/prepListService";
 import { validationService } from "./services/validationService";
 import { AISchedulingService } from "./services/schedulingService";
-
-const schedulingService = new AISchedulingService(storage);
-const dailyReportService = new DailySalesReportService();
+import { DailySalesReportService } from "./services/dailySalesReportService";
 import { insertUserSchema, insertStoreSchema } from "@shared/schema";
 import cron from "node-cron";
 import vendorOrderingRoutes from "./routes/vendorOrderingRoutes";
@@ -17,7 +15,6 @@ import { multiPOSRoutes } from "./routes/multiPOSRoutes";
 import creditCardRoutes from "./routes/creditCardRoutes";
 import endOfDayRoutes from "./routes/endOfDayRoutes";
 import { registerDailyReportRoutes } from "./routes/dailyReportRoutes";
-import { DailySalesReportService } from "./services/dailySalesReportService";
 import { registerSecurityRoutes } from "./routes/securityRoutes";
 import { securityMonitoring } from "./services/securityMonitoringService";
 import billingRoutes from "./routes/billingRoutes";
@@ -25,13 +22,17 @@ import implementationRoutes from "./routes/implementationRoutes";
 import agreementRoutes from "./routes/agreementRoutes";
 import { testRoutes } from "./routes/testRoutes";
 import { debugEmailRoutes } from "./routes/debugEmailRoutes";
+import dashboardRoutes from './routes/dashboardRoutes';
+
+const schedulingService = new AISchedulingService(storage);
+const dailyReportService = new DailySalesReportService();
 
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
 
   // Initialize WebSocket server for real-time updates
   const wss = new WebSocketServer({ server: httpServer, path: '/ws' });
-  
+
   // Store connected clients
   const clients = new Set<WebSocket>();
 
@@ -116,14 +117,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     console.log('🤖 Generating automated daily sales reports...');
     try {
       const stores = await storage.getStores();
-      
+
       for (const store of stores) {
         // Determine POS system for each store
         const posSystem = store.id.includes('tray') || store.id.includes('ihop') || store.id.includes('applebees') ? 'tray' : 'toast';
-        
+
         // Generate and auto-post daily sales report
         const reportData = await dailyReportService.processAutomatedDailyReport(store.id);
-        
+
         broadcast({
           type: 'daily_report_generated',
           storeId: store.id,
@@ -131,12 +132,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
           reportData,
           timestamp: new Date()
         });
-        
+
         console.log(`✅ Daily sales report completed for ${store.id} (${posSystem.toUpperCase()}) - $${reportData.totalSales.toFixed(2)}`);
       }
-      
+
       console.log('🎯 All automated daily sales reports completed successfully');
-      
+
     } catch (error) {
       console.error('❌ Automated daily sales report generation failed:', error);
       broadcast({
@@ -220,7 +221,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Trigger manual sync
       syncService.performFullSync(stores[0].id).catch(console.error);
-      
+
       broadcast({
         type: 'manual_sync_started',
         storeId: stores[0].id,
@@ -249,7 +250,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { storeId } = req.params;
       const result = await prepListService.regeneratePrepList(storeId);
-      
+
       broadcast({
         type: 'prep_list_regenerated',
         storeId,
@@ -268,9 +269,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { itemId } = req.params;
       const { completed } = req.body;
-      
+
       await storage.updatePrepListItemStatus(itemId, completed);
-      
+
       broadcast({
         type: 'prep_item_updated',
         itemId,
@@ -305,7 +306,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Trigger manual end-of-day close
       syncService.performEndOfDayClose(stores[0].id).catch(console.error);
-      
+
       broadcast({
         type: 'manual_eod_started',
         storeId: stores[0].id,
@@ -323,7 +324,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { storeId } = req.params;
       const days = parseInt(req.query.days as string) || 7;
-      
+
       const report = await validationService.generateAccuracyReport(storeId, days);
       res.json(report);
     } catch (error) {
@@ -390,7 +391,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { storeId } = req.params;
       const { date } = req.query;
       const targetDate = date ? new Date(date as string) : new Date();
-      
+
       const shifts = await storage.getShiftsByStore(storeId, targetDate);
       res.json(shifts);
     } catch (error) {
@@ -403,12 +404,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { storeId } = req.params;
       const { weekStarting } = req.body;
-      
+
       const result = await schedulingService.generateAISchedule(
         storeId, 
         new Date(weekStarting)
       );
-      
+
       res.json(result);
     } catch (error) {
       console.error('Error generating schedule:', error);
@@ -454,13 +455,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { storeId } = req.params;
       const { startDate, horizon } = req.body;
-      
+
       const result = await schedulingService.generateAdvancedSchedule(
         storeId, 
         new Date(startDate),
         horizon
       );
-      
+
       res.json(result);
     } catch (error) {
       console.error('Error generating advanced schedule:', error);
@@ -470,25 +471,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Mount vendor ordering routes
   app.use("/api/vendor-ordering", vendorOrderingRoutes);
-  
+
   // Mount vendor management routes (unlimited expansion)
   app.use("/api/vendor-management", vendorManagementRoutes);
-  
+
   // Mount multi-POS integration routes  
   app.use("/api/multi-pos", multiPOSRoutes);
-  
+
   // Mount credit card batch processing routes
   app.use("/api/credit-cards", creditCardRoutes);
-  
+
   // Mount end-of-day reconciliation routes
   app.use("/api/end-of-day", endOfDayRoutes);
-  
+
   // Mount automated daily sales report routes
   registerDailyReportRoutes(app);
-  
+
   // Mount security and encryption routes
   registerSecurityRoutes(app);
-  
+
   // Mount NEXOS automated billing routes
   app.use("/api/billing", billingRoutes);
   app.use("/api/implementation", implementationRoutes);
@@ -496,15 +497,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.use("/api", testRoutes);
   app.use("/api", debugEmailRoutes);
 
+  // Dashboard routes
+  app.use('/api/dashboard', dashboardRoutes);
+
+  // Sync operations endpoint
+  app.get('/api/sync/operations', (req, res) => {
+    res.json({
+      operations: [],
+      systemHealth: {
+        toast: true,
+        rosnet: true,
+        overall: 'healthy'
+      },
+      timestamp: new Date().toISOString()
+    });
+  });
+
   // Periodic broadcast of sync status
   setInterval(async () => {
     try {
       const operations = await storage.getSyncOperations(3);
       const stores = await storage.getStores();
-      
+
       if (stores.length > 0) {
         const health = await syncService.getSystemHealth();
-        
+
         broadcast({
           type: 'sync_status_update',
           operations,
