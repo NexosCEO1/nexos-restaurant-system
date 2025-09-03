@@ -25,8 +25,8 @@ export function Sidebar() {
             <Utensils className="text-primary-foreground text-lg" />
           </div>
           <div>
-            <h1 className="text-lg font-semibold text-foreground">Restaurant Bridge</h1>
-            <p className="text-sm text-muted-foreground">Nexos Solutions</p>
+            <h1 className="text-lg font-semibold text-foreground">NEXOS Platform Showcase</h1>
+            <p className="text-sm text-muted-foreground">Universal AI-Powered Restaurant Operating System</p>
           </div>
         </div>
       </div>

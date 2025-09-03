@@ -44,11 +44,7 @@ export function Header({ dashboardData, isConnected }: HeaderProps) {
 
   return (
     <header className="bg-card border-b border-border px-6 py-4" data-testid="header">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-2xl font-bold text-foreground">NEXOS Platform Showcase</h2>
-          <p className="text-muted-foreground">Universal AI-Powered Restaurant Operating System</p>
-        </div>
+      <div className="flex items-center justify-end">
         <div className="flex items-center space-x-4">
           <div className="flex items-center space-x-2">
             <div 
