@@ -1,5 +1,4 @@
-interface HeaderProps {
-}
+import { Bell, Search, User } from "lucide-react";
 
 export function Header({}: HeaderProps) {
 
