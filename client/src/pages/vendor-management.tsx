@@ -421,14 +421,14 @@ export default function VendorManagement() {
                       <div>
                         <p className="text-sm font-medium mb-2">Specialties:</p>
                         <div className="flex flex-wrap gap-1">
-                          {schedule.specialItems.slice(0, 3).map((item, idx) => (
+                          {(schedule.specialItems || []).slice(0, 3).map((item, idx) => (
                             <Badge key={idx} variant="outline" className="text-xs">
                               {item}
                             </Badge>
                           ))}
-                          {schedule.specialItems.length > 3 && (
+                          {(schedule.specialItems?.length || 0) > 3 && (
                             <Badge variant="outline" className="text-xs">
-                              +{schedule.specialItems.length - 3} more
+                              +{(schedule.specialItems?.length || 0) - 3} more
                             </Badge>
                           )}
                         </div>
