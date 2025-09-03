@@ -25,7 +25,7 @@ export default function Pricing() {
             💎 NEXOS Pricing & ROI Calculator
           </h1>
           <p className="text-xl text-muted-foreground max-w-4xl mx-auto" data-testid="text-page-description">
-            Revolutionary AI-powered restaurant operating system that eliminates manual processes and delivers 
+            Revolutionary next-generation restaurant operating system that eliminates manual processes and delivers 
             guaranteed ROI. Pricing scales with your business growth.
           </p>
           

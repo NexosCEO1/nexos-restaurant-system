@@ -45,7 +45,7 @@ export function FeaturesShowcase() {
       icon: <Zap className="w-6 h-6" />,
       title: "Automated Rosnet Transmission",
       subtitle: "Eliminate Manual Data Entry Forever",
-      description: "NEXOS completely automates the manual process of logging into Rosnet and clicking through data transmission. Our AI-powered system continuously feeds real-time sales, inventory, and labor data from your POS directly into Rosnet with 99.5% accuracy.",
+      description: "NEXOS completely automates the manual process of logging into Rosnet and clicking through data transmission. Our next-generation system continuously feeds real-time sales, inventory, and labor data from your POS directly into Rosnet with 99.5% accuracy.",
       benefits: [
         "Eliminates manual Rosnet login and clicking",
         "Real-time data transmission every 2 minutes",
@@ -62,11 +62,11 @@ export function FeaturesShowcase() {
     },
     "ai-vendor-ordering": {
       icon: <Brain className="w-6 h-6" />,
-      title: "AI-Powered Vendor Ordering",
+      title: "Intelligent Vendor Ordering",
       subtitle: "Intelligent Automation with 96.3% Accuracy",
-      description: "Revolutionary AI algorithms analyze sales patterns, seasonal trends, and inventory levels to automatically generate and submit vendor orders. Our system learns your restaurant's unique patterns and optimizes ordering to reduce waste and prevent stockouts.",
+      description: "Revolutionary intelligent algorithms analyze sales patterns, seasonal trends, and inventory levels to automatically generate and submit vendor orders. Our system learns your restaurant's unique patterns and optimizes ordering to reduce waste and prevent stockouts.",
       benefits: [
-        "96.3% ordering accuracy with machine learning",
+        "96.3% ordering accuracy with intelligent learning",
         "Automatic seasonal and trend adjustments",
         "Vendor-specific scheduling and real ordering days",
         "23.1% waste reduction through intelligent forecasting",
@@ -119,9 +119,9 @@ export function FeaturesShowcase() {
     },
     "prep-automation": {
       icon: <ChefHat className="w-6 h-6" />,
-      title: "AI Prep List Generation",
+      title: "Intelligent Prep List Generation",
       subtitle: "Eliminate Manual Prep Counting",
-      description: "Our advanced AI system generates precise prep lists every morning at 5:00 AM EST based on sales forecasts, seasonal patterns, and inventory levels. Station-based organization matches your kitchen workflow while eliminating time-consuming manual counting.",
+      description: "Our advanced intelligent system generates precise prep lists every morning at 5:00 AM EST based on sales forecasts, seasonal patterns, and inventory levels. Station-based organization matches your kitchen workflow while eliminating time-consuming manual counting.",
       benefits: [
         "Automatic prep list generation at 5:00 AM EST",
         "Station-based organization for kitchen efficiency",

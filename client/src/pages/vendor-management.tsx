@@ -67,7 +67,7 @@ interface VendorOrder {
   orderDate: string;
   requestedDeliveryDate: string;
   actualDeliveryDate?: string;
-  aiGenerated: boolean;
+  intelligentGenerated: boolean;
   items?: any[];
   itemCount?: number;
 }
@@ -226,7 +226,7 @@ export default function VendorManagement() {
             🛒 Vendor Management & Automated Ordering
           </h1>
           <p className="text-gray-600 dark:text-gray-400" data-testid="text-page-description">
-            AI-powered vendor ordering that beats manual processes by 127%. Eliminate purchasing tasks forever.
+            Next-generation vendor ordering that beats manual processes by 127%. Eliminate purchasing tasks forever.
           </p>
         </div>
 
@@ -372,7 +372,7 @@ export default function VendorManagement() {
                 data-testid="button-execute-demo"
               >
                 <TrendingUp className="h-4 w-4 mr-2" />
-                {executeDemo.isPending ? 'Running Demo...' : 'Execute AI Ordering Demo'}
+                {executeDemo.isPending ? 'Running Demo...' : 'Execute Intelligent Ordering Demo'}
               </Button>
             </div>
 
@@ -495,7 +495,7 @@ export default function VendorManagement() {
                           </TableCell>
                           <TableCell>
                             <Badge variant={order.aiGenerated ? "default" : "secondary"}>
-                              {order.aiGenerated ? 'AI' : 'Manual'}
+                              {order.intelligentGenerated ? 'Intelligent' : 'Manual'}
                             </Badge>
                           </TableCell>
                           <TableCell>
@@ -621,7 +621,7 @@ export default function VendorManagement() {
               <CardContent className="space-y-4">
                 <p className="text-gray-600 dark:text-gray-400">
                   Watch NEXOS automatically analyze inventory, predict demand, and place optimized orders 
-                  with multiple vendors in real-time. This demo shows the same AI that beats 20-year managers 
+                  with multiple vendors in real-time. This demo shows the same intelligent system that beats 20-year managers 
                   in accuracy and speed.
                 </p>
                 
@@ -629,7 +629,7 @@ export default function VendorManagement() {
                   <h4 className="font-semibold mb-2">Demo Will Execute:</h4>
                   <ul className="text-sm space-y-1">
                     <li>✓ Analyze current inventory levels</li>
-                    <li>✓ Run AI demand prediction models</li>
+                    <li>✓ Run intelligent demand prediction models</li>
                     <li>✓ Generate optimal ordering decisions</li>
                     <li>✓ Place orders with vendor systems</li>
                     <li>✓ Calculate cost savings & efficiency gains</li>
@@ -646,7 +646,7 @@ export default function VendorManagement() {
                   {executeDemo.isPending ? (
                     <>
                       <Clock className="h-4 w-4 mr-2 animate-spin" />
-                      Running AI Vendor Ordering...
+                      Running Intelligent Vendor Ordering...
                     </>
                   ) : (
                     <>
@@ -658,7 +658,7 @@ export default function VendorManagement() {
 
                 {executeDemo.isPending && (
                   <div className="text-center text-sm text-gray-500">
-                    AI is analyzing inventory and placing optimized orders...
+                    Intelligent system is analyzing inventory and placing optimized orders...
                   </div>
                 )}
               </CardContent>

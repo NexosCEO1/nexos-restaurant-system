@@ -21,7 +21,7 @@ export default function Analytics() {
               <Badge className="bg-blue-100 text-blue-800">Predictive Insights</Badge>
             </div>
             <p className="text-muted-foreground text-lg" data-testid="text-page-description">
-              AI-powered business intelligence with predictive insights and trend analysis
+              Next-generation business intelligence with predictive insights and trend analysis
             </p>
           </div>
 

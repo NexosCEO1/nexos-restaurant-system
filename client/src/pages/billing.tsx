@@ -351,7 +351,7 @@ export default function Billing() {
             <CardContent className="space-y-4">
               <p className="text-muted-foreground">
                 Your hospitality operations are now integrated with NEXOS enterprise automation.
-                Advanced AI-powered vendor ordering and operational intelligence are now active.
+                Advanced next-generation vendor ordering and operational intelligence are now active.
               </p>
               <Button 
                 onClick={() => window.location.href = '/subscription'} 

@@ -16,12 +16,12 @@ export default function PrepLists() {
             <div className="flex items-center gap-3 mb-4">
               <ClipboardList className="w-8 h-8 text-primary" />
               <h1 className="text-3xl font-bold text-foreground" data-testid="text-page-title">
-                AI Prep Lists
+                Intelligent Prep Lists
               </h1>
               <Badge className="bg-green-100 text-green-800">127% More Accurate</Badge>
             </div>
             <p className="text-muted-foreground text-lg" data-testid="text-page-description">
-              AI-powered prep list generation with 127% more accuracy than manual processes
+              Next-generation prep list generation with 127% more accuracy than manual processes
             </p>
           </div>
 
@@ -77,10 +77,10 @@ export default function PrepLists() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-yellow-500" />
-                AI-Powered Intelligence Features
+                Next-Generation Intelligence Features
               </CardTitle>
               <CardDescription>
-                Advanced machine learning algorithms optimize prep quantities for maximum efficiency
+                Advanced intelligent algorithms optimize prep quantities for maximum efficiency
               </CardDescription>
             </CardHeader>
             <CardContent>

@@ -18,7 +18,7 @@ export function Sidebar() {
   ];
 
   return (
-    <aside className="w-64 bg-card border-r border-border flex flex-col" data-testid="sidebar">
+    <aside className="w-52 bg-card border-r border-border flex flex-col" data-testid="sidebar">
       <div className="p-6 border-b border-border">
         <div className="flex items-center space-x-3">
           <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
@@ -26,7 +26,7 @@ export function Sidebar() {
           </div>
           <div>
             <h1 className="text-lg font-semibold text-foreground">NEXOS Platform Showcase</h1>
-            <p className="text-sm text-muted-foreground">Universal AI-Powered Restaurant Operating System</p>
+            <p className="text-sm text-muted-foreground">Universal Next-Generation Restaurant Operating System</p>
           </div>
         </div>
       </div>

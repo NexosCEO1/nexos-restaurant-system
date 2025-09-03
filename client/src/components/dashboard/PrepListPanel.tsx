@@ -21,7 +21,7 @@ export function PrepListPanel() {
     onSuccess: (response) => {
       toast({
         title: "Prep List Regenerated",
-        description: `New prep list generated with ${response.accuracy?.toFixed(1)}% accuracy`,
+        description: `New prep list generated successfully`,
       });
       queryClient.invalidateQueries({ queryKey: ['/api/prep-list/default_store'] });
     },
@@ -79,7 +79,7 @@ export function PrepListPanel() {
           <div>
             <CardTitle className="flex items-center space-x-2">
               <Brain className="h-5 w-5 text-primary" />
-              <span className="text-lg font-semibold text-foreground">AI-Generated Prep List</span>
+              <span className="text-lg font-semibold text-foreground">Intelligently-Generated Prep List</span>
             </CardTitle>
             <p className="text-sm text-muted-foreground">Generated at 5:00 AM EST using historical data & forecasting</p>
           </div>
@@ -112,7 +112,7 @@ export function PrepListPanel() {
               >
                 <div className="flex items-center space-x-3">
                   <Checkbox
-                    checked={item.completed}
+                    checked={item.completed || false}
                     onCheckedChange={(checked) => handleItemToggle(item.id, !!checked)}
                     className="rounded border-border text-primary focus:ring-primary focus:ring-offset-0"
                     data-testid={`checkbox-${item.itemName.toLowerCase().replace(/\s+/g, '-')}`}

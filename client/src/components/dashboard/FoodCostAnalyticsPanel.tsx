@@ -163,7 +163,7 @@ export function FoodCostAnalyticsPanel() {
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  Eliminates overprep through AI-driven predictions
+                  Eliminates overprep through intelligent predictions
                 </li>
                 <li className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-blue-500 rounded-full"></div>

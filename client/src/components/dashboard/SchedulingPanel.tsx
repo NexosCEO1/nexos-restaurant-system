@@ -15,7 +15,7 @@ interface Shift {
   position: string;
   status: string;
   hourlyRate: string;
-  aiGenerated: boolean;
+  intelligentGenerated: boolean;
 }
 
 interface ScheduleResult {
@@ -41,12 +41,13 @@ export function SchedulingPanel() {
     enabled: !!selectedWeek
   });
 
-  // AI Schedule Generation
+  // Intelligent Schedule Generation
   const generateScheduleMutation = useMutation({
     mutationFn: async () => {
-      return apiRequest(`/api/schedule/generate/default_store`, 'POST', {
+      const response = await apiRequest("POST", `/api/schedule/generate/default_store`, {
         weekStarting: selectedWeek
       });
+      return response.json();
     },
     onSuccess: (data: ScheduleResult) => {
       queryClient.invalidateQueries({ queryKey: ['/api/schedule/default_store'] });
@@ -95,7 +96,7 @@ export function SchedulingPanel() {
         <CardHeader>
           <CardTitle className="flex items-center space-x-2">
             <Calendar className="h-5 w-5 text-primary" />
-            <span className="text-lg font-semibold text-foreground">AI Staff Scheduling</span>
+            <span className="text-lg font-semibold text-foreground">Intelligent Staff Scheduling</span>
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -115,7 +116,7 @@ export function SchedulingPanel() {
           <div>
             <CardTitle className="flex items-center space-x-2">
               <Calendar className="h-5 w-5 text-primary" />
-              <span className="text-lg font-semibold text-foreground">AI Staff Scheduling</span>
+              <span className="text-lg font-semibold text-foreground">Intelligent Staff Scheduling</span>
             </CardTitle>
             <p className="text-sm text-muted-foreground">127% efficiency vs manual scheduling</p>
           </div>
@@ -125,7 +126,7 @@ export function SchedulingPanel() {
             className="bg-primary text-primary-foreground hover:bg-primary/90"
             data-testid="button-generate-schedule"
           >
-            {generateScheduleMutation.isPending ? 'Generating...' : 'Generate AI Schedule'}
+            {generateScheduleMutation.isPending ? 'Generating...' : 'Generate Intelligent Schedule'}
           </Button>
         </div>
       </CardHeader>
@@ -171,7 +172,7 @@ export function SchedulingPanel() {
         <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
           <h4 className="font-semibold text-foreground mb-2 flex items-center space-x-2">
             <AlertTriangle className="h-4 w-4 text-blue-600" />
-            <span>AI-Powered Features</span>
+            <span>Next-Generation Features</span>
           </h4>
           <div className="grid grid-cols-2 gap-2 text-sm">
             <div className="flex items-center space-x-2">
@@ -222,8 +223,8 @@ export function SchedulingPanel() {
                     >
                       {shift.status}
                     </Badge>
-                    {shift.aiGenerated && (
-                      <div className="text-xs text-blue-600 font-medium">AI Generated</div>
+                    {shift.intelligentGenerated && (
+                      <div className="text-xs text-blue-600 font-medium">Intelligently Generated</div>
                     )}
                     <div className="text-sm font-medium text-foreground">
                       ${shift.hourlyRate}/hr
@@ -237,14 +238,14 @@ export function SchedulingPanel() {
           <div className="text-center py-8">
             <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-3" />
             <h3 className="text-lg font-semibold text-foreground mb-2">No Schedule Found</h3>
-            <p className="text-muted-foreground mb-4">Generate an AI-powered schedule for this week</p>
+            <p className="text-muted-foreground mb-4">Generate an intelligent schedule for this week</p>
             <Button
               onClick={() => generateScheduleMutation.mutate()}
               disabled={generateScheduleMutation.isPending}
               className="bg-primary text-primary-foreground hover:bg-primary/90"
               data-testid="button-generate-first-schedule"
             >
-              {generateScheduleMutation.isPending ? 'Generating...' : 'Create AI Schedule'}
+              {generateScheduleMutation.isPending ? 'Generating...' : 'Create Intelligent Schedule'}
             </Button>
           </div>
         )}

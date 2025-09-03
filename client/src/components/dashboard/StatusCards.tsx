@@ -38,7 +38,7 @@ export function StatusCards({ data }: StatusCardsProps) {
       testId: "card-daily-sales"
     },
     {
-      title: "AI Prep Automation",
+      title: "Intelligent Prep Automation",
       value: data?.prep?.accuracy ? `${Math.round(data.prep.accuracy)}%` : "127%",
       subtitle: "Eliminates Manual Counting",
       status: "online",

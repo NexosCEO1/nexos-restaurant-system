@@ -9,13 +9,13 @@ export default function Footer() {
           <div className="col-span-1 md:col-span-2">
             <h3 className="text-xl font-bold text-white mb-4">NEXOS</h3>
             <p className="text-slate-400 mb-4 leading-relaxed">
-              The world's first universal AI-powered restaurant operating system. 
+              The world's first universal next-generation restaurant operating system. 
               Automate vendor ordering, eliminate manual processes, and integrate 
               with any POS system for complete operational efficiency.
             </p>
             <div className="text-sm text-slate-500">
               <p>Enterprise Restaurant Automation</p>
-              <p>Military-Grade Security • 96.3% AI Accuracy</p>
+              <p>Military-Grade Security • 96.3% Intelligent Automation Accuracy</p>
             </div>
           </div>
 
@@ -24,7 +24,7 @@ export default function Footer() {
             <h4 className="text-lg font-semibold text-white mb-4">Solutions</h4>
             <ul className="space-y-2 text-sm">
               <li><Link href="/vendor-management" className="hover:text-cyan-400 transition-colors">Vendor Management</Link></li>
-              <li><a href="#" className="hover:text-cyan-400 transition-colors">AI Prep Lists</a></li>
+              <li><a href="#" className="hover:text-cyan-400 transition-colors">Intelligent Prep Lists</a></li>
               <li><a href="#" className="hover:text-cyan-400 transition-colors">POS Integration</a></li>
               <li><a href="#" className="hover:text-cyan-400 transition-colors">Automated Ordering</a></li>
               <li><a href="#" className="hover:text-cyan-400 transition-colors">Real-time Sync</a></li>
@@ -37,7 +37,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               <li><Link href="/pricing" className="hover:text-cyan-400 transition-colors">Pricing</Link></li>
               <li><a href="mailto:support@nexos.io" className="hover:text-cyan-400 transition-colors">Contact Support</a></li>
-              <li><a href="tel:1-800-NEXOS-AI" className="hover:text-cyan-400 transition-colors">1-800-NEXOS-AI</a></li>
+              <li><a href="tel:1-800-NEXOS-PRO" className="hover:text-cyan-400 transition-colors">1-800-NEXOS-PRO</a></li>
               <li><a href="mailto:sales@nexos.io" className="hover:text-cyan-400 transition-colors">Sales Team</a></li>
             </ul>
             

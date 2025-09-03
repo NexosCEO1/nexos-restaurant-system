@@ -112,7 +112,7 @@ export default function Subscription() {
               NEXOS Enterprise Platform
             </h1>
             <p className="text-muted-foreground">
-              AI-powered operating system for hospitality organizations
+              Next-generation operating system for hospitality organizations
             </p>
           </div>
           <Badge 
@@ -314,7 +314,7 @@ export default function Subscription() {
               </div>
               <div className="flex items-center gap-2 text-chart-2">
                 <CheckCircle className="h-4 w-4" />
-                <span>AI-Powered Vendor Ordering</span>
+                <span>Intelligent Vendor Ordering</span>
               </div>
               <div className="flex items-center gap-2 text-chart-2">
                 <CheckCircle className="h-4 w-4" />
