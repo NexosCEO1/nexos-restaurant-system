@@ -1,8 +1,9 @@
-import { Switch, Route } from "wouter";
-import { queryClient } from "./lib/queryClient";
-import { QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import Header from "@/components/layout/Header";
+import Sidebar from "@/components/layout/Sidebar";
+import Footer from "@/components/Footer";
 import Dashboard from "@/pages/dashboard";
 import VendorManagement from "@/pages/vendor-management";
 import Pricing from "@/pages/pricing";
@@ -67,62 +68,57 @@ class ErrorBoundary extends Component<
   }
 }
 
-
-function Router() {
-  return (
-    <Switch>
-      <Route path="/" component={Dashboard} />
-      <Route path="/vendor-management" component={VendorManagement} />
-      <Route path="/pricing" component={Pricing} />
-      <Route path="/subscription" component={Subscription} />
-      <Route path="/billing" component={Billing} />
-      <Route path="/data-folder-sync" component={DataFolderSync} />
-      <Route path="/prep-lists" component={PrepLists} />
-      <Route path="/analytics" component={Analytics} />
-      <Route path="/audit-logs" component={AuditLogs} />
-      <Route path="/settings" component={Settings} />
-      <Route path="/service-agreement" component={ServiceAgreement} />
-      <Route path="/privacy-policy" component={PrivacyPolicy} />
-      <Route path="/terms-of-service" component={TermsOfService} />
-      <Route component={NotFound} />
-    </Switch>
-  );
-}
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 5, // 5 minutes
+      retry: (failureCount, error: any) => {
+        // Don't retry on 4xx errors except 408, 429
+        if (error?.response?.status >= 400 && error?.response?.status < 500) {
+          return error?.response?.status === 408 || error?.response?.status === 429;
+        }
+        return failureCount < 3;
+      },
+      retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
+    },
+  },
+});
 
 function App() {
   const { connected, error: wsError } = useWebSocket();
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen bg-background">
-        <div className="w-full max-w-none mx-auto">
-          <Switch>
-            <Route path="/" component={Dashboard} />
-            <Route path="/billing" component={Billing} />
-            <Route path="/subscription" component={Subscription} />
-            <Route path="/service-agreement" component={ServiceAgreement} />
-            <Route path="/settings" component={Settings} />
-            <Route path="/analytics" component={Analytics} />
-            <Route path="/vendor-management" component={VendorManagement} />
-            <Route path="/prep-lists" component={PrepLists} />
-            <Route path="/audit-logs" component={AuditLogs} />
-            <Route path="/data-folder-sync" component={DataFolderSync} />
-            <Route path="/pricing" component={Pricing} />
-            <Route path="/privacy" component={PrivacyPolicy} />
-            <Route path="/terms" component={TermsOfService} />
-            <Route component={NotFound} />
-          </Switch>
-        </div>
-
-        {/* WebSocket Status Indicator */}
-        {wsError && (
-          <div className="fixed bottom-4 right-4 bg-red-500 text-white px-4 py-2 rounded shadow-lg">
-            Connection Issue: {wsError}
+      <QueryClientProvider client={queryClient}>
+        <Router>
+          <div className="min-h-screen bg-background">
+            <Header />
+            <div className="flex">
+              <Sidebar />
+              <main className="flex-1 ml-64">
+                <Routes>
+                  <Route path="/" element={<Dashboard />} />
+                  <Route path="/vendor-management" element={<VendorManagement />} />
+                  <Route path="/pricing" element={<Pricing />} />
+                  <Route path="/subscription" element={<Subscription />} />
+                  <Route path="/billing" element={<Billing />} />
+                  <Route path="/data-folder-sync" element={<DataFolderSync />} />
+                  <Route path="/prep-lists" element={<PrepLists />} />
+                  <Route path="/analytics" element={<Analytics />} />
+                  <Route path="/audit-logs" element={<AuditLogs />} />
+                  <Route path="/settings" element={<Settings />} />
+                  <Route path="/service-agreement" element={<ServiceAgreement />} />
+                  <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                  <Route path="/terms-of-service" element={<TermsOfService />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </main>
+            </div>
+            <Footer />
+            <Toaster />
           </div>
-        )}
-
-        <Toaster />
-      </div>
+        </Router>
+      </QueryClientProvider>
     </ErrorBoundary>
   );
 }
