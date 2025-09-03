@@ -1,44 +1,19 @@
 
 import { useQuery } from '@tanstack/react-query';
-
-async function fetchDashboardStatus() {
-  try {
-    const response = await fetch('/api/dashboard/status');
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-    return await response.json();
-  } catch (error) {
-    console.error('Dashboard status fetch error:', error);
-    throw error;
-  }
-}
-
-async function fetchSyncOperations() {
-  try {
-    const response = await fetch('/api/sync/operations');
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-    return await response.json();
-  } catch (error) {
-    console.error('Sync operations fetch error:', error);
-    throw error;
-  }
-}
+import { getQueryFn } from '@/lib/queryClient';
 
 export function useDashboardData() {
   const dashboardQuery = useQuery({
-    queryKey: ['dashboard-status'],
-    queryFn: fetchDashboardStatus,
+    queryKey: ['/api/dashboard/status'],
+    queryFn: getQueryFn({ on401: "throw" }),
     refetchInterval: 30000,
     retry: 3,
     retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000)
   });
 
   const syncQuery = useQuery({
-    queryKey: ['sync-operations'],
-    queryFn: fetchSyncOperations,
+    queryKey: ['/api/sync/operations'],
+    queryFn: getQueryFn({ on401: "throw" }),
     refetchInterval: 15000,
     retry: 3,
     retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000)
