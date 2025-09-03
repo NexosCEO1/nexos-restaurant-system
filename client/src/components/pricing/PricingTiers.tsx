@@ -363,7 +363,7 @@ export function PricingTiers() {
             <div className="text-blue-600">10% volume discount</div>
           </div>
           <div>
-            <div className="font-medium text-blue-800">100+ Locations</div>
+            <div className="font-medium text-blue-800">200+ Locations</div>
             <div className="text-blue-600">15% volume discount</div>
           </div>
           <div>
