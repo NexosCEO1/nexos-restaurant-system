@@ -85,7 +85,7 @@ const queryClient = new QueryClient({
 });
 
 function App() {
-  const { connected, error: wsError } = useWebSocket();
+  const { connected, error: wsError } = useWebSocket();ket();
 
   return (
     <ErrorBoundary>

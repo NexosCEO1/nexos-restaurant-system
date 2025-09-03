@@ -1,16 +1,26 @@
 
 import { useQuery } from '@tanstack/react-query';
 
+async function fetchDashboardStatus() {
+  const response = await fetch('/api/dashboard/status');
+  if (!response.ok) {
+    throw new Error('Failed to fetch dashboard status');
+  }
+  return response.json();
+}
+
+async function fetchSyncOperations() {
+  const response = await fetch('/api/sync/operations');
+  if (!response.ok) {
+    throw new Error('Failed to fetch sync operations');
+  }
+  return response.json();
+}
+
 export function useDashboardData() {
   const statusQuery = useQuery({
-    queryKey: ['/api/dashboard/status'],
-    queryFn: async () => {
-      const response = await fetch('/api/dashboard/status');
-      if (!response.ok) {
-        throw new Error('Failed to fetch dashboard status');
-      }
-      return response.json();
-    },
+    queryKey: ['dashboard', 'status'],
+    queryFn: fetchDashboardStatus,
     staleTime: 30000, // 30 seconds
     refetchInterval: 60000, // 1 minute
     retry: 3,
@@ -18,14 +28,8 @@ export function useDashboardData() {
   });
 
   const syncQuery = useQuery({
-    queryKey: ['/api/sync/operations'],
-    queryFn: async () => {
-      const response = await fetch('/api/sync/operations');
-      if (!response.ok) {
-        throw new Error('Failed to fetch sync operations');
-      }
-      return response.json();
-    },
+    queryKey: ['sync', 'operations'],
+    queryFn: fetchSyncOperations,
     staleTime: 30000, // 30 seconds
     refetchInterval: 30000, // 30 seconds
     retry: 3,
