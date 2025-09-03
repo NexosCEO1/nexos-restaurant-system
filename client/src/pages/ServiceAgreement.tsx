@@ -19,9 +19,9 @@ export default function ServiceAgreement() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  // Get latest subscription data to pre-fill agreement
+  // Get subscription data to pre-fill agreement
   const { data: subscriptionData, isLoading } = useQuery({
-    queryKey: ['/api/billing/subscription/latest'],
+    queryKey: ['/api/billing/subscription/bbfd8b50-d1f8-4cd2-abac-cc736c229977'],
     retry: false,
   });
   
@@ -29,8 +29,7 @@ export default function ServiceAgreement() {
 
   // Check for existing agreement using dynamic subscription ID
   const { data: existingAgreement } = useQuery({
-    queryKey: ['/api/agreements/status?subscriptionId=' + subscription?.id],
-    enabled: !!subscription?.id,
+    queryKey: ['/api/agreements/status'],
     retry: false,
   });
 

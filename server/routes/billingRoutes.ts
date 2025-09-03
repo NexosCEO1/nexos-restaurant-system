@@ -3,7 +3,7 @@ import Stripe from "stripe";
 import { storage } from "../storage";
 import { insertSubscriptionSchema, subscriptions } from "@shared/schema";
 import { db } from "../db";
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 
 const router = Router();
 
@@ -186,9 +186,9 @@ router.post('/create-subscription', async (req, res) => {
 // Get latest active subscription (for agreement signing)
 router.get('/subscription/latest', async (req, res) => {
   try {
-    // Get the most recent subscription
-    const allSubscriptions = await db.select().from(subscriptions).orderBy(subscriptions.id);
-    const latestSubscription = allSubscriptions[allSubscriptions.length - 1];
+    // Get the most recent subscription by start date
+    const allSubscriptions = await db.select().from(subscriptions).orderBy(desc(subscriptions.startDate)).limit(1);
+    const latestSubscription = allSubscriptions[0];
     
     if (!latestSubscription) {
       return res.status(404).json({ error: 'No subscription found' });

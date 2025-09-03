@@ -3,6 +3,7 @@ import { storage } from "../storage";
 import { generateServiceAgreement, type AgreementData } from "../agreements/serviceAgreement";
 import { insertServiceAgreementSchema, subscriptions } from "@shared/schema";
 import { db } from "../db";
+import { desc, eq } from "drizzle-orm";
 import { NEXOSNotificationService } from "../services/notificationService";
 
 const router = Router();
@@ -115,15 +116,19 @@ router.post('/sign', async (req, res) => {
 // Get agreement status
 router.get('/status', async (req, res) => {
   try {
-    // Get subscription ID from query parameter or use latest
+    // Get subscription ID from query parameter or find latest for default store
     let subscriptionId = req.query.subscriptionId as string;
     
     if (!subscriptionId) {
-      // If no subscription ID provided, get the latest one
-      const allSubscriptions = await db.select().from(subscriptions).orderBy(subscriptions.id);
-      const latestSubscription = allSubscriptions[allSubscriptions.length - 1];
-      if (latestSubscription) {
-        subscriptionId = latestSubscription.id;
+      // Find latest subscription for the default store
+      const storeId = "bbfd8b50-d1f8-4cd2-abac-cc736c229977";
+      const storeSubscriptions = await db.select().from(subscriptions)
+        .where(eq(subscriptions.storeId, storeId))
+        .orderBy(desc(subscriptions.startDate))
+        .limit(1);
+      
+      if (storeSubscriptions.length > 0) {
+        subscriptionId = storeSubscriptions[0].id;
       }
     }
     
