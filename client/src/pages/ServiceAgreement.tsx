@@ -39,11 +39,23 @@ export default function ServiceAgreement() {
 
   const signAgreementMutation = useMutation({
     mutationFn: async (signatureData: any) => {
-      // Force fresh subscription data before signing
-      await queryClient.invalidateQueries({ queryKey: ['/api/billing/subscription/bbfd8b50-d1f8-4cd2-abac-cc736c229977'] });
-      await queryClient.refetchQueries({ queryKey: ['/api/billing/subscription/bbfd8b50-d1f8-4cd2-abac-cc736c229977'] });
+      // Get FRESH subscription data before signing
+      const freshSubResponse = await fetch('/api/billing/subscription/bbfd8b50-d1f8-4cd2-abac-cc736c229977');
+      const freshSubData = await freshSubResponse.json();
+      const freshSubscriptionId = freshSubData.subscription?.id;
       
-      const response = await apiRequest("POST", "/api/agreements/sign", signatureData);
+      console.log('🔍 Fresh subscription ID:', freshSubscriptionId);
+      console.log('🔍 Signing data:', { ...signatureData, subscriptionId: freshSubscriptionId });
+      
+      // Use fresh subscription ID for signing
+      const signingPayload = {
+        ...signatureData,
+        subscriptionId: freshSubscriptionId,
+        ipAddress: '127.0.0.1',
+        userAgent: navigator.userAgent
+      };
+      
+      const response = await apiRequest("POST", "/api/agreements/sign", signingPayload);
       return response.json();
     },
     onSuccess: () => {
@@ -109,15 +121,23 @@ export default function ServiceAgreement() {
       return;
     }
 
+    // Get fresh subscription data right before signing
+    const freshSubResponse = await fetch('/api/billing/subscription/bbfd8b50-d1f8-4cd2-abac-cc736c229977');
+    const freshSubData = await freshSubResponse.json();
+    const currentSubscriptionId = freshSubData.subscription?.id;
+    
+    console.log('🔍 Using current subscription ID:', currentSubscriptionId);
+    
     const signatureData = {
-      subscriptionId: subscription?.id,
+      subscriptionId: currentSubscriptionId,
       clientSignature: digitalSignature,
       executiveTitle: executiveTitle.trim(),
       companyName: companyName.trim(),
-      ipAddress: "client-ip", // Would be captured server-side
+      ipAddress: "client-ip", 
       userAgent: navigator.userAgent
     };
 
+    console.log('🔍 Final signing payload:', signatureData);
     signAgreementMutation.mutate(signatureData);
     setIsProcessing(false);
   };
