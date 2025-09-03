@@ -29,42 +29,39 @@ interface DashboardData {
 }
 
 export function useDashboardData() {
-  const { data, isLoading: loading, error } = useQuery({
-    queryKey: ['dashboard-data'],
-    queryFn: async (): Promise<DashboardData> => {
-      try {
-        const [statusResponse, operationsResponse] = await Promise.all([
-          fetch('/api/dashboard/status'),
-          fetch('/api/sync/operations')
-        ]);
-
-        if (!statusResponse.ok) {
-          throw new Error(`Status API error: ${statusResponse.status}`);
-        }
-
-        if (!operationsResponse.ok) {
-          throw new Error(`Operations API error: ${operationsResponse.status}`);
-        }
-
-        const [status, operations] = await Promise.all([
-          statusResponse.json(),
-          operationsResponse.json()
-        ]);
-
-        return { status, operations };
-      } catch (error) {
-        console.error('Failed to fetch dashboard data:', error);
-        throw error;
-      }
+  const { data: statusData, error: statusError } = useQuery({
+    queryKey: ['/api/dashboard/status'],
+    retry: (failureCount, error: any) => {
+      console.log(`🔄 Dashboard status query retry ${failureCount}:`, error?.message);
+      return failureCount < 2;
     },
-    refetchInterval: 30000, // Refresh every 30 seconds
-    retry: 3,
-    retryDelay: 1000,
+    staleTime: 30000, // 30 seconds
+    refetchInterval: 60000, // 1 minute
+    onError: (error: any) => {
+      console.error('🚨 Dashboard status query error:', error);
+    },
   });
+
+  const { data: syncData, error: syncError } = useQuery({
+    queryKey: ['/api/sync/operations'],
+    retry: (failureCount, error: any) => {
+      console.log(`🔄 Sync operations query retry ${failureCount}:`, error?.message);
+      return failureCount < 2;
+    },
+    staleTime: 30000,
+    refetchInterval: 30000, // 30 seconds for sync data
+    onError: (error: any) => {
+      console.error('🚨 Sync operations query error:', error);
+    },
+  });
+
+  const data = (statusData && syncData) ? { status: statusData, operations: syncData } : null;
+  const loading = !statusData && !syncData;
+  const error = statusError ? (statusError as Error).message : syncError ? (syncError as Error).message : null;
 
   return { 
     data, 
     loading, 
-    error: error ? (error as Error).message : null 
+    error
   };
 }
