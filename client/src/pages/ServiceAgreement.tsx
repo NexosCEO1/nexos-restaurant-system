@@ -59,6 +59,7 @@ export default function ServiceAgreement() {
       return response.json();
     },
     onSuccess: () => {
+      setIsProcessing(false);
       toast({
         title: "Agreement Signed Successfully",
         description: "Proceeding to secure implementation fee payment...",
@@ -72,6 +73,8 @@ export default function ServiceAgreement() {
       }, 2000);
     },
     onError: (error: any) => {
+      setIsProcessing(false);
+      console.error('❌ Mutation error:', error);
       toast({
         title: "Error Signing Agreement",
         description: error.message || "Failed to process signature",
@@ -121,25 +124,35 @@ export default function ServiceAgreement() {
       return;
     }
 
-    // Get fresh subscription data right before signing
-    const freshSubResponse = await fetch('/api/billing/subscription/bbfd8b50-d1f8-4cd2-abac-cc736c229977');
-    const freshSubData = await freshSubResponse.json();
-    const currentSubscriptionId = freshSubData.subscription?.id;
-    
-    console.log('🔍 Using current subscription ID:', currentSubscriptionId);
-    
-    const signatureData = {
-      subscriptionId: currentSubscriptionId,
-      clientSignature: digitalSignature,
-      executiveTitle: executiveTitle.trim(),
-      companyName: companyName.trim(),
-      ipAddress: "client-ip", 
-      userAgent: navigator.userAgent
-    };
+    try {
+      // Get fresh subscription data right before signing
+      const freshSubResponse = await fetch('/api/billing/subscription/bbfd8b50-d1f8-4cd2-abac-cc736c229977');
+      const freshSubData = await freshSubResponse.json();
+      const currentSubscriptionId = freshSubData.subscription?.id;
+      
+      console.log('🔍 Using current subscription ID:', currentSubscriptionId);
+      
+      const signatureData = {
+        subscriptionId: currentSubscriptionId,
+        clientSignature: digitalSignature,
+        executiveTitle: executiveTitle.trim(),
+        companyName: companyName.trim(),
+        ipAddress: "client-ip", 
+        userAgent: navigator.userAgent
+      };
 
-    console.log('🔍 Final signing payload:', signatureData);
-    signAgreementMutation.mutate(signatureData);
-    setIsProcessing(false);
+      console.log('🔍 Final signing payload:', signatureData);
+      signAgreementMutation.mutate(signatureData);
+      
+    } catch (error: any) {
+      console.error('❌ Error preparing signature:', error);
+      toast({
+        title: "Error Processing Signature",
+        description: error.message || "Failed to process signature request",
+        variant: "destructive",
+      });
+      setIsProcessing(false);
+    }
   };
 
   if (isLoading) {
