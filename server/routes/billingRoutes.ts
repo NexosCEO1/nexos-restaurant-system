@@ -21,7 +21,11 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
 // Create new NEXOS subscription for restaurant client
 router.post('/create-subscription', async (req, res) => {
   try {
-    const { storeId, tier, locationCount, contactEmail, contactName } = req.body;
+    const { storeId, tier, locationCount, contactEmail, contactName, clientName } = req.body;
+    
+    // Ensure we have required client information
+    const finalContactName = contactName || clientName || 'Enterprise Client';
+    const finalContactEmail = contactEmail || 'enterprise@restaurant.com';
     
     // NEXOS pricing tiers (per location/month) - Original structure
     const tierPricing = {
@@ -44,14 +48,14 @@ router.post('/create-subscription', async (req, res) => {
     const monthlyAmount = pricePerLocation * locationCount;
     const setupFee = setupFees[tier as keyof typeof setupFees] || 500;
     
-    console.log(`💰 Creating NEXOS ${tier} service for ${contactName} - ${locationCount} locations`);
+    console.log(`💰 Creating NEXOS ${tier} service for ${finalContactName} - ${locationCount} locations`);
     
     console.log(`💳 Monthly billing: $${monthlyAmount} for ${tier} tier`);
     
     // Create Stripe customer for automated billing
     const customer = await stripe.customers.create({
-      email: contactEmail,
-      name: contactName || `NEXOS Client - Store ${storeId}`,
+      email: finalContactEmail,
+      name: finalContactName || `NEXOS Client - Store ${storeId}`,
       description: `NEXOS ${tier} enterprise service - ${locationCount} locations`,
       metadata: {
         storeId,
@@ -136,22 +140,22 @@ router.post('/create-subscription', async (req, res) => {
     try {
       const { generateServiceAgreement } = await import("../agreements/serviceAgreement");
       const agreementData = {
-        clientName: contactName,
+        clientName: finalContactName,
         locationCount,
         serviceTier: tier,
         monthlyAmount: monthlyAmount.toString(),
         billingDate: nextBillingDate.getDate().toString(),
         contractDate: new Date().toLocaleDateString(),
         storeId,
-        contactEmail
+        contactEmail: finalContactEmail
       };
       
       const agreementHtml = generateServiceAgreement(agreementData);
       
       await storage.createServiceAgreement({
         subscriptionId: subscription.id,
-        clientName: contactName,
-        contactEmail,
+        clientName: finalContactName,
+        contactEmail: finalContactEmail,
         agreementHtml,
         status: 'pending'
       });
