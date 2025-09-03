@@ -23,6 +23,8 @@ export default function ServiceAgreement() {
   const { data: subscriptionData, isLoading } = useQuery({
     queryKey: ['/api/billing/subscription/bbfd8b50-d1f8-4cd2-abac-cc736c229977'],
     retry: false,
+    staleTime: 0, // Always fetch fresh data
+    refetchOnMount: true,
   });
   
   const subscription = (subscriptionData as any)?.subscription;
@@ -31,6 +33,8 @@ export default function ServiceAgreement() {
   const { data: existingAgreement } = useQuery({
     queryKey: ['/api/agreements/status'],
     retry: false,
+    staleTime: 0, // Always fetch fresh data
+    refetchOnMount: true,
   });
 
   const signAgreementMutation = useMutation({
@@ -41,9 +45,11 @@ export default function ServiceAgreement() {
     onSuccess: () => {
       toast({
         title: "Agreement Signed Successfully",
-        description: "Proceeding to secure $500 implementation fee payment...",
+        description: "Proceeding to secure implementation fee payment...",
       });
+      // Invalidate all relevant queries to force refresh
       queryClient.invalidateQueries({ queryKey: ['/api/agreements/status'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/billing/subscription/bbfd8b50-d1f8-4cd2-abac-cc736c229977'] });
       // Redirect to payment after signing agreement
       setTimeout(() => {
         window.location.href = '/billing';
