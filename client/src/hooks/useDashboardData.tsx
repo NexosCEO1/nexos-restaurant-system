@@ -29,11 +29,16 @@ interface DashboardData {
 }
 
 export function useDashboardData() {
-  return useQuery<DashboardData>({
-    queryKey: ['/api/dashboard/status'],
-    refetchInterval: 30000, // Refresh every 30 seconds for real-time updates
-    staleTime: 10000, // Consider data stale after 10 seconds
-    retry: 3,
-    retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
+  return useQuery({
+    queryKey: ["/api/dashboard/data"],
+    refetchInterval: 30000, // Refresh every 30 seconds
+    staleTime: 25000, // Consider data stale after 25 seconds
+    retry: (failureCount, error) => {
+      console.warn(`Dashboard data fetch attempt ${failureCount + 1} failed:`, error);
+      return failureCount < 3;
+    },
+    onError: (error) => {
+      console.error('Dashboard data fetch error:', error);
+    }
   });
 }
