@@ -5,7 +5,7 @@ import { useDashboardData } from "@/hooks/useDashboardData";
 import { useWebSocket } from "@/hooks/useWebSocket";
 import Footer from "@/components/Footer";
 
-export default function Dashboard() {
+function Dashboard() {
   const { data: dashboardData, isLoading } = useDashboardData();
   const { isConnected } = useWebSocket();
 
@@ -36,3 +36,5 @@ export default function Dashboard() {
     </div>
   );
 }
+
+export default Dashboard;
