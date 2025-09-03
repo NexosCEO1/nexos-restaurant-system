@@ -48,8 +48,8 @@ export function useWebSocket() {
               break;
 
             case 'sync_status_update':
-              queryClient.invalidateQueries({ queryKey: ['/api/sync/operations'] });
-              queryClient.invalidateQueries({ queryKey: ['/api/dashboard/status'] });
+              queryClient.invalidateQueries({ queryKey: ['sync-operations'] });
+              queryClient.invalidateQueries({ queryKey: ['dashboard-status'] });
               break;
 
             case 'manual_sync_started':
@@ -57,7 +57,7 @@ export function useWebSocket() {
                 title: "Sync Started",
                 description: "Manual synchronization has been initiated.",
               });
-              queryClient.invalidateQueries({ queryKey: ['/api/sync/operations'] });
+              queryClient.invalidateQueries({ queryKey: ['sync-operations'] });
               break;
 
             case 'prep_list_generated':
