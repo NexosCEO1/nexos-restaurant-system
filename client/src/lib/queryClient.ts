@@ -61,6 +61,7 @@ export const queryClient = new QueryClient({
     queries: {
       staleTime: 1000 * 60 * 5, // 5 minutes
       retry: (failureCount, error: any) => {
+        console.error('🔄 Query error:', error);
         // Don't retry on 4xx errors except 408, 429
         if (error?.response?.status >= 400 && error?.response?.status < 500) {
           return error?.response?.status === 408 || error?.response?.status === 429;
@@ -68,6 +69,13 @@ export const queryClient = new QueryClient({
         return failureCount < 3;
       },
       retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
+      refetchOnWindowFocus: false,
+    },
+    mutations: {
+      retry: (failureCount, error: any) => {
+        console.error('🔄 Mutation error:', error);
+        return failureCount < 2;
+      },
     },
   },
 });
