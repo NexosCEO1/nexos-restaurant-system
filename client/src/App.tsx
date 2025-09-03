@@ -17,6 +17,7 @@ import Pricing from '@/pages/pricing';
 import TermsOfService from '@/pages/TermsOfService';
 import PrivacyPolicy from '@/pages/PrivacyPolicy';
 import ServiceAgreement from '@/pages/ServiceAgreement';
+import CorporationDashboard from '@/pages/CorporationDashboard';
 import { useWebSocket } from '@/hooks/useWebSocket';
 
 class ErrorBoundary extends React.Component<
@@ -105,6 +106,7 @@ function AppContent() {
               <Route path="/terms" component={TermsOfService} />
               <Route path="/privacy" component={PrivacyPolicy} />
               <Route path="/service-agreement" component={ServiceAgreement} />
+              <Route path="/corporation" component={CorporationDashboard} />
             </main>
           </div>
         </div>

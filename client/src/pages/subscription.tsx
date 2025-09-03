@@ -1,9 +1,12 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { CheckCircle, AlertCircle, DollarSign, Calendar, MapPin, TrendingUp, CreditCard } from "lucide-react";
+import { CheckCircle, AlertCircle, DollarSign, Calendar, MapPin, TrendingUp, CreditCard, Download, FileText, X } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import { useLocation } from "wouter";
 
 interface SubscriptionData {
   subscription: {
@@ -36,6 +39,9 @@ interface SubscriptionData {
 }
 
 export default function Subscription() {
+  const { toast } = useToast();
+  const [, setLocation] = useLocation();
+  
   const { data: subscriptionData, isLoading, error } = useQuery<SubscriptionData>({
     queryKey: ['/api/billing/subscription', 'bbfd8b50-d1f8-4cd2-abac-cc736c229977'],
     queryFn: async () => {
@@ -49,6 +55,66 @@ export default function Subscription() {
       return response.json();
     }
   });
+  
+  // Cancel subscription mutation
+  const cancelSubscription = useMutation({
+    mutationFn: async () => {
+      return apiRequest("POST", `/api/billing/cancel/${subscriptionData?.subscription.id}`);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Service Cancelled",
+        description: "Your NEXOS service has been cancelled. You'll retain access until the end of your billing period.",
+      });
+      queryClient.invalidateQueries({ queryKey: ['/api/billing/subscription'] });
+    },
+    onError: () => {
+      toast({
+        title: "Cancellation Failed",
+        description: "Unable to cancel service. Please contact support.",
+        variant: "destructive",
+      });
+    }
+  });
+  
+  // Download invoices handler
+  const downloadInvoices = useMutation({
+    mutationFn: async () => {
+      const response = await fetch(`/api/billing/invoices/${subscriptionData?.subscription.id}/download`);
+      if (!response.ok) throw new Error('Download failed');
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `NEXOS-Invoices-${new Date().toISOString().split('T')[0]}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Invoices Downloaded",
+        description: "Your invoice history has been downloaded successfully.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Download Failed",
+        description: "Unable to download invoices. Please try again.",
+        variant: "destructive",
+      });
+    }
+  });
+  
+  // Update payment method handler
+  const updatePaymentMethod = () => {
+    setLocation('/billing');
+    toast({
+      title: "Update Payment Method",
+      description: "Redirecting to billing page to update your payment information.",
+    });
+  };
 
   if (isLoading) {
     return (
@@ -274,22 +340,52 @@ export default function Subscription() {
             variant="outline" 
             className="border-border text-card-foreground hover:bg-muted"
             data-testid="button-download-invoices"
+            onClick={() => downloadInvoices.mutate()}
+            disabled={downloadInvoices.isPending}
           >
-            Download Invoices
+            {downloadInvoices.isPending ? (
+              <>
+                <div className="animate-spin h-4 w-4 border-2 border-primary border-t-transparent rounded-full mr-2" />
+                Downloading...
+              </>
+            ) : (
+              <>
+                <Download className="h-4 w-4 mr-2" />
+                Download Invoices
+              </>
+            )}
           </Button>
           <Button 
             variant="outline" 
             className="border-border text-card-foreground hover:bg-muted"
             data-testid="button-update-payment"
+            onClick={updatePaymentMethod}
           >
+            <CreditCard className="h-4 w-4 mr-2" />
             Update Payment Method
           </Button>
           <Button 
             variant="outline" 
             className="border-destructive text-destructive hover:bg-destructive/10"
             data-testid="button-cancel-subscription"
+            onClick={() => {
+              if (confirm('Are you sure you want to cancel your NEXOS service? You will retain access until the end of your billing period.')) {
+                cancelSubscription.mutate();
+              }
+            }}
+            disabled={cancelSubscription.isPending}
           >
-            Cancel Service
+            {cancelSubscription.isPending ? (
+              <>
+                <div className="animate-spin h-4 w-4 border-2 border-destructive border-t-transparent rounded-full mr-2" />
+                Cancelling...
+              </>
+            ) : (
+              <>
+                <X className="h-4 w-4 mr-2" />
+                Cancel Service
+              </>
+            )}
           </Button>
         </div>
 

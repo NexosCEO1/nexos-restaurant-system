@@ -3,19 +3,46 @@ import { pgTable, text, varchar, decimal, timestamp, integer, boolean, jsonb } f
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
+// ===== MULTI-TENANT CORPORATION SYSTEM =====
+export const corporations = pgTable("corporations", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(), // e.g., "Doherty Enterprises"
+  legalName: text("legal_name").notNull(), // e.g., "Doherty Enterprises, LLC"
+  taxId: text("tax_id"), // EIN for billing
+  billingAddress: jsonb("billing_address").notNull(),
+  primaryContactName: text("primary_contact_name").notNull(),
+  primaryContactEmail: text("primary_contact_email").notNull(),
+  primaryContactPhone: text("primary_contact_phone"),
+  totalLocations: integer("total_locations").default(0),
+  status: text("status").notNull().default("active"), // 'active', 'inactive', 'suspended'
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
-  role: text("role").notNull().default("manager"),
-  storeId: text("store_id").notNull(),
+  role: text("role").notNull().default("manager"), // 'super_admin', 'corp_admin', 'manager', 'staff'
+  storeId: text("store_id"), // Optional - null for corporate users
+  corporationId: text("corporation_id"), // Links to corporation
+  canAccessAllStores: boolean("can_access_all_stores").default(false), // For corporate admins
 });
 
 export const stores = pgTable("stores", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  name: text("name").notNull(),
+  corporationId: text("corporation_id").notNull(), // Links to corporation
+  name: text("name").notNull(), // e.g., "IHOP #1234"
+  brandName: text("brand_name"), // e.g., "IHOP", "Applebee's"
+  storeNumber: text("store_number"), // e.g., "1234"
   location: text("location").notNull(),
+  address: jsonb("address").notNull(), // Full address details
+  phone: text("phone"),
+  timezone: text("timezone").notNull().default("America/New_York"),
+  posSystem: text("pos_system"), // 'toast', 'tray', 'clover', 'square'
   status: text("status").notNull().default("active"),
+  openedDate: timestamp("opened_date"),
+  managerName: text("manager_name"),
+  managerEmail: text("manager_email"),
 });
 
 export const salesData = pgTable("sales_data", {
@@ -168,6 +195,7 @@ export const complianceRules = pgTable("compliance_rules", {
 });
 
 // Insert schemas
+export const insertCorporationSchema = createInsertSchema(corporations).omit({ id: true, createdAt: true });
 export const insertUserSchema = createInsertSchema(users).omit({ id: true });
 export const insertStoreSchema = createInsertSchema(stores).omit({ id: true });
 export const insertSalesDataSchema = createInsertSchema(salesData).omit({ id: true, syncedAt: true });
@@ -186,6 +214,8 @@ export const insertLaborBudgetSchema = createInsertSchema(laborBudgets).omit({ i
 export const insertComplianceRuleSchema = createInsertSchema(complianceRules).omit({ id: true, createdAt: true });
 
 // Types
+export type Corporation = typeof corporations.$inferSelect;
+export type InsertCorporation = z.infer<typeof insertCorporationSchema>;
 export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type Store = typeof stores.$inferSelect;
@@ -352,10 +382,11 @@ export const insertVendorOrderSchema = createInsertSchema(vendorOrders).omit({ i
 export const insertVendorOrderItemSchema = createInsertSchema(vendorOrderItems).omit({ id: true });
 export const insertOrderingAnalyticsSchema = createInsertSchema(orderingAnalytics).omit({ id: true });
 
-// NEXOS Billing & Subscription Management
+// NEXOS Billing & Subscription Management - Multi-Location
 export const subscriptions = pgTable("subscriptions", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  storeId: text("store_id").notNull(),
+  corporationId: text("corporation_id").notNull(), // Links to corporation
+  storeId: text("store_id"), // Optional - specific store or null for corp-wide
   tier: text("tier").notNull(), // 'essential', 'professional', 'advanced', 'enterprise'
   pricePerLocation: decimal("price_per_location", { precision: 10, scale: 2 }).notNull(),
   locationCount: integer("location_count").notNull().default(1),
@@ -368,6 +399,41 @@ export const subscriptions = pgTable("subscriptions", {
   nextBillingDate: timestamp("next_billing_date").notNull(),
   setupFee: decimal("setup_fee", { precision: 10, scale: 2 }).default("0.00"),
   setupFeePaid: boolean("setup_fee_paid").default(false),
+  billingType: text("billing_type").notNull().default("per_location"), // 'per_location', 'bundled', 'custom'
+});
+
+// Individual location subscriptions for per-location billing
+export const locationSubscriptions = pgTable("location_subscriptions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  subscriptionId: text("subscription_id").notNull(), // Links to main subscription
+  storeId: text("store_id").notNull(), // Specific store
+  tier: text("tier").notNull(),
+  monthlyAmount: decimal("monthly_amount", { precision: 10, scale: 2 }).notNull(),
+  status: text("status").notNull().default("active"),
+  activatedAt: timestamp("activated_at").defaultNow(),
+  deactivatedAt: timestamp("deactivated_at"),
+});
+
+// Invoices for each location
+export const invoices = pgTable("invoices", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  corporationId: text("corporation_id").notNull(),
+  storeId: text("store_id"), // Specific store or null for corp invoice
+  subscriptionId: text("subscription_id").notNull(),
+  invoiceNumber: text("invoice_number").unique().notNull(),
+  stripeInvoiceId: text("stripe_invoice_id"),
+  billingPeriodStart: timestamp("billing_period_start").notNull(),
+  billingPeriodEnd: timestamp("billing_period_end").notNull(),
+  dueDate: timestamp("due_date").notNull(),
+  subtotal: decimal("subtotal", { precision: 10, scale: 2 }).notNull(),
+  tax: decimal("tax", { precision: 10, scale: 2 }).default("0.00"),
+  total: decimal("total", { precision: 10, scale: 2 }).notNull(),
+  status: text("status").notNull().default("pending"), // 'draft', 'pending', 'paid', 'overdue', 'void'
+  paidAt: timestamp("paid_at"),
+  paymentMethod: text("payment_method"), // 'card', 'ach', 'wire', 'check'
+  invoicePdfUrl: text("invoice_pdf_url"),
+  lineItems: jsonb("line_items").notNull(), // Detailed breakdown
+  createdAt: timestamp("created_at").defaultNow(),
 });
 
 export const billingEvents = pgTable("billing_events", {
@@ -400,8 +466,22 @@ export const serviceAgreements = pgTable("service_agreements", {
 
 // Billing insert schemas
 export const insertSubscriptionSchema = createInsertSchema(subscriptions).omit({ id: true, startDate: true });
+export const insertLocationSubscriptionSchema = createInsertSchema(locationSubscriptions).omit({ id: true, activatedAt: true });
+export const insertInvoiceSchema = createInsertSchema(invoices).omit({ id: true, createdAt: true });
 export const insertBillingEventSchema = createInsertSchema(billingEvents).omit({ id: true, timestamp: true });
 export const insertServiceAgreementSchema = createInsertSchema(serviceAgreements).omit({ id: true, createdAt: true, nexosSignedAt: true });
+
+// Billing types
+export type Subscription = typeof subscriptions.$inferSelect;
+export type InsertSubscription = z.infer<typeof insertSubscriptionSchema>;
+export type LocationSubscription = typeof locationSubscriptions.$inferSelect;
+export type InsertLocationSubscription = z.infer<typeof insertLocationSubscriptionSchema>;
+export type Invoice = typeof invoices.$inferSelect;
+export type InsertInvoice = z.infer<typeof insertInvoiceSchema>;
+export type BillingEvent = typeof billingEvents.$inferSelect;
+export type InsertBillingEvent = z.infer<typeof insertBillingEventSchema>;
+export type ServiceAgreement = typeof serviceAgreements.$inferSelect;
+export type InsertServiceAgreement = z.infer<typeof insertServiceAgreementSchema>;
 
 // Vendor ordering types
 export type Vendor = typeof vendors.$inferSelect;

@@ -20,6 +20,7 @@ import { securityMonitoring } from "./services/securityMonitoringService";
 import billingRoutes from "./routes/billingRoutes";
 import implementationRoutes from "./routes/implementationRoutes";
 import agreementRoutes from "./routes/agreementRoutes";
+import corporationRoutes from "./routes/corporationRoutes";
 import { testRoutes } from "./routes/testRoutes";
 import { debugEmailRoutes } from "./routes/debugEmailRoutes";
 import dashboardRoutes from './routes/dashboardRoutes';
@@ -494,6 +495,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.use("/api/billing", billingRoutes);
   app.use("/api/implementation", implementationRoutes);
   app.use("/api/agreements", agreementRoutes);
+  app.use("/api/corporation", corporationRoutes);
   app.use("/api", testRoutes);
   app.use("/api", debugEmailRoutes);
 

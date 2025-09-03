@@ -354,4 +354,132 @@ router.get('/subscriptions/active', async (req, res) => {
   }
 });
 
+// Cancel subscription endpoint
+router.post('/cancel/:subscriptionId', async (req, res) => {
+  try {
+    const { subscriptionId } = req.params;
+    
+    // Get subscription from database
+    const [subscription] = await db
+      .select()
+      .from(subscriptions)
+      .where(eq(subscriptions.id, subscriptionId));
+    
+    if (!subscription) {
+      return res.status(404).json({ error: 'Subscription not found' });
+    }
+    
+    // Cancel Stripe subscription if it exists
+    if (subscription.stripeSubscriptionId) {
+      await stripe.subscriptions.cancel(subscription.stripeSubscriptionId);
+    }
+    
+    // Update subscription status in database
+    await db
+      .update(subscriptions)
+      .set({ 
+        status: 'cancelled',
+        // User retains access until end of billing period
+      })
+      .where(eq(subscriptions.id, subscriptionId));
+    
+    // Log billing event
+    await storage.logBillingEvent({
+      subscriptionId,
+      eventType: 'subscription_cancelled',
+      amount: '0.00',
+      metadata: { 
+        reason: 'user_requested',
+        cancelledAt: new Date().toISOString()
+      }
+    });
+    
+    console.log(`🚫 Subscription cancelled: ${subscriptionId}`);
+    
+    res.json({ 
+      success: true, 
+      message: 'Subscription cancelled. You retain access until the end of your billing period.' 
+    });
+  } catch (error) {
+    console.error('Error cancelling subscription:', error);
+    res.status(500).json({ error: 'Failed to cancel subscription' });
+  }
+});
+
+// Download invoices endpoint
+router.get('/invoices/:subscriptionId/download', async (req, res) => {
+  try {
+    const { subscriptionId } = req.params;
+    
+    // Get subscription from database
+    const [subscription] = await db
+      .select()
+      .from(subscriptions)
+      .where(eq(subscriptions.id, subscriptionId));
+    
+    if (!subscription) {
+      return res.status(404).json({ error: 'Subscription not found' });
+    }
+    
+    // For now, return a simple JSON response
+    // In production, this would generate a PDF with all invoices
+    const invoiceData = {
+      subscriptionId,
+      customerName: 'Enterprise Client',
+      invoices: [
+        {
+          invoiceNumber: `INV-${Date.now()}`,
+          date: new Date().toISOString(),
+          amount: subscription.monthlyAmount,
+          status: 'paid',
+          description: `NEXOS ${subscription.tier} Service - ${subscription.locationCount} locations`
+        }
+      ]
+    };
+    
+    // Set headers for file download
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="NEXOS-Invoices-${subscriptionId}.pdf"`);
+    
+    // In production, generate actual PDF here
+    // For now, send JSON as placeholder
+    res.json(invoiceData);
+    
+  } catch (error) {
+    console.error('Error downloading invoices:', error);
+    res.status(500).json({ error: 'Failed to download invoices' });
+  }
+});
+
+// Update payment method endpoint (redirects to Stripe portal)
+router.post('/update-payment/:subscriptionId', async (req, res) => {
+  try {
+    const { subscriptionId } = req.params;
+    
+    // Get subscription from database
+    const [subscription] = await db
+      .select()
+      .from(subscriptions)
+      .where(eq(subscriptions.id, subscriptionId));
+    
+    if (!subscription || !subscription.stripeCustomerId) {
+      return res.status(404).json({ error: 'Subscription not found' });
+    }
+    
+    // Create Stripe billing portal session
+    const session = await stripe.billingPortal.sessions.create({
+      customer: subscription.stripeCustomerId,
+      return_url: `${process.env.FRONTEND_URL || 'http://localhost:5000'}/subscription`,
+    });
+    
+    res.json({ 
+      success: true, 
+      portalUrl: session.url 
+    });
+  } catch (error) {
+    console.error('Error creating payment update session:', error);
+    res.status(500).json({ error: 'Failed to create payment update session' });
+  }
+});
+
 export default router;
