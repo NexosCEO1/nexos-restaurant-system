@@ -10,11 +10,11 @@ export function Sidebar() {
     { icon: DollarSign, label: "Pricing & ROI", path: "/pricing", active: location === "/pricing" },
     { icon: CreditCard, label: "Subscription", path: "/subscription", active: location === "/subscription" },
     { icon: Plus, label: "New Subscription", path: "/billing", active: location === "/billing" },
-    { icon: FolderSync, label: "Data FolderSync", path: "#", active: false },
-    { icon: ClipboardList, label: "Prep Lists", path: "#", active: false },
-    { icon: BarChart, label: "Analytics", path: "#", active: false },
-    { icon: FileText, label: "Audit Logs", path: "#", active: false },
-    { icon: Settings, label: "Settings", path: "#", active: false },
+    { icon: FolderSync, label: "Data FolderSync", path: "/data-folder-sync", active: location === "/data-folder-sync" },
+    { icon: ClipboardList, label: "Prep Lists", path: "/prep-lists", active: location === "/prep-lists" },
+    { icon: BarChart, label: "Analytics", path: "/analytics", active: location === "/analytics" },
+    { icon: FileText, label: "Audit Logs", path: "/audit-logs", active: location === "/audit-logs" },
+    { icon: Settings, label: "Settings", path: "/settings", active: location === "/settings" },
   ];
 
   return (

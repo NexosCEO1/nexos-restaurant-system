@@ -8,6 +8,11 @@ import VendorManagement from "@/pages/vendor-management";
 import Pricing from "@/pages/pricing";
 import Subscription from "@/pages/subscription";
 import Billing from "@/pages/billing";
+import DataFolderSync from "@/pages/data-folder-sync";
+import PrepLists from "@/pages/prep-lists";
+import Analytics from "@/pages/analytics";
+import AuditLogs from "@/pages/audit-logs";
+import Settings from "@/pages/settings";
 import ServiceAgreement from "@/pages/ServiceAgreement";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import TermsOfService from "@/pages/TermsOfService";
@@ -21,6 +26,11 @@ function Router() {
       <Route path="/pricing" component={Pricing} />
       <Route path="/subscription" component={Subscription} />
       <Route path="/billing" component={Billing} />
+      <Route path="/data-folder-sync" component={DataFolderSync} />
+      <Route path="/prep-lists" component={PrepLists} />
+      <Route path="/analytics" component={Analytics} />
+      <Route path="/audit-logs" component={AuditLogs} />
+      <Route path="/settings" component={Settings} />
       <Route path="/service-agreement" component={ServiceAgreement} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/terms-of-service" component={TermsOfService} />
