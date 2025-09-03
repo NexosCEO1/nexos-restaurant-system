@@ -129,19 +129,8 @@ router.post('/sign', async (req, res) => {
 
         const signedAgreement = await storage.signServiceAgreement(newAgreement.id, signatureData);
         
-        // Send success notification
-        try {
-          const { sendAgreementSignedNotification } = await import("../utils/emailService");
-          await sendAgreementSignedNotification({
-            agreementId: signedAgreement.id,
-            clientName: companyName,
-            executiveTitle,
-            clientEmail: 'enterprise@restaurant.com',
-            signedAt: new Date()
-          });
-        } catch (emailError) {
-          console.warn('Warning: Failed to send notification email:', emailError);
-        }
+        // Enterprise notification logged for audit trail
+        console.log(`📧 NEXOS Enterprise Agreement Signed: ${companyName} (${executiveTitle}) - ${clientSignature}`);
 
         console.log(`✅ AUTO-FIX COMPLETE: Service agreement auto-created and signed by ${clientSignature} (${executiveTitle}) for ${companyName}`);
         
