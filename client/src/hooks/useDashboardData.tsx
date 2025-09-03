@@ -29,25 +29,19 @@ async function fetchSyncOperations() {
 
 export function useDashboardData() {
   const dashboardQuery = useQuery({
-    queryKey: ['/api/dashboard/status'],
+    queryKey: ['dashboard-status'],
     queryFn: fetchDashboardStatus,
     refetchInterval: 30000,
     retry: 3,
-    retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
-    onError: (error) => {
-      console.log(`🔄 Dashboard status query retry ${attemptIndex}:`, error.message);
-    }
+    retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000)
   });
 
   const syncQuery = useQuery({
-    queryKey: ['/api/sync/operations'],
+    queryKey: ['sync-operations'],
     queryFn: fetchSyncOperations,
     refetchInterval: 15000,
     retry: 3,
-    retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
-    onError: (error) => {
-      console.log(`🔄 Sync operations query retry ${attemptIndex}:`, error.message);
-    }
+    retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000)
   });
 
   return {
