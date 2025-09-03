@@ -1,19 +1,30 @@
 
 import { useQuery } from '@tanstack/react-query';
-import { getQueryFn } from '@/lib/queryClient';
 
 export function useDashboardData() {
   const dashboardQuery = useQuery({
-    queryKey: ['/api/dashboard/status'],
-    queryFn: getQueryFn({ on401: "throw" }),
+    queryKey: ['dashboard-status'],
+    queryFn: async () => {
+      const response = await fetch('/api/dashboard/status');
+      if (!response.ok) {
+        throw new Error('Failed to load dashboard status');
+      }
+      return response.json();
+    },
     refetchInterval: 30000,
     retry: 3,
     retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000)
   });
 
   const syncQuery = useQuery({
-    queryKey: ['/api/sync/operations'],
-    queryFn: getQueryFn({ on401: "throw" }),
+    queryKey: ['sync-operations'],
+    queryFn: async () => {
+      const response = await fetch('/api/sync/operations');
+      if (!response.ok) {
+        throw new Error('Failed to load sync operations');
+      }
+      return response.json();
+    },
     refetchInterval: 15000,
     retry: 3,
     retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000)
