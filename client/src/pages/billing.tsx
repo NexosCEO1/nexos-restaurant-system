@@ -409,7 +409,7 @@ export default function Billing() {
 
               {/* Agreement Component */}
               <ServiceAgreementComponent 
-                subscriptionId={subscriptionResponse.subscriptionId}
+                subscriptionId={subscriptionResponse.subscription.id}
                 onAgreementSigned={() => {
                   toast({
                     title: "Agreement Signed Successfully", 
