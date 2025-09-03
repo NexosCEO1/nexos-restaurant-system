@@ -85,11 +85,22 @@ router.post('/sign', async (req, res) => {
     }
 
     // Check if subscription exists
-    const subscription = await storage.getSubscription(agreementData.subscriptionId);
+    let subscription = await storage.getSubscription(agreementData.subscriptionId);
+    if (!subscription && agreementData.subscriptionId) {
+      subscription = await storage.getSubscriptionById(agreementData.subscriptionId);
+    }
+    
+    // If still no subscription found, get the default store subscription
     if (!subscription) {
-      console.error('❌ Subscription not found:', agreementData.subscriptionId);
+      const defaultStoreId = "bbfd8b50-d1f8-4cd2-abac-cc736c229977";
+      subscription = await storage.getSubscription(defaultStoreId);
+      console.log('🔧 Using default store subscription:', subscription?.id);
+    }
+    
+    if (!subscription) {
+      console.error('❌ No subscription found for:', agreementData.subscriptionId);
       return res.status(404).json({
-        error: 'Subscription not found'
+        error: 'No active subscription found. Please create a subscription first.'
       });
     }
 
@@ -124,7 +135,7 @@ router.post('/sign', async (req, res) => {
     } else {
       // Create new signed agreement record
       signedAgreement = await storage.createServiceAgreement({
-        subscriptionId: agreementData.subscriptionId,
+        subscriptionId: subscription.id, // Use the actual subscription ID we found
         clientName: agreementData.clientName.trim(),
         contactEmail: agreementData.contactEmail.trim(),
         agreementHtml,

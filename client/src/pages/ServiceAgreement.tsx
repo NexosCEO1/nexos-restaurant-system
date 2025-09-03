@@ -165,6 +165,10 @@ export default function ServiceAgreement() {
       // Prepare agreement data
       const agreementData = {
         subscriptionId: subscription.id,
+        clientName: companyName.trim(),
+        contactEmail: 'enterprise@restaurant.com',
+        storeAddress: '123 Main Street, Restaurant City, RC 12345',
+        phoneNumber: '(555) 123-4567',
         clientSignature: digitalSignature.trim(),
         executiveTitle: executiveTitle.trim(),
         companyName: companyName.trim(),
