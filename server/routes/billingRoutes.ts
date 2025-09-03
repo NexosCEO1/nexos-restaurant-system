@@ -212,7 +212,15 @@ router.get('/subscription/latest', async (req, res) => {
 router.get('/subscription/:storeId', async (req, res) => {
   try {
     const { storeId } = req.params;
-    const subscription = await storage.getSubscription(storeId);
+    
+    // Get the LATEST subscription for this store (by start_date)
+    const latestSubscriptions = await db.select()
+      .from(subscriptions)
+      .where(eq(subscriptions.storeId, storeId))
+      .orderBy(desc(subscriptions.startDate))
+      .limit(1);
+    
+    const subscription = latestSubscriptions[0];
     
     if (!subscription) {
       return res.status(404).json({ error: 'Subscription not found' });

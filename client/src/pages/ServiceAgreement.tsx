@@ -39,6 +39,10 @@ export default function ServiceAgreement() {
 
   const signAgreementMutation = useMutation({
     mutationFn: async (signatureData: any) => {
+      // Force fresh subscription data before signing
+      await queryClient.invalidateQueries({ queryKey: ['/api/billing/subscription/bbfd8b50-d1f8-4cd2-abac-cc736c229977'] });
+      await queryClient.refetchQueries({ queryKey: ['/api/billing/subscription/bbfd8b50-d1f8-4cd2-abac-cc736c229977'] });
+      
       const response = await apiRequest("POST", "/api/agreements/sign", signatureData);
       return response.json();
     },

@@ -60,10 +60,13 @@ router.post('/sign', async (req, res) => {
     const { subscriptionId, clientSignature, executiveTitle, companyName, ipAddress, userAgent } = req.body;
     
     // Find pending agreement for this subscription
+    console.log(`🔍 Looking for service agreement with subscriptionId: ${subscriptionId}`);
     const agreement = await storage.getServiceAgreementBySubscription(subscriptionId);
     if (!agreement) {
+      console.log(`❌ No service agreement found for subscriptionId: ${subscriptionId}`);
       return res.status(404).json({ error: 'Service agreement not found' });
     }
+    console.log(`✅ Found service agreement: ${agreement.id} for subscription: ${subscriptionId}`);
 
     if (agreement.status === 'signed') {
       return res.status(400).json({ error: 'Agreement already signed' });
