@@ -52,14 +52,12 @@ export default function Subscription() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-background p-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="animate-pulse">
-            <div className="h-8 bg-muted rounded w-64 mb-6"></div>
-            <div className="grid gap-6 md:grid-cols-2">
-              <div className="h-48 bg-muted rounded"></div>
-              <div className="h-48 bg-muted rounded"></div>
-            </div>
+      <div className="max-w-6xl mx-auto">
+        <div className="animate-pulse">
+          <div className="h-8 bg-muted rounded w-64 mb-6"></div>
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="h-48 bg-muted rounded"></div>
+            <div className="h-48 bg-muted rounded"></div>
           </div>
         </div>
       </div>
@@ -68,8 +66,7 @@ export default function Subscription() {
 
   if (error || !subscriptionData) {
     return (
-      <div className="min-h-screen bg-background p-6">
-        <div className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto">
           <Card className="bg-card border-border">
             <CardHeader>
               <CardTitle className="text-card-foreground flex items-center gap-2">
@@ -91,7 +88,6 @@ export default function Subscription() {
             </CardContent>
           </Card>
         </div>
-      </div>
     );
   }
 
@@ -102,8 +98,7 @@ export default function Subscription() {
   const setupFee = parseFloat(subscription.setupFee);
 
   return (
-    <div className="min-h-screen bg-background p-6">
-      <div className="max-w-6xl mx-auto space-y-6">
+    <div className="max-w-6xl mx-auto space-y-6">
         
         {/* Header */}
         <div className="flex items-center justify-between">
@@ -337,6 +332,5 @@ export default function Subscription() {
         </Card>
 
       </div>
-    </div>
   );
 }
