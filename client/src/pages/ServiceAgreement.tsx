@@ -142,6 +142,25 @@ export default function ServiceAgreement() {
       };
 
       console.log('🔍 Final signing payload:', signatureData);
+      console.log('🔍 Form values before mutation:', {
+        digitalSignature,
+        executiveTitle, 
+        companyName,
+        agreedToTerms
+      });
+      
+      // CRITICAL: Ensure we have all required data before mutation
+      if (!signatureData.subscriptionId || !signatureData.clientSignature || !signatureData.executiveTitle || !signatureData.companyName) {
+        console.error('❌ CRITICAL: Missing data in signature payload');
+        toast({
+          title: "Missing Required Information",
+          description: "Please ensure all fields are filled out completely",
+          variant: "destructive",
+        });
+        setIsProcessing(false);
+        return;
+      }
+      
       signAgreementMutation.mutate(signatureData);
       
     } catch (error: any) {

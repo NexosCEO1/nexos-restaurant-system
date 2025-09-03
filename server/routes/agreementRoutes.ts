@@ -59,12 +59,27 @@ router.post('/sign', async (req, res) => {
   try {
     const { subscriptionId, clientSignature, executiveTitle, companyName, ipAddress, userAgent } = req.body;
     
+    // DETAILED DEBUGGING: Log exactly what we receive
+    console.log('🔍 DETAILED REQUEST DEBUG:');
+    console.log('- Full request body:', JSON.stringify(req.body, null, 2));
+    console.log('- subscriptionId:', subscriptionId, typeof subscriptionId);
+    console.log('- clientSignature:', clientSignature, typeof clientSignature);
+    console.log('- executiveTitle:', executiveTitle, typeof executiveTitle);
+    console.log('- companyName:', companyName, typeof companyName);
+    
     // RAPID ERROR DETECTION: Pre-validate critical data
     if (!subscriptionId || !clientSignature || !executiveTitle || !companyName) {
       console.error('🚨 CRITICAL: Missing required agreement signing data');
+      console.error('🚨 FAILED VALIDATION:', {
+        subscriptionId: !!subscriptionId,
+        clientSignature: !!clientSignature, 
+        executiveTitle: !!executiveTitle,
+        companyName: !!companyName
+      });
       return res.status(400).json({ 
         error: 'Missing required fields', 
         required: ['subscriptionId', 'clientSignature', 'executiveTitle', 'companyName'],
+        received: { subscriptionId, clientSignature, executiveTitle, companyName },
         severity: 'high' 
       });
     }
