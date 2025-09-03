@@ -1,7 +1,8 @@
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { useQuery } from '@tanstack/react-query';
+export const useDashboardData = () => {
+  const queryClient = useQueryClient();
 
-export function useDashboardData() {
   const dashboardQuery = useQuery({
     queryKey: ['/api/dashboard/status'],
     queryFn: async () => {
@@ -11,12 +12,17 @@ export function useDashboardData() {
       }
       return response.json();
     },
-    refetchInterval: 30000,
-    retry: 3,
-    retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
+    staleTime: 30000,
+    retry: (failureCount, error: any) => {
+      console.log(`🔄 Dashboard status query retry ${failureCount}:`, error?.message || error);
+      if (error?.response?.status >= 400 && error?.response?.status < 500) {
+        return error?.response?.status === 408 || error?.response?.status === 429;
+      }
+      return failureCount < 3;
+    },
   });
 
-  const syncQuery = useQuery({
+  const syncOperationsQuery = useQuery({
     queryKey: ['/api/sync/operations'],
     queryFn: async () => {
       const response = await fetch('/api/sync/operations');
@@ -25,15 +31,20 @@ export function useDashboardData() {
       }
       return response.json();
     },
-    refetchInterval: 30000,
-    retry: 3,
-    retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
+    staleTime: 15000,
+    retry: (failureCount, error: any) => {
+      console.log(`🔄 Sync operations query retry ${failureCount}:`, error?.message || error);
+      if (error?.response?.status >= 400 && error?.response?.status < 500) {
+        return error?.response?.status === 408 || error?.response?.status === 429;
+      }
+      return failureCount < 3;
+    },
   });
 
   return {
     dashboardData: dashboardQuery.data,
-    syncOperations: syncQuery.data,
-    isLoading: dashboardQuery.isLoading || syncQuery.isLoading,
-    error: dashboardQuery.error || syncQuery.error,
+    syncOperations: syncOperationsQuery.data,
+    isLoading: dashboardQuery.isLoading || syncOperationsQuery.isLoading,
+    error: dashboardQuery.error || syncOperationsQuery.error,
   };
 }
