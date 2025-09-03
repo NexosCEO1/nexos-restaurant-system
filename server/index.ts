@@ -24,7 +24,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
 // Enable automatic error fixing
-app.use(autoFixMiddleware);
+app.use(autoCorrection.middleware);
 
 app.use((req, res, next) => {
   const start = Date.now();
@@ -49,7 +49,7 @@ app.use((req, res, next) => {
         logLine = logLine.slice(0, 79) + "…";
       }
 
-      log(logLine);
+      console.log(logLine);
     }
   });
 
@@ -57,10 +57,13 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  const { registerRoutes } = await import('./routes');
+  const { setupVite } = await import('./vite');
+  
   const server = await registerRoutes(app);
 
   // Use auto-fixing error handler
-  app.use(autoFixErrorHandler);
+  app.use(autoCorrection.errorHandler);
 
   // importantly only setup vite in development and after
   // setting up all the other routes so the catch-all route
@@ -68,7 +71,8 @@ app.use((req, res, next) => {
   if (app.get("env") === "development") {
     await setupVite(app, server);
   } else {
-    serveStatic(app);
+    // Serve static files in production
+    app.use(express.static('dist/public'));
   }
 
   // ALWAYS serve the app on the port specified in the environment variable PORT
@@ -81,6 +85,6 @@ app.use((req, res, next) => {
     host: "0.0.0.0",
     reusePort: true,
   }, () => {
-    log(`serving on port ${port}`);
+    console.log(`🚀 NEXOS Server running on port ${port}`);
   });
 })();
