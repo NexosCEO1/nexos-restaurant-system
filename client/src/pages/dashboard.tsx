@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 
 function Dashboard() {
   const { data: dashboardData, isLoading } = useDashboardData();
-  const { isConnected } = useWebSocket();
+  const { connected } = useWebSocket();
 
   if (isLoading) {
     return (

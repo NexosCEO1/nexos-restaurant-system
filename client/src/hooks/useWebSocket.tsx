@@ -48,8 +48,7 @@ export function useWebSocket() {
               break;
 
             case 'sync_status_update':
-              queryClient.invalidateQueries({ queryKey: ['/api/sync/operations'] });
-              queryClient.invalidateQueries({ queryKey: ['/api/dashboard/status'] });
+              queryClient.invalidateQueries({ queryKey: ['dashboard-data'] });
               break;
 
             case 'manual_sync_started':
@@ -57,7 +56,7 @@ export function useWebSocket() {
                 title: "Sync Started",
                 description: "Manual synchronization has been initiated.",
               });
-              queryClient.invalidateQueries({ queryKey: ['/api/sync/operations'] });
+              queryClient.invalidateQueries({ queryKey: ['dashboard-data'] });
               break;
 
             case 'prep_list_generated':
@@ -66,11 +65,11 @@ export function useWebSocket() {
                 title: "Prep List Updated",
                 description: `Prep list has been ${message.type === 'prep_list_generated' ? 'generated' : 'regenerated'} successfully.`,
               });
-              queryClient.invalidateQueries({ queryKey: ['/api/prep-list/default_store'] });
+              queryClient.invalidateQueries({ queryKey: ['dashboard-data'] });
               break;
 
             case 'prep_item_updated':
-              queryClient.invalidateQueries({ queryKey: ['/api/prep-list/default_store'] });
+              queryClient.invalidateQueries({ queryKey: ['dashboard-data'] });
               break;
 
             case 'eod_closure':
@@ -86,8 +85,7 @@ export function useWebSocket() {
                   variant: "destructive",
                 });
               }
-              queryClient.invalidateQueries({ queryKey: ['/api/sync/operations'] });
-              queryClient.invalidateQueries({ queryKey: ['/api/audit-logs'] });
+              queryClient.invalidateQueries({ queryKey: ['dashboard-data'] });
               break;
 
             case 'manual_eod_started':
@@ -95,7 +93,7 @@ export function useWebSocket() {
                 title: "EOD Started",
                 description: "Manual end-of-day closure has been initiated.",
               });
-              queryClient.invalidateQueries({ queryKey: ['/api/sync/operations'] });
+              queryClient.invalidateQueries({ queryKey: ['dashboard-data'] });
               break;
 
             default:

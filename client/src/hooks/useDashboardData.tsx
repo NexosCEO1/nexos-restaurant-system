@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 
 export function useDashboardData() {
   return useQuery({
-    queryKey: ['/api/dashboard/status'],
+    queryKey: ['dashboard-data'],
     queryFn: async () => {
       const response = await fetch('/api/dashboard/status');
       if (!response.ok) {
@@ -10,24 +10,8 @@ export function useDashboardData() {
       }
       return response.json();
     },
-    staleTime: 30000, // 30 seconds
-    refetchInterval: 60000, // 1 minute
-    retry: 3,
-  });
-}
-
-export function useSyncOperations() {
-  return useQuery({
-    queryKey: ['/api/sync/operations'],
-    queryFn: async () => {
-      const response = await fetch('/api/sync/operations');
-      if (!response.ok) {
-        throw new Error('Failed to fetch sync operations');
-      }
-      return response.json();
-    },
-    staleTime: 15000, // 15 seconds
-    refetchInterval: 30000, // 30 seconds
+    staleTime: 30000,
+    refetchInterval: 60000,
     retry: 3,
   });
 }
