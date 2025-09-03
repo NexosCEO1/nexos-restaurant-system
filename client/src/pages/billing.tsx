@@ -583,8 +583,20 @@ export default function Billing() {
                           <Input 
                             type="number" 
                             placeholder="100" 
+                            min="1"
+                            max="500"
                             {...field}
-                            onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}
+                            onChange={(e) => {
+                              const value = e.target.value;
+                              if (value === '') {
+                                field.onChange('');
+                              } else {
+                                const numValue = parseInt(value);
+                                if (!isNaN(numValue) && numValue > 0) {
+                                  field.onChange(numValue);
+                                }
+                              }
+                            }}
                             data-testid="input-location-count"
                           />
                         </FormControl>
