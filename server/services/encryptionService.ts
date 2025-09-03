@@ -28,8 +28,8 @@ export class EncryptionService {
       // Generate a random initialization vector
       const iv = crypto.randomBytes(EncryptionService.IV_LENGTH);
       
-      // Create cipher
-      const cipher = crypto.createCipher(EncryptionService.ALGORITHM, this.encryptionKey);
+      // Create cipher with random IV
+      const cipher = crypto.createCipheriv(EncryptionService.ALGORITHM, this.encryptionKey, iv);
       cipher.setAAD(Buffer.from('NEXOS-MILITARY-GRADE', 'utf8'));
       
       // Encrypt the data
@@ -59,8 +59,8 @@ export class EncryptionService {
     try {
       const { encrypted, iv, tag } = encryptedData;
       
-      // Create decipher
-      const decipher = crypto.createDecipher(EncryptionService.ALGORITHM, this.encryptionKey);
+      // Create decipher with provided IV
+      const decipher = crypto.createDecipheriv(EncryptionService.ALGORITHM, this.encryptionKey, Buffer.from(iv, 'hex'));
       decipher.setAAD(Buffer.from('NEXOS-MILITARY-GRADE', 'utf8'));
       decipher.setAuthTag(Buffer.from(tag, 'hex'));
       
