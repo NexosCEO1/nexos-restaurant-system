@@ -142,10 +142,12 @@ export interface IStorage {
     userAgent: string;
     status: string;
   }): Promise<ServiceAgreement>;
+  updateServiceAgreement(agreementId: string, updateData: Partial<ServiceAgreement>): Promise<ServiceAgreement | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
   // Database storage implementation using Drizzle ORM
+  private db = db;
 
   async ensureInitialData() {
     // Import vendor seeding service dynamically to avoid circular imports
@@ -438,7 +440,7 @@ export class DatabaseStorage implements IStorage {
     return shift || undefined;
   }
 
-  async getShiftsByStore(storeId: string, date?: Date): Promise<Shift[]> {
+  async getShiftsByStore(storeId: string, date?: Date): Promise<Shift[]>{
     let query = db.select().from(shifts).where(eq(shifts.storeId, storeId));
 
     if (date) {
@@ -931,7 +933,7 @@ export class DatabaseStorage implements IStorage {
       ...insertAgreement, 
       id,
       createdAt: new Date(),
-      nexosSignedAt: new Date()
+      nexosSignedAt: new Date() // Assuming nexosSignedAt is meant to be populated on creation or as part of initial agreement
     };
     const [createdAgreement] = await db.insert(serviceAgreements).values(agreement).returning();
     return createdAgreement;
@@ -957,6 +959,32 @@ export class DatabaseStorage implements IStorage {
       .where(eq(serviceAgreements.id, agreementId))
       .returning();
     return updatedAgreement;
+  }
+
+  async updateServiceAgreement(agreementId: string, updateData: Partial<ServiceAgreement>): Promise<ServiceAgreement | undefined> {
+    console.log('📝 Updating service agreement:', agreementId);
+
+    try {
+      const [agreement] = await db
+        .update(serviceAgreements)
+        .set({
+          ...updateData,
+          updatedAt: new Date()
+        })
+        .where(eq(serviceAgreements.id, agreementId))
+        .returning();
+
+      if (!agreement) {
+        console.warn(`Service agreement with ID ${agreementId} not found for update.`);
+        return undefined;
+      }
+
+      console.log('✅ Service agreement updated:', agreement.id);
+      return agreement;
+    } catch (error) {
+      console.error(`❌ Failed to update service agreement with ID ${agreementId}:`, error);
+      throw error;
+    }
   }
 }
 

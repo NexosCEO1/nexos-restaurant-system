@@ -24,7 +24,7 @@ export default function ServiceAgreement() {
     const handleUnhandledRejection = (event: PromiseRejectionEvent) => {
       console.error('🚨 Unhandled promise rejection in ServiceAgreement:', event.reason);
       event.preventDefault();
-      
+
       setIsProcessing(false);
       toast({
         title: "Service Agreement Error",
@@ -34,7 +34,7 @@ export default function ServiceAgreement() {
     };
 
     window.addEventListener('unhandledrejection', handleUnhandledRejection);
-    
+
     return () => {
       window.removeEventListener('unhandledrejection', handleUnhandledRejection);
     };
@@ -47,7 +47,7 @@ export default function ServiceAgreement() {
     staleTime: 0, // Always fetch fresh data
     refetchOnMount: true,
   });
-  
+
   const subscription = (subscriptionData as any)?.subscription;
 
   // Check for existing agreement using dynamic subscription ID
@@ -58,149 +58,128 @@ export default function ServiceAgreement() {
     refetchOnMount: true,
   });
 
+  // Sign agreement mutation with enhanced error handling
   const signAgreementMutation = useMutation({
-    mutationFn: async (signatureData: any) => {
+    mutationFn: async (agreementData: any) => {
+      console.log('🚀 Starting agreement signing process...', agreementData);
+
       try {
-        console.log('🔍 Starting agreement signing process...', signatureData);
-        
-        // Get FRESH subscription data before signing
-        const freshSubResponse = await fetch('/api/billing/subscription/bbfd8b50-d1f8-4cd2-abac-cc736c229977');
-        if (!freshSubResponse.ok) {
-          const errorText = await freshSubResponse.text();
-          console.error('❌ Failed to fetch subscription:', errorText);
-          throw new Error(`Failed to fetch subscription data: ${freshSubResponse.status}`);
-        }
-        
-        const freshSubData = await freshSubResponse.json();
-        console.log('✅ Fresh subscription data:', freshSubData);
-        
-        const freshSubscriptionId = freshSubData.subscription?.id;
-        
-        if (!freshSubscriptionId) {
-          console.error('❌ No subscription ID found in response:', freshSubData);
-          throw new Error('No active subscription found - please create a subscription first');
-        }
-        
-        // Use fresh subscription ID for signing
-        const signingPayload = {
-          subscriptionId: freshSubscriptionId,
-          clientSignature: signatureData.clientSignature,
-          executiveTitle: signatureData.executiveTitle,
-          companyName: signatureData.companyName,
-          ipAddress: '127.0.0.1',
-          userAgent: navigator.userAgent
-        };
-        
-        console.log('🔍 Sending signing payload to backend:', signingPayload);
-        
-        const response = await apiRequest("POST", "/api/agreements/sign", signingPayload);
-        
+        const response = await fetch('/api/agreements/sign', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(agreementData),
+        });
+
         if (!response.ok) {
-          const errorText = await response.text();
-          console.error('❌ Agreement signing failed:', errorText);
-          throw new Error(`Agreement signing failed: ${response.status} - ${errorText}`);
+          const errorData = await response.text();
+          let errorMessage = `Agreement signing failed with status ${response.status}`;
+
+          try {
+            const parsedError = JSON.parse(errorData);
+            errorMessage = parsedError.error || errorMessage;
+          } catch {
+            errorMessage = errorData || errorMessage;
+          }
+
+          throw new Error(errorMessage);
         }
-        
+
         const result = await response.json();
         console.log('✅ Agreement signed successfully:', result);
         return result;
-        
+
       } catch (error: any) {
         console.error('❌ Agreement signing error:', error);
-        throw new Error(error.message || 'Failed to sign agreement - please try again');
+        throw new Error(error.message || 'Failed to sign agreement');
       }
     },
+    onMutate: () => {
+      setIsProcessing(true);
+    },
     onSuccess: (data) => {
-      console.log('✅ Agreement mutation succeeded:', data);
+      console.log('🎉 Agreement signing completed successfully!', data);
       setIsProcessing(false);
       toast({
-        title: "Agreement Signed Successfully",
-        description: "NEXOS integration authorized! Proceeding to implementation fee payment...",
+        title: "Agreement Signed Successfully! 🎉",
+        description: "Your NEXOS Enterprise implementation service has been authorized. You will receive confirmation shortly.",
+        variant: "default",
       });
-      
-      // Invalidate queries to refresh data
-      queryClient.invalidateQueries({ queryKey: ['/api/agreements/status'] });
-      queryClient.invalidateQueries({ queryKey: ['/api/billing/subscription/bbfd8b50-d1f8-4cd2-abac-cc736c229977'] });
-      
-      // Redirect to billing page after successful signing
-      setTimeout(() => {
-        console.log('🔄 Redirecting to billing page...');
-        window.location.href = '/billing';
-      }, 2000);
+
+      // Reset form
+      setDigitalSignature('');
+      setExecutiveTitle('');
+      setCompanyName('');
+      setAgreedToTerms(false);
     },
     onError: (error: any) => {
-      console.error('❌ Agreement signing mutation failed:', error);
+      console.error('💥 Agreement signing failed:', error);
       setIsProcessing(false);
       toast({
-        title: "Error Signing Agreement",
-        description: error.message || "Failed to process digital signature - please try again",
+        title: "Agreement Signing Failed",
+        description: error.message || "There was an error signing your agreement. Please try again or contact support.",
         variant: "destructive",
       });
+    },
+    onSettled: () => {
+      setIsProcessing(false);
     }
   });
 
+  // Enhanced form validation and submission
+  const validateForm = () => {
+    const errors: string[] = [];
+
+    if (!companyName.trim()) errors.push("Company/Restaurant Name is required");
+    if (!executiveTitle.trim()) errors.push("Executive Title/Position is required");
+    if (!digitalSignature.trim()) errors.push("Digital Signature (Full Legal Name) is required");
+    if (!agreedToTerms) errors.push("Please confirm you agree to the NEXOS service terms");
+
+    return errors;
+  };
+
+  // Handle form submission with enhanced validation
   const handleSignAgreement = async () => {
     try {
-      console.log('🔍 Starting agreement signing validation...');
-      
-      // Comprehensive validation
-      if (!digitalSignature.trim()) {
+      // Validate form
+      const validationErrors = validateForm();
+      if (validationErrors.length > 0) {
         toast({
-          title: "Digital Signature Required",
-          description: "Please enter your full legal name as your digital signature",
+          title: "Form Validation Failed",
+          description: validationErrors[0],
           variant: "destructive",
         });
         return;
       }
 
-      if (!executiveTitle.trim()) {
+      if (!subscription) {
         toast({
-          title: "Executive Title Required",
-          description: "Please specify your executive title/position (CEO, President, GM, etc.)",
+          title: "Subscription Error",
+          description: "Unable to locate subscription data. Please refresh the page and try again.",
           variant: "destructive",
         });
         return;
       }
 
-      if (!companyName.trim()) {
-        toast({
-          title: "Company Name Required",
-          description: "Please enter your company/restaurant name",
-          variant: "destructive",
-        });
-        return;
-      }
-
-      if (!agreedToTerms) {
-        toast({
-          title: "Agreement Confirmation Required",
-          description: "Please confirm you agree to the NEXOS service terms before signing",
-          variant: "destructive",
-        });
-        return;
-      }
-
-      // Set processing state
-      setIsProcessing(true);
-      console.log('✅ Validation passed, proceeding with signature...');
-
-      const signatureData = {
+      // Prepare agreement data
+      const agreementData = {
+        subscriptionId: subscription.id,
         clientSignature: digitalSignature.trim(),
         executiveTitle: executiveTitle.trim(),
-        companyName: companyName.trim()
+        companyName: companyName.trim(),
+        ipAddress: '127.0.0.1',
+        userAgent: navigator.userAgent
       };
 
-      console.log('🔍 Signature data prepared:', signatureData);
-      
-      // Trigger the mutation with proper error handling
-      signAgreementMutation.mutate(signatureData);
-      
+      console.log('📋 Submitting agreement with data:', agreementData);
+      await signAgreementMutation.mutateAsync(agreementData);
+
     } catch (error: any) {
-      console.error('❌ Error in handleSignAgreement:', error);
-      setIsProcessing(false);
+      console.error('💥 Form submission error:', error);
       toast({
-        title: "Signing Process Error",
-        description: error.message || "An unexpected error occurred during signing",
+        title: "Submission Error",
+        description: error.message || "Failed to submit agreement. Please try again.",
         variant: "destructive",
       });
     }
@@ -251,7 +230,7 @@ export default function ServiceAgreement() {
   return (
     <div className="min-h-screen bg-background p-6">
       <div className="max-w-4xl mx-auto space-y-8">
-        
+
         {/* Header */}
         <Card className="bg-card border-border">
           <CardHeader className="text-center">
@@ -278,7 +257,7 @@ export default function ServiceAgreement() {
           </CardHeader>
           <CardContent>
             <div className="prose prose-slate dark:prose-invert max-w-none">
-              
+
               {/* Agreement Preview */}
               <div className="bg-muted p-6 rounded-lg border border-border max-h-96 overflow-y-auto">
                 <div className="text-sm space-y-4">
@@ -348,7 +327,7 @@ export default function ServiceAgreement() {
               {/* Digital Signature Section */}
               <div className="mt-8 space-y-6">
                 <h3 className="text-xl font-semibold text-card-foreground">Digital Signature</h3>
-                
+
                 <div className="space-y-4">
                   <div>
                     <Label htmlFor="company" className="text-card-foreground">
@@ -364,7 +343,7 @@ export default function ServiceAgreement() {
                       required
                     />
                   </div>
-                  
+
                   <div>
                     <Label htmlFor="title" className="text-card-foreground">
                       Executive Title/Position *
@@ -382,7 +361,7 @@ export default function ServiceAgreement() {
                       Must be an executive with authority to bind the business to agreements
                     </p>
                   </div>
-                  
+
                   <div>
                     <Label htmlFor="signature" className="text-card-foreground">
                       Full Legal Name (Digital Signature) *
@@ -432,7 +411,7 @@ export default function ServiceAgreement() {
                 {/* Sign Button */}
                 <Button 
                   onClick={handleSignAgreement}
-                  disabled={!digitalSignature.trim() || !executiveTitle.trim() || !companyName.trim() || !agreedToTerms || isProcessing}
+                  disabled={isProcessing}
                   className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-lg py-6"
                   data-testid="button-sign-agreement"
                 >
