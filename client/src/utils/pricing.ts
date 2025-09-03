@@ -37,7 +37,7 @@ export const pricingTiers: PricingTier[] = [
   {
     name: "NEXOS Elite",
     minLocations: 51,
-    maxLocations: 99,
+    maxLocations: 199,
     pricePerLocation: 1950,
     yearlyIncrease: 5,
     setupFee: 1500,
@@ -45,12 +45,12 @@ export const pricingTiers: PricingTier[] = [
   },
   {
     name: "NEXOS Enterprise",
-    minLocations: 100,
+    minLocations: 200,
     maxLocations: null,
     pricePerLocation: 1800,
     yearlyIncrease: 5,
     setupFee: 0,
-    volumeDiscount: 15, // 15% discount for 100+ locations
+    volumeDiscount: 15, // 15% discount for 200+ locations
   }
 ];
 

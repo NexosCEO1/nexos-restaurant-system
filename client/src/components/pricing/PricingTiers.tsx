@@ -120,7 +120,7 @@ const pricingTiers: PricingTier[] = [
   },
   {
     name: "NEXOS Elite", 
-    locationRange: "51-99 locations",
+    locationRange: "51-199 locations",
     pricePerLocation: 1950,
     yearlyIncrease: 5,
     badge: "Pre-Enterprise",
@@ -150,7 +150,7 @@ const pricingTiers: PricingTier[] = [
   },
   {
     name: "NEXOS Enterprise",
-    locationRange: "100+ locations",
+    locationRange: "200+ locations",
     pricePerLocation: 1800,
     yearlyIncrease: 5,
     badge: "Enterprise Scale",

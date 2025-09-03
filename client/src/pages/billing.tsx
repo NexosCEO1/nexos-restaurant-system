@@ -616,8 +616,8 @@ export default function Billing() {
                             <SelectItem value="essential">Essential (1-10 locations) - $2,750/location/month</SelectItem>
                             <SelectItem value="professional">Professional (11-25 locations) - $2,400/location/month</SelectItem>
                             <SelectItem value="advanced">Advanced (26-50 locations) - $2,100/location/month</SelectItem>
-                            <SelectItem value="elite">Elite (51-99 locations) - $1,950/location/month</SelectItem>
-                            <SelectItem value="enterprise">Enterprise (100+ locations) - $1,800/location/month</SelectItem>
+                            <SelectItem value="elite">Elite (51-199 locations) - $1,950/location/month</SelectItem>
+                            <SelectItem value="enterprise">Enterprise (200+ locations) - $1,800/location/month</SelectItem>
                           </SelectContent>
                         </Select>
                         <FormMessage />
