@@ -5,7 +5,7 @@ interface PricingTier {
   pricePerLocation: number;
   yearlyIncrease: number;
   setupFee: number;
-  volumeDiscount?: number;
+  features: string[];
 }
 
 export const pricingTiers: PricingTier[] = [
@@ -16,6 +16,7 @@ export const pricingTiers: PricingTier[] = [
     pricePerLocation: 2750,
     yearlyIncrease: 5,
     setupFee: 500,
+    features: ["Basic POS Integration", "Daily Reports", "Standard Support"]
   },
   {
     name: "NEXOS Professional", 
@@ -24,6 +25,7 @@ export const pricingTiers: PricingTier[] = [
     pricePerLocation: 2400,
     yearlyIncrease: 5,
     setupFee: 750,
+    features: ["Multi-POS Support", "Advanced Analytics", "Prep Automation", "Priority Support"]
   },
   {
     name: "NEXOS Advanced",
@@ -32,6 +34,7 @@ export const pricingTiers: PricingTier[] = [
     pricePerLocation: 2100,
     yearlyIncrease: 5,
     setupFee: 1000,
+    features: ["Vendor Management", "Intelligent Ordering", "Custom Reports", "API Access"]
   },
   {
     name: "NEXOS Elite",
@@ -40,6 +43,7 @@ export const pricingTiers: PricingTier[] = [
     pricePerLocation: 1950,
     yearlyIncrease: 5,
     setupFee: 1500,
+    features: ["Advanced Analytics", "Smart Ordering", "Multi-Brand Support", "Dedicated Account Manager"]
   },
   {
     name: "NEXOS Enterprise",
@@ -48,6 +52,7 @@ export const pricingTiers: PricingTier[] = [
     pricePerLocation: 1800,
     yearlyIncrease: 5,
     setupFee: 0,
+    features: ["Custom Integration", "White-Label", "24/7 Support", "SLA Guarantee"]
   }
 ];
 
@@ -71,13 +76,29 @@ export function calculateMonthlyPrice(locationCount: number, customTier?: Pricin
   annualCost: number;
 } {
   const tier = customTier || getPricingTier(locationCount);
-  const finalPrice = tier.pricePerLocation;
+  
+  // Calculate final price based on tier and location count
+  let finalPrice = tier.pricePerLocation;
+  
+  // If client chooses a higher tier than their volume qualifies for, charge premium
+  if (customTier) {
+    const naturalTier = getPricingTier(locationCount);
+    const tierIndex = pricingTiers.findIndex(t => t.name === tier.name);
+    const naturalTierIndex = pricingTiers.findIndex(t => t.name === naturalTier.name);
+    
+    // If they're choosing a higher tier, apply premium pricing
+    if (tierIndex > naturalTierIndex) {
+      // Premium is 25% above their natural tier price for accessing higher features
+      finalPrice = naturalTier.pricePerLocation * 1.15;
+    }
+  }
+  
   const monthlyCost = finalPrice * locationCount;
   const annualCost = monthlyCost * 12;
 
   return {
-    basePrice: finalPrice, // No separate base price - just the tier price
-    volumeDiscount: 0, // No volume discount - pricing is straightforward
+    basePrice: finalPrice,
+    volumeDiscount: 0,
     finalPrice,
     tier,
     monthlyCost,

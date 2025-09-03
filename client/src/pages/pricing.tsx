@@ -34,9 +34,9 @@ export default function Pricing() {
           
           {/* Quick Stats */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-            <div className="bg-card p-4 rounded-lg shadow-sm">
-              <div className="text-2xl font-bold text-primary">127%</div>
-              <div className="text-sm text-muted-foreground">Better than manual</div>
+            <div className="bg-card p-4 rounded-lg shadow-sm border-2 border-green-500/20">
+              <div className="text-2xl font-bold text-green-600 dark:text-green-400">127%</div>
+              <div className="text-sm text-green-700 dark:text-green-300 font-medium">Better than manual</div>
             </div>
             <div className="bg-card p-4 rounded-lg shadow-sm">
               <div className="text-2xl font-bold text-chart-2">23.1%</div>
