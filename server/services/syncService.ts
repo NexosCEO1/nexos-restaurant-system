@@ -32,11 +32,19 @@ export class SyncService {
     }
 
     // Run sync every 2 minutes for real-time updates
-    setInterval(async () => {
+    const syncInterval = setInterval(async () => {
       if (this.isRunning) {
-        await this.performIncrementalSync(storeId, posSystem);
+        try {
+          await this.performIncrementalSync(storeId, posSystem);
+        } catch (error) {
+          console.error('Scheduled sync failed, but continuing:', error);
+          // Don't stop the interval, just log and continue
+        }
       }
     }, 2 * 60 * 1000);
+
+    // Store interval reference for cleanup
+    (this as any).syncInterval = syncInterval;
 
     // Initial sync
     await this.performFullSync(storeId, posSystem);
@@ -137,13 +145,14 @@ export class SyncService {
   async performIncrementalSync(storeId: string, posSystem: string = 'toast'): Promise<void> {
     console.log('Performing incremental sync...');
 
+    let syncOperation: any = null;
     try {
       // Only sync recent changes
       const today = new Date();
       const salesData = await toastAPI.getSalesData(storeId, today);
       
       if (salesData.length > 0) {
-        const syncOperation = await storage.createSyncOperation({
+        syncOperation = await storage.createSyncOperation({
           operationType: 'sales',
           source: 'toast',
           target: 'rosnet',
@@ -167,6 +176,23 @@ export class SyncService {
 
     } catch (error) {
       console.error('Incremental sync failed:', error);
+      
+      // Mark operation as failed if we created one
+      if (syncOperation) {
+        try {
+          await storage.updateSyncOperationStatus(
+            syncOperation.id,
+            'failed',
+            0,
+            0,
+            error instanceof Error ? error.message : 'Unknown error'
+          );
+        } catch (updateError) {
+          console.error('Failed to update sync operation status:', updateError);
+        }
+      }
+      
+      // Don't rethrow - handle gracefully
     }
   }
 
@@ -361,6 +387,13 @@ export class SyncService {
 
   stopSync(): void {
     this.isRunning = false;
+    
+    // Clear any running intervals
+    if ((this as any).syncInterval) {
+      clearInterval((this as any).syncInterval);
+      (this as any).syncInterval = null;
+    }
+    
     console.log('Sync service stopped');
   }
 }

@@ -1,7 +1,23 @@
 import express, { type Request, Response, NextFunction } from "express";
-import { registerRoutes } from "./routes";
-import { setupVite, serveStatic, log } from "./vite";
-import { autoFixMiddleware, autoFixErrorHandler } from "./middleware/autoCorrection";
+import { WebSocketServer } from 'ws';
+import { createServer } from 'http';
+import { storage } from './storage';
+import { syncService } from './services/syncService';
+import { prepListService } from './services/prepListService';
+import { setupRoutes } from './routes';
+import { errorMonitoringMiddleware } from './middleware/errorMonitoring';
+import { autoCorrection } from './middleware/autoCorrection';
+
+// Global error handlers to prevent crashes
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('🚨 Unhandled Promise Rejection at:', promise, 'reason:', reason);
+  // Log but don't crash the server
+});
+
+process.on('uncaughtException', (error) => {
+  console.error('🚨 Uncaught Exception:', error);
+  // Log the error but attempt to gracefully continue
+});
 
 const app = express();
 app.use(express.json());

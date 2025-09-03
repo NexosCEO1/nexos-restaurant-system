@@ -33,7 +33,7 @@ export interface IStorage {
   // Sync operations methods
   getSyncOperations(limit?: number): Promise<SyncOperation[]>;
   createSyncOperation(syncOperation: InsertSyncOperation): Promise<SyncOperation>;
-  updateSyncOperationStatus(id: string, status: string, recordsProcessed?: number, accuracy?: number, errorMessage?: string): Promise<void>;
+  updateSyncOperationStatus(id: string, status: 'completed' | 'failed', recordsProcessed: number, accuracy: number, errorMessage?: string): Promise<void>;
 
   // Audit log methods
   getAuditLogs(limit?: number): Promise<AuditLog[]>;
@@ -85,34 +85,34 @@ export interface IStorage {
   // Vendor ordering methods
   getVendors(): Promise<Vendor[]>;
   createVendor(vendor: InsertVendor): Promise<Vendor>;
-  
+
   getStoreVendorCredentials(storeId: string): Promise<StoreVendorCredential[]>;
   createStoreVendorCredential(credential: InsertStoreVendorCredential): Promise<StoreVendorCredential>;
-  
+
   getVendorProducts(vendorId: string): Promise<VendorProduct[]>;
   createVendorProduct(product: InsertVendorProduct): Promise<VendorProduct>;
-  
+
   getProductMappings(storeId: string): Promise<ProductMapping[]>;
   createProductMapping(mapping: InsertProductMapping): Promise<ProductMapping>;
-  
+
   getOrderingRules(storeId: string): Promise<OrderingRule[]>;
   createOrderingRule(rule: InsertOrderingRule): Promise<OrderingRule>;
-  
+
   getVendorOrders(storeId: string): Promise<VendorOrder[]>;
   createVendorOrder(order: InsertVendorOrder): Promise<VendorOrder>;
   updateVendorOrderStatus(orderId: string, status: string): Promise<void>;
-  
+
   createVendorOrderItem(item: InsertVendorOrderItem): Promise<VendorOrderItem>;
-  
+
   createOrderingAnalytics(analytics: InsertOrderingAnalytics): Promise<OrderingAnalytics>;
-  
+
   // Billing & Subscription methods
   getSubscription(storeId: string): Promise<Subscription | undefined>;
   getSubscriptionById(id: string): Promise<Subscription | undefined>;
   createSubscription(subscription: InsertSubscription): Promise<Subscription>;
   updateSubscriptionStripeInfo(id: string, stripeCustomerId: string, stripeSubscriptionId: string): Promise<void>;
   updateSubscriptionStatus(id: string, status: string): Promise<void>;
-  
+
   createBillingEvent(event: InsertBillingEvent): Promise<BillingEvent>;
   getBillingEvents(subscriptionId: string): Promise<BillingEvent[]>;
 
@@ -120,15 +120,28 @@ export interface IStorage {
   getImplementationRequest(id: string): Promise<ImplementationRequest | undefined>;
   createImplementationRequest(request: InsertImplementationRequest): Promise<ImplementationRequest>;
   updateImplementationRequest(id: string, updates: Partial<ImplementationRequest>): Promise<void>;
-  
+
   createClientCredential(credential: InsertClientCredential): Promise<ClientCredential>;
   getClientCredentials(implementationId: string): Promise<ClientCredential[]>;
-  
+
   getImplementationSteps(implementationId: string): Promise<ImplementationStep[]>;
   createImplementationStep(step: InsertImplementationStep): Promise<ImplementationStep>;
   updateImplementationStep(implementationId: string, stepName: string, updates: Partial<ImplementationStep>): Promise<void>;
-  
+
   createImplementationNotification(notification: InsertImplementationNotification): Promise<ImplementationNotification>;
+
+  // Service agreement methods
+  createServiceAgreement(insertAgreement: InsertServiceAgreement): Promise<ServiceAgreement>;
+  getServiceAgreementBySubscription(subscriptionId: string): Promise<ServiceAgreement | undefined>;
+  signServiceAgreement(agreementId: string, signatureData: {
+    clientSignature: string;
+    executiveTitle: string;
+    companyName: string;
+    clientSignedAt: Date;
+    ipAddress: string;
+    userAgent: string;
+    status: string;
+  }): Promise<ServiceAgreement>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -137,7 +150,7 @@ export class DatabaseStorage implements IStorage {
   async ensureInitialData() {
     // Import vendor seeding service dynamically to avoid circular imports
     const { vendorSeedingService } = await import("./services/vendorSeedingService");
-    
+
     // Ensure we have at least one store for initial setup
     const existingStores = await db.select().from(stores).limit(1);
     if (existingStores.length === 0) {
@@ -151,10 +164,10 @@ export class DatabaseStorage implements IStorage {
       await db.insert(stores).values(store);
       console.log("✅ Initial store created");
     }
-    
+
     // Seed vendors for unlimited expansion if needed
     await vendorSeedingService.seedVendorsIfNeeded();
-    
+
     // Ensure we have at least one user for initial setup
     const existingUsers = await db.select().from(users).limit(1);
     if (existingUsers.length === 0) {
@@ -209,13 +222,13 @@ export class DatabaseStorage implements IStorage {
   // Sales data methods
   async getSalesData(storeId: string, date?: Date): Promise<SalesData[]> {
     let query = db.select().from(salesData).where(eq(salesData.storeId, storeId));
-    
+
     if (date) {
       const startOfDay = new Date(date);
       startOfDay.setHours(0, 0, 0, 0);
       const endOfDay = new Date(date);
       endOfDay.setHours(23, 59, 59, 999);
-      
+
       query = query.where(
         and(
           eq(salesData.storeId, storeId),
@@ -224,7 +237,7 @@ export class DatabaseStorage implements IStorage {
         )
       ) as any;
     }
-    
+
     return await query;
   }
 
@@ -323,18 +336,21 @@ export class DatabaseStorage implements IStorage {
     return createdOperation;
   }
 
-  async updateSyncOperationStatus(id: string, status: string, recordsProcessed?: number, accuracy?: number, errorMessage?: string): Promise<void> {
-    const updates: any = { status };
-    if (recordsProcessed !== undefined) updates.recordsProcessed = recordsProcessed;
-    if (accuracy !== undefined) updates.accuracy = accuracy.toString();
-    if (errorMessage !== undefined) updates.errorMessage = errorMessage;
-    if (status === 'completed' || status === 'failed') {
-      updates.completedAt = new Date();
-    }
-    
-    await db
-      .update(syncOperations)
-      .set(updates)
+  async updateSyncOperationStatus(
+    id: string, 
+    status: 'completed' | 'failed', 
+    recordsProcessed: number, 
+    accuracy: number,
+    errorMessage?: string
+  ): Promise<void> {
+    await db.update(syncOperations)
+      .set({
+        status,
+        recordsProcessed,
+        accuracy: accuracy.toString(),
+        completedAt: new Date(),
+        ...(errorMessage && { errorMessage })
+      })
       .where(eq(syncOperations.id, id));
   }
 
@@ -362,13 +378,13 @@ export class DatabaseStorage implements IStorage {
   // Validation metrics methods
   async getValidationMetrics(storeId: string, date?: Date): Promise<ValidationMetric[]> {
     let query = db.select().from(validationMetrics).where(eq(validationMetrics.storeId, storeId));
-    
+
     if (date) {
       const startOfDay = new Date(date);
       startOfDay.setHours(0, 0, 0, 0);
       const endOfDay = new Date(date);
       endOfDay.setHours(23, 59, 59, 999);
-      
+
       query = query.where(
         and(
           eq(validationMetrics.storeId, storeId),
@@ -377,7 +393,7 @@ export class DatabaseStorage implements IStorage {
         )
       ) as any;
     }
-    
+
     return await query;
   }
 
@@ -424,13 +440,13 @@ export class DatabaseStorage implements IStorage {
 
   async getShiftsByStore(storeId: string, date?: Date): Promise<Shift[]> {
     let query = db.select().from(shifts).where(eq(shifts.storeId, storeId));
-    
+
     if (date) {
       const startOfDay = new Date(date);
       startOfDay.setHours(0, 0, 0, 0);
       const endOfDay = new Date(date);
       endOfDay.setHours(23, 59, 59, 999);
-      
+
       query = query.where(
         and(
           eq(shifts.storeId, storeId),
@@ -439,14 +455,14 @@ export class DatabaseStorage implements IStorage {
         )
       ) as any;
     }
-    
+
     return await query;
   }
 
   async getShiftsByStoreAndWeek(storeId: string, weekStarting: Date): Promise<Shift[]> {
     const weekEnd = new Date(weekStarting);
     weekEnd.setDate(weekEnd.getDate() + 7);
-    
+
     return await db
       .select()
       .from(shifts)
@@ -600,7 +616,7 @@ export class DatabaseStorage implements IStorage {
   async getSalesHistory(storeId: string, days: number): Promise<SalesData[]> {
     const cutoffDate = new Date();
     cutoffDate.setDate(cutoffDate.getDate() - days);
-    
+
     return await db
       .select()
       .from(salesData)

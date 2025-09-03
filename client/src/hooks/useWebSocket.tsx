@@ -97,6 +97,8 @@ export function useWebSocket() {
           }
         } catch (error) {
           console.error('Error parsing WebSocket message:', error);
+          console.error('Raw message data:', event.data);
+          // Don't crash the connection over a bad message
         }
       };
 
@@ -105,16 +107,17 @@ export function useWebSocket() {
         setIsConnected(false);
         setSocket(null);
         
-        // Attempt to reconnect with exponential backoff
-        if (reconnectAttempts < 5) {
+        // Only attempt to reconnect for abnormal closures (not intentional disconnects)
+        if (event.code !== 1000 && event.code !== 1001 && reconnectAttempts < 5) {
           const delay = Math.min(1000 * Math.pow(2, reconnectAttempts), 30000);
-          console.log(`Attempting to reconnect in ${delay}ms...`);
+          console.log(`Attempting to reconnect in ${delay}ms... (attempt ${reconnectAttempts + 1}/5)`);
           
           setTimeout(() => {
             setReconnectAttempts(prev => prev + 1);
             connect();
           }, delay);
-        } else {
+        } else if (reconnectAttempts >= 5) {
+          console.error('Max reconnection attempts reached');
           toast({
             title: "Connection Lost",
             description: "Unable to maintain real-time connection. Please refresh the page.",
@@ -139,11 +142,18 @@ export function useWebSocket() {
 
     return () => {
       if (socket) {
-        console.log('Closing WebSocket connection');
-        socket.close();
+        console.log('Cleaning up WebSocket connection');
+        socket.close(1000, 'Component unmounting');
       }
     };
   }, []);
+
+  // Reset reconnection attempts on successful connection
+  useEffect(() => {
+    if (isConnected && reconnectAttempts > 0) {
+      setReconnectAttempts(0);
+    }
+  }, [isConnected, reconnectAttempts]);
 
   const sendMessage = useCallback((message: WebSocketMessage) => {
     if (socket && socket.readyState === WebSocket.OPEN) {
