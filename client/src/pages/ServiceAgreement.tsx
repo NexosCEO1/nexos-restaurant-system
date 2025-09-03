@@ -39,14 +39,31 @@ export default function ServiceAgreement() {
 
   const signAgreementMutation = useMutation({
     mutationFn: async (signatureData: any) => {
-      console.log('🔍 Mutation received signature data:', signatureData);
+      // Get FRESH subscription data before signing
+      const freshSubResponse = await fetch('/api/billing/subscription/bbfd8b50-d1f8-4cd2-abac-cc736c229977');
+      if (!freshSubResponse.ok) {
+        throw new Error('Failed to fetch subscription data');
+      }
+      const freshSubData = await freshSubResponse.json();
+      const freshSubscriptionId = freshSubData.subscription?.id;
       
-      // CRITICAL: Ensure subscriptionId is in the payload
-      if (!signatureData.subscriptionId) {
-        throw new Error('Missing subscription ID in signature data');
+      if (!freshSubscriptionId) {
+        throw new Error('No active subscription found');
       }
       
-      const response = await apiRequest("POST", "/api/agreements/sign", signatureData);
+      // Use fresh subscription ID for signing
+      const signingPayload = {
+        subscriptionId: freshSubscriptionId,
+        clientSignature: signatureData.clientSignature,
+        executiveTitle: signatureData.executiveTitle,
+        companyName: signatureData.companyName,
+        ipAddress: '127.0.0.1',
+        userAgent: navigator.userAgent
+      };
+      
+      console.log('🔍 Sending to backend:', signingPayload);
+      
+      const response = await apiRequest("POST", "/api/agreements/sign", signingPayload);
       return response.json();
     },
     onSuccess: () => {
@@ -115,66 +132,14 @@ export default function ServiceAgreement() {
       return;
     }
 
-    try {
-      // Get fresh subscription data right before signing
-      const freshSubResponse = await fetch('/api/billing/subscription/bbfd8b50-d1f8-4cd2-abac-cc736c229977');
-      const freshSubData = await freshSubResponse.json();
-      const currentSubscriptionId = freshSubData.subscription?.id;
-      
-      console.log('🔍 Fresh subscription response:', freshSubData);
-      console.log('🔍 Using current subscription ID:', currentSubscriptionId);
-      
-      if (!currentSubscriptionId) {
-        console.error('❌ CRITICAL: No subscription ID found in response');
-        toast({
-          title: "Subscription Error",
-          description: "Unable to find active subscription. Please refresh and try again.",
-          variant: "destructive",
-        });
-        setIsProcessing(false);
-        return;
-      }
-      
-      const signatureData = {
-        subscriptionId: currentSubscriptionId,
-        clientSignature: digitalSignature,
-        executiveTitle: executiveTitle.trim(),
-        companyName: companyName.trim(),
-        ipAddress: "127.0.0.1", 
-        userAgent: navigator.userAgent
-      };
+    const signatureData = {
+      clientSignature: digitalSignature,
+      executiveTitle: executiveTitle.trim(),
+      companyName: companyName.trim()
+    };
 
-      console.log('🔍 FINAL PAYLOAD TO SEND:', JSON.stringify(signatureData, null, 2));
-      
-      // CRITICAL: Double-check all required data is present
-      if (!signatureData.subscriptionId || !signatureData.clientSignature || !signatureData.executiveTitle || !signatureData.companyName) {
-        console.error('❌ CRITICAL: Missing data in signature payload:', {
-          hasSubscriptionId: !!signatureData.subscriptionId,
-          hasClientSignature: !!signatureData.clientSignature,
-          hasExecutiveTitle: !!signatureData.executiveTitle,
-          hasCompanyName: !!signatureData.companyName
-        });
-        toast({
-          title: "Missing Required Information",
-          description: "Please ensure all fields are filled out completely",
-          variant: "destructive",
-        });
-        setIsProcessing(false);
-        return;
-      }
-      
-      console.log('🔍 About to call signAgreementMutation.mutate with:', signatureData);
-      signAgreementMutation.mutate(signatureData);
-      
-    } catch (error: any) {
-      console.error('❌ Error preparing signature:', error);
-      toast({
-        title: "Error Processing Signature",
-        description: error.message || "Failed to process signature request",
-        variant: "destructive",
-      });
-      setIsProcessing(false);
-    }
+    signAgreementMutation.mutate(signatureData);
+    setIsProcessing(false);
   };
 
   if (isLoading) {
