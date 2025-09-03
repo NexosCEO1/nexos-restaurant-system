@@ -1,48 +1,46 @@
+
 import { useQuery } from '@tanstack/react-query';
 
-export const useDashboardData = () => {
-  const dashboardQuery = useQuery({
-    queryKey: ['dashboard-status'],
+export function useDashboardData() {
+  const statusQuery = useQuery({
+    queryKey: ['/api/dashboard/status'],
     queryFn: async () => {
       const response = await fetch('/api/dashboard/status');
       if (!response.ok) {
-        throw new Error(`Dashboard API error: ${response.status}`);
+        throw new Error('Failed to fetch dashboard status');
       }
       return response.json();
     },
-    staleTime: 30000,
-    retry: (failureCount, error: any) => {
-      console.log(`🔄 Dashboard status query retry ${failureCount}:`, error?.message || error);
-      if (error?.response?.status >= 400 && error?.response?.status < 500) {
-        return error?.response?.status === 408 || error?.response?.status === 429;
-      }
-      return failureCount < 3;
-    },
+    staleTime: 30000, // 30 seconds
+    refetchInterval: 60000, // 1 minute
+    retry: 3,
+    retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
   });
 
-  const syncOperationsQuery = useQuery({
-    queryKey: ['sync-operations'],
+  const syncQuery = useQuery({
+    queryKey: ['/api/sync/operations'],
     queryFn: async () => {
       const response = await fetch('/api/sync/operations');
       if (!response.ok) {
-        throw new Error(`Sync operations API error: ${response.status}`);
+        throw new Error('Failed to fetch sync operations');
       }
       return response.json();
     },
-    staleTime: 15000,
-    retry: (failureCount, error: any) => {
-      console.log(`🔄 Sync operations query retry ${failureCount}:`, error?.message || error);
-      if (error?.response?.status >= 400 && error?.response?.status < 500) {
-        return error?.response?.status === 408 || error?.response?.status === 429;
-      }
-      return failureCount < 3;
-    },
+    staleTime: 30000, // 30 seconds
+    refetchInterval: 30000, // 30 seconds
+    retry: 3,
+    retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
   });
 
   return {
-    dashboardData: dashboardQuery.data,
-    syncOperations: syncOperationsQuery.data,
-    isLoading: dashboardQuery.isLoading || syncOperationsQuery.isLoading,
-    error: dashboardQuery.error || syncOperationsQuery.error,
+    dashboardStatus: statusQuery.data,
+    syncOperations: syncQuery.data?.operations || [],
+    systemHealth: syncQuery.data?.systemHealth,
+    isLoadingStatus: statusQuery.isLoading,
+    isLoadingSync: syncQuery.isLoading,
+    statusError: statusQuery.error,
+    syncError: syncQuery.error,
+    refetchStatus: statusQuery.refetch,
+    refetchSync: syncQuery.refetch,
   };
-};
+}
