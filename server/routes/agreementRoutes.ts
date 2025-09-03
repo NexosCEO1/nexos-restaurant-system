@@ -59,12 +59,41 @@ router.post('/sign', async (req, res) => {
   try {
     const { subscriptionId, clientSignature, executiveTitle, companyName, ipAddress, userAgent } = req.body;
     
+    // RAPID ERROR DETECTION: Pre-validate critical data
+    if (!subscriptionId || !clientSignature || !executiveTitle || !companyName) {
+      console.error('🚨 CRITICAL: Missing required agreement signing data');
+      return res.status(400).json({ 
+        error: 'Missing required fields', 
+        required: ['subscriptionId', 'clientSignature', 'executiveTitle', 'companyName'],
+        severity: 'high' 
+      });
+    }
+    
     // Find pending agreement for this subscription
     console.log(`🔍 Looking for service agreement with subscriptionId: ${subscriptionId}`);
     const agreement = await storage.getServiceAgreementBySubscription(subscriptionId);
     if (!agreement) {
-      console.log(`❌ No service agreement found for subscriptionId: ${subscriptionId}`);
-      return res.status(404).json({ error: 'Service agreement not found' });
+      console.error(`🚨 CRITICAL: No service agreement found for subscriptionId: ${subscriptionId}`);
+      
+      // RAPID DIAGNOSTIC: Check if subscription exists
+      const subscription = await storage.getSubscriptionById(subscriptionId);
+      if (!subscription) {
+        console.error(`🔴 ENTERPRISE BLOCKER: Subscription ${subscriptionId} does not exist!`);
+        return res.status(404).json({ 
+          error: 'Invalid subscription ID', 
+          subscriptionId,
+          severity: 'critical',
+          diagnostics: 'Subscription not found in database'
+        });
+      }
+      
+      console.error(`🔴 ENTERPRISE BLOCKER: Subscription exists but service agreement missing!`);
+      return res.status(404).json({ 
+        error: 'Service agreement not found - system integrity issue', 
+        subscriptionId,
+        severity: 'critical',
+        diagnostics: 'Agreement creation failed during subscription setup'
+      });
     }
     console.log(`✅ Found service agreement: ${agreement.id} for subscription: ${subscriptionId}`);
 

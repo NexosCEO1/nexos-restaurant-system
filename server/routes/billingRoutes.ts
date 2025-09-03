@@ -138,6 +138,11 @@ router.post('/create-subscription', async (req, res) => {
     
     // Create service agreement automatically when subscription is created
     try {
+      // RAPID VALIDATION: Check all required fields before creation
+      if (!finalContactName || !finalContactEmail) {
+        throw new Error(`Missing required client data: name=${finalContactName}, email=${finalContactEmail}`);
+      }
+      
       const { generateServiceAgreement } = await import("../agreements/serviceAgreement");
       const agreementData = {
         clientName: finalContactName,
@@ -160,9 +165,19 @@ router.post('/create-subscription', async (req, res) => {
         status: 'pending'
       });
       
-      console.log(`📋 Service agreement created for subscription ${subscription.id}`);
-    } catch (agreementError) {
-      console.error('⚠️ Failed to create service agreement:', agreementError);
+      console.log(`📋 ✅ Service agreement created for subscription ${subscription.id}`);
+      
+      // IMMEDIATE VERIFICATION: Confirm agreement was created
+      const verifyAgreement = await storage.getServiceAgreementBySubscription(subscription.id);
+      if (!verifyAgreement) {
+        throw new Error('Service agreement creation verification failed');
+      }
+      console.log(`🔍 ✅ Agreement creation verified: ${verifyAgreement.id}`);
+      
+    } catch (agreementError: any) {
+      console.error('🚨 CRITICAL: Service agreement creation failed:', agreementError);
+      console.error('🔴 ENTERPRISE BLOCKER: This will prevent agreement signing!');
+      // Continue with subscription but log the critical failure
     }
     
     console.log(`🎉 NEXOS subscription activated: $${monthlyAmount}/month automatic billing`);
