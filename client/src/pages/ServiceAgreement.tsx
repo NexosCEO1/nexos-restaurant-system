@@ -39,23 +39,14 @@ export default function ServiceAgreement() {
 
   const signAgreementMutation = useMutation({
     mutationFn: async (signatureData: any) => {
-      // Get FRESH subscription data before signing
-      const freshSubResponse = await fetch('/api/billing/subscription/bbfd8b50-d1f8-4cd2-abac-cc736c229977');
-      const freshSubData = await freshSubResponse.json();
-      const freshSubscriptionId = freshSubData.subscription?.id;
+      console.log('🔍 Mutation received signature data:', signatureData);
       
-      console.log('🔍 Fresh subscription ID:', freshSubscriptionId);
-      console.log('🔍 Signing data:', { ...signatureData, subscriptionId: freshSubscriptionId });
+      // CRITICAL: Ensure subscriptionId is in the payload
+      if (!signatureData.subscriptionId) {
+        throw new Error('Missing subscription ID in signature data');
+      }
       
-      // Use fresh subscription ID for signing
-      const signingPayload = {
-        ...signatureData,
-        subscriptionId: freshSubscriptionId,
-        ipAddress: '127.0.0.1',
-        userAgent: navigator.userAgent
-      };
-      
-      const response = await apiRequest("POST", "/api/agreements/sign", signingPayload);
+      const response = await apiRequest("POST", "/api/agreements/sign", signatureData);
       return response.json();
     },
     onSuccess: () => {
@@ -130,28 +121,39 @@ export default function ServiceAgreement() {
       const freshSubData = await freshSubResponse.json();
       const currentSubscriptionId = freshSubData.subscription?.id;
       
+      console.log('🔍 Fresh subscription response:', freshSubData);
       console.log('🔍 Using current subscription ID:', currentSubscriptionId);
+      
+      if (!currentSubscriptionId) {
+        console.error('❌ CRITICAL: No subscription ID found in response');
+        toast({
+          title: "Subscription Error",
+          description: "Unable to find active subscription. Please refresh and try again.",
+          variant: "destructive",
+        });
+        setIsProcessing(false);
+        return;
+      }
       
       const signatureData = {
         subscriptionId: currentSubscriptionId,
         clientSignature: digitalSignature,
         executiveTitle: executiveTitle.trim(),
         companyName: companyName.trim(),
-        ipAddress: "client-ip", 
+        ipAddress: "127.0.0.1", 
         userAgent: navigator.userAgent
       };
 
-      console.log('🔍 Final signing payload:', signatureData);
-      console.log('🔍 Form values before mutation:', {
-        digitalSignature,
-        executiveTitle, 
-        companyName,
-        agreedToTerms
-      });
+      console.log('🔍 FINAL PAYLOAD TO SEND:', JSON.stringify(signatureData, null, 2));
       
-      // CRITICAL: Ensure we have all required data before mutation
+      // CRITICAL: Double-check all required data is present
       if (!signatureData.subscriptionId || !signatureData.clientSignature || !signatureData.executiveTitle || !signatureData.companyName) {
-        console.error('❌ CRITICAL: Missing data in signature payload');
+        console.error('❌ CRITICAL: Missing data in signature payload:', {
+          hasSubscriptionId: !!signatureData.subscriptionId,
+          hasClientSignature: !!signatureData.clientSignature,
+          hasExecutiveTitle: !!signatureData.executiveTitle,
+          hasCompanyName: !!signatureData.companyName
+        });
         toast({
           title: "Missing Required Information",
           description: "Please ensure all fields are filled out completely",
@@ -161,6 +163,7 @@ export default function ServiceAgreement() {
         return;
       }
       
+      console.log('🔍 About to call signAgreementMutation.mutate with:', signatureData);
       signAgreementMutation.mutate(signatureData);
       
     } catch (error: any) {
