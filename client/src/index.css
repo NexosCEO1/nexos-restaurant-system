@@ -143,20 +143,6 @@
     position: relative;
     overflow: hidden;
   }
-  
-  .nexos-tech-pattern::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: 
-      linear-gradient(90deg, transparent 24%, hsla(221, 83%, 53%, 0.05) 25%, hsla(221, 83%, 53%, 0.05) 26%, transparent 27%, transparent 74%, hsla(221, 83%, 53%, 0.05) 75%, hsla(221, 83%, 53%, 0.05) 76%, transparent 77%),
-      linear-gradient(0deg, transparent 24%, hsla(192, 95%, 68%, 0.03) 25%, hsla(192, 95%, 68%, 0.03) 26%, transparent 27%, transparent 74%, hsla(192, 95%, 68%, 0.03) 75%, hsla(192, 95%, 68%, 0.03) 76%, transparent 77%);
-    background-size: 40px 40px;
-    pointer-events: none;
-  }
 
   .professional-glass {
     backdrop-filter: blur(20px);
