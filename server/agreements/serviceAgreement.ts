@@ -138,11 +138,21 @@ export interface AgreementData {
 
 // Generate customized service agreement for client
 export function generateServiceAgreement(data: AgreementData): string {
+  // Safely handle all data fields with defaults
+  const safeData = {
+    clientName: data.clientName || 'Enterprise Client',
+    locationCount: data.locationCount || 1,
+    serviceTier: data.serviceTier || 'professional',
+    monthlyAmount: data.monthlyAmount || '2400.00',
+    billingDate: data.billingDate || '1',
+    contractDate: data.contractDate || new Date().toLocaleDateString()
+  };
+
   return NEXOS_SERVICE_AGREEMENT
-    .replace(/\[CLIENT_NAME\]/g, data.clientName)
-    .replace(/\[LOCATION_COUNT\]/g, data.locationCount.toString())
-    .replace(/\[SERVICE_TIER\]/g, data.serviceTier.charAt(0).toUpperCase() + data.serviceTier.slice(1))
-    .replace(/\[MONTHLY_AMOUNT\]/g, parseFloat(data.monthlyAmount).toLocaleString())
-    .replace(/\[BILLING_DATE\]/g, data.billingDate)
-    .replace(/\[CONTRACT_DATE\]/g, data.contractDate);
+    .replace(/\[CLIENT_NAME\]/g, safeData.clientName)
+    .replace(/\[LOCATION_COUNT\]/g, safeData.locationCount.toString())
+    .replace(/\[SERVICE_TIER\]/g, safeData.serviceTier.charAt(0).toUpperCase() + safeData.serviceTier.slice(1))
+    .replace(/\[MONTHLY_AMOUNT\]/g, parseFloat(safeData.monthlyAmount).toLocaleString())
+    .replace(/\[BILLING_DATE\]/g, safeData.billingDate)
+    .replace(/\[CONTRACT_DATE\]/g, safeData.contractDate);
 }

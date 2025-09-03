@@ -123,9 +123,21 @@ router.post('/sign', async (req, res) => {
       });
     }
 
+    // Prepare agreement data with safe defaults
+    const safeAgreementData = {
+      clientName: agreementData.clientName || 'Enterprise Client',
+      locationCount: subscription.locationCount || 1,
+      serviceTier: subscription.tier || 'professional',
+      monthlyAmount: subscription.monthlyAmount || '2400.00',
+      billingDate: new Date(subscription.nextBillingDate || new Date()).getDate().toString(),
+      contractDate: new Date().toLocaleDateString(),
+      storeId: subscription.storeId || agreementData.subscriptionId,
+      contactEmail: agreementData.contactEmail || 'enterprise@restaurant.com'
+    };
+
     // Generate the service agreement HTML
     const { generateServiceAgreement } = await import("../agreements/serviceAgreement");
-    const agreementHtml = generateServiceAgreement(agreementData);
+    const agreementHtml = generateServiceAgreement(safeAgreementData);
 
     let signedAgreement;
     if (existingAgreement) {

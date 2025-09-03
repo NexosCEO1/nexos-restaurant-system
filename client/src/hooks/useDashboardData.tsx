@@ -28,40 +28,32 @@ interface DashboardData {
   };
 }
 
-export function useDashboardData() {
-  const { data: statusData, error: statusError } = useQuery({
+// Assuming apiRequest is defined elsewhere and handles API calls
+// declare function apiRequest(method: string, url: string, data?: any): Promise<Response>;
+
+export const useDashboardData = () => {
+  const dashboardQuery = useQuery({
     queryKey: ['/api/dashboard/status'],
-    retry: (failureCount, error: any) => {
-      console.log(`🔄 Dashboard status query retry ${failureCount}:`, error?.message);
-      return failureCount < 2;
-    },
+    queryFn: () => apiRequest('GET', '/api/dashboard/status').then(res => res.json()),
+    retry: 3,
     staleTime: 30000, // 30 seconds
-    refetchInterval: 60000, // 1 minute
-    onError: (error: any) => {
-      console.error('🚨 Dashboard status query error:', error);
-    },
+    refetchInterval: 30000, // Refetch every 30 seconds
   });
 
-  const { data: syncData, error: syncError } = useQuery({
+  const syncOperationsQuery = useQuery({
     queryKey: ['/api/sync/operations'],
-    retry: (failureCount, error: any) => {
-      console.log(`🔄 Sync operations query retry ${failureCount}:`, error?.message);
-      return failureCount < 2;
-    },
-    staleTime: 30000,
-    refetchInterval: 30000, // 30 seconds for sync data
-    onError: (error: any) => {
-      console.error('🚨 Sync operations query error:', error);
-    },
+    queryFn: () => apiRequest('GET', '/api/sync/operations').then(res => res.json()),
+    retry: 3,
+    staleTime: 15000, // 15 seconds
+    refetchInterval: 15000, // Refetch every 15 seconds
   });
 
-  const data = (statusData && syncData) ? { status: statusData, operations: syncData } : null;
-  const loading = !statusData && !syncData;
-  const error = statusError ? (statusError as Error).message : syncError ? (syncError as Error).message : null;
-
-  return { 
-    data, 
-    loading, 
-    error
+  return {
+    dashboardData: dashboardQuery.data,
+    syncOperations: syncOperationsQuery.data,
+    isLoading: dashboardQuery.isLoading || syncOperationsQuery.isLoading,
+    error: dashboardQuery.error || syncOperationsQuery.error,
+    refetchDashboard: dashboardQuery.refetch,
+    refetchSync: syncOperationsQuery.refetch,
   };
-}
+};
