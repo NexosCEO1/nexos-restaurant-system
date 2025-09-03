@@ -66,7 +66,7 @@ router.post('/create-subscription', async (req, res) => {
     // Create Stripe product for this subscription
     const product = await stripe.products.create({
       name: `NEXOS ${tier.charAt(0).toUpperCase() + tier.slice(1)} - ${locationCount} Locations`,
-      description: `Universal AI-powered restaurant operating system for ${locationCount} locations`,
+      description: `Universal next-generation restaurant operating system for ${locationCount} locations`,
       metadata: {
         tier,
         locationCount: locationCount.toString()
@@ -131,6 +131,35 @@ router.post('/create-subscription', async (req, res) => {
         setupFee
       }
     });
+    
+    // Create service agreement automatically when subscription is created
+    try {
+      const { generateServiceAgreement } = await import("../agreements/serviceAgreement");
+      const agreementData = {
+        clientName: contactName,
+        locationCount,
+        serviceTier: tier,
+        monthlyAmount: monthlyAmount.toString(),
+        billingDate: nextBillingDate.getDate().toString(),
+        contractDate: new Date().toLocaleDateString(),
+        storeId,
+        contactEmail
+      };
+      
+      const agreementHtml = generateServiceAgreement(agreementData);
+      
+      await storage.createServiceAgreement({
+        subscriptionId: subscription.id,
+        clientName: contactName,
+        contactEmail,
+        agreementHtml,
+        status: 'pending'
+      });
+      
+      console.log(`📋 Service agreement created for subscription ${subscription.id}`);
+    } catch (agreementError) {
+      console.error('⚠️ Failed to create service agreement:', agreementError);
+    }
     
     console.log(`🎉 NEXOS subscription activated: $${monthlyAmount}/month automatic billing`);
     

@@ -6,7 +6,7 @@ export const NEXOS_SERVICE_AGREEMENT = `
 
 <div style="text-align: center; margin-bottom: 40px; border-bottom: 2px solid #0891b2; padding-bottom: 20px;">
   <h1 style="color: #0891b2; margin: 0; font-size: 24px;">NEXOS ENTERPRISE SERVICE AGREEMENT</h1>
-  <p style="margin: 5px 0; color: #64748b; font-size: 14px;">Universal AI-Powered Restaurant Operating System</p>
+  <p style="margin: 5px 0; color: #64748b; font-size: 14px;">Universal Next-Generation Restaurant Operating System</p>
   <p style="margin: 0; color: #64748b; font-size: 12px;">Titan Innovations LLC</p>
 </div>
 
@@ -23,8 +23,8 @@ export const NEXOS_SERVICE_AGREEMENT = `
 <ul style="margin-left: 20px;">
   <li><strong>Universal POS Integration:</strong> Toast POS, Clover, and additional systems as required</li>
   <li><strong>Automated Data Synchronization:</strong> Real-time sync between POS and operational software (Rosnet, QuickBooks)</li>
-  <li><strong>AI-Powered Vendor Ordering:</strong> Automated purchase order generation with 96%+ accuracy</li>
-  <li><strong>Intelligent Prep List Generation:</strong> AI-driven food preparation optimization</li>
+  <li><strong>Intelligent Vendor Ordering:</strong> Automated purchase order generation with 96%+ accuracy</li>
+  <li><strong>Intelligent Prep List Generation:</strong> Smart food preparation optimization</li>
   <li><strong>End-of-Day Automation:</strong> Automated closure processes and reporting</li>
   <li><strong>Military-Grade Security:</strong> AES-256-GCM encryption with comprehensive audit logging</li>
 </ul>
@@ -115,7 +115,7 @@ export const NEXOS_SERVICE_AGREEMENT = `
 <div style="margin-top: 30px; padding: 20px; background: #f8fafc; border-radius: 8px; border-left: 4px solid #0891b2;">
   <p style="margin: 0; font-size: 12px; color: #64748b;">
     <strong>NEXOS Enterprise Systems</strong> | Titan Innovations LLC<br>
-    Universal AI-Powered Restaurant Operating System<br>
+    Universal Next-Generation Restaurant Operating System<br>
     This agreement authorizes comprehensive system integration for restaurant automation.<br>
     Questions? Contact: mike@titaninnovationsllc.com
   </p>
