@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 
@@ -8,39 +8,38 @@ interface WebSocketMessage {
 }
 
 export function useWebSocket() {
-  const [socket, setSocket] = useState<WebSocket | null>(null);
-  const [isConnected, setIsConnected] = useState(false);
-  const [reconnectAttempts, setReconnectAttempts] = useState(0);
+  const [connected, setConnected] = useState(false);
+  const [lastMessage, setLastMessage] = useState<any>(null);
+  const [error, setError] = useState<string | null>(null);
+  const wsRef = useRef<WebSocket | null>(null);
+  const reconnectTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const reconnectAttempts = useRef(0);
+  const maxReconnectAttempts = 10;
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
-  const connect = useCallback(() => {
-    if (socket?.readyState === WebSocket.CONNECTING || socket?.readyState === WebSocket.OPEN) {
-      return;
-    }
-
+  const connect = useCallback(async () => {
     try {
-      const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       const wsUrl = `${protocol}//${window.location.host}/ws`;
 
       console.log('Connecting to WebSocket:', wsUrl);
+
       const ws = new WebSocket(wsUrl);
+      wsRef.current = ws;
 
       ws.onopen = () => {
-        try {
-          console.log('WebSocket connected');
-          setIsConnected(true);
-          setReconnectAttempts(0);
-          setSocket(ws);
-        } catch (error) {
-          console.error('Error in WebSocket onopen handler:', error);
-        }
+        console.log('WebSocket connected');
+        setConnected(true);
+        setError(null);
+        reconnectAttempts.current = 0;
       };
 
       ws.onmessage = (event) => {
         try {
           const message: WebSocketMessage = JSON.parse(event.data);
           console.log('WebSocket message received:', message);
+          setLastMessage(message);
 
           // Handle different message types
           switch (message.type) {
@@ -49,7 +48,6 @@ export function useWebSocket() {
               break;
 
             case 'sync_status_update':
-              // Invalidate sync-related queries to fetch fresh data
               queryClient.invalidateQueries({ queryKey: ['/api/sync/operations'] });
               queryClient.invalidateQueries({ queryKey: ['/api/dashboard/status'] });
               break;
@@ -103,108 +101,101 @@ export function useWebSocket() {
             default:
               console.log('Unknown message type:', message.type);
           }
-        } catch (error) {
-          console.error('Error parsing WebSocket message:', error);
+        } catch (parseError) {
+          console.error('Error parsing WebSocket message:', parseError);
           console.error('Raw message data:', event.data);
-          // Don't crash the connection over a bad message
+          setError('Failed to parse WebSocket message');
         }
       };
 
       ws.onclose = (event) => {
-        try {
-          console.log('WebSocket disconnected:', event.code, event.reason);
-          setIsConnected(false);
-          setSocket(null);
+        console.log('WebSocket disconnected:', event.code, event.reason);
+        setConnected(false);
+        setLastMessage(null); // Clear last message on disconnect
 
-          // Only attempt to reconnect for abnormal closures (not intentional disconnects)
-          if (event.code !== 1000 && event.code !== 1001 && reconnectAttempts < 5) {
-            const delay = Math.min(1000 * Math.pow(2, reconnectAttempts), 30000);
-            console.log(`Attempting to reconnect in ${delay}ms... (attempt ${reconnectAttempts + 1}/5)`);
+        if (reconnectAttempts.current < maxReconnectAttempts) {
+          const delay = Math.min(1000 * Math.pow(2, reconnectAttempts.current), 30000);
+          console.log(`Attempting to reconnect in ${delay}ms... (attempt ${reconnectAttempts.current + 1}/${maxReconnectAttempts})`);
 
-            setTimeout(() => {
-              setReconnectAttempts(prev => prev + 1);
-              connect();
-            }, delay);
-          } else if (reconnectAttempts >= 5) {
-            console.error('Max reconnection attempts reached');
-            toast({
-              title: "Connection Lost",
-              description: "Unable to maintain real-time connection. Please refresh the page.",
-              variant: "destructive",
+          reconnectTimeoutRef.current = setTimeout(() => {
+            reconnectAttempts.current++;
+            connect().catch(error => {
+              console.error('Reconnection failed:', error);
+              setError('Reconnection failed');
             });
-          }
-        } catch (error) {
-          console.error('Error in WebSocket onclose handler:', error);
+          }, delay);
+        } else {
+          console.error('Max reconnection attempts reached');
+          setError('Failed to connect after multiple attempts');
+          toast({
+            title: "Connection Lost",
+            description: "Unable to maintain real-time connection. Please refresh the page.",
+            variant: "destructive",
+          });
         }
       };
 
       ws.onerror = (error) => {
-        try {
-          console.error('WebSocket error:', error);
-          setIsConnected(false);
-          setSocket(null); // Ensure socket is nullified on error
-        } catch (handlerError) {
-          console.error('Error in WebSocket onerror handler:', handlerError);
-        }
+        console.error('WebSocket error:', error);
+        setError('WebSocket connection error');
+        setConnected(false); // Ensure connected state is false on error
+        // wsRef.current = null; // Let onclose handle closing and potential reconnect
       };
-
-    } catch (error) {
-      console.error('Failed to create WebSocket:', error);
+    } catch (connectionError) {
+      console.error('Error creating WebSocket connection:', connectionError);
+      setError('Failed to create WebSocket connection');
+      setConnected(false);
       // Schedule reconnect if WebSocket creation fails
-      const maxReconnectAttempts = 5; // Define max reconnect attempts
-      if (reconnectAttempts < maxReconnectAttempts) {
-        const delay = Math.min(1000 * Math.pow(2, reconnectAttempts), 30000);
-        console.log(`Attempting to reconnect in ${delay}ms... (attempt ${reconnectAttempts + 1}/${maxReconnectAttempts})`);
+      if (reconnectAttempts.current < maxReconnectAttempts) {
+        const delay = Math.min(1000 * Math.pow(2, reconnectAttempts.current), 30000);
+        console.log(`Attempting to reconnect in ${delay}ms... (attempt ${reconnectAttempts.current + 1}/${maxReconnectAttempts})`);
 
-        setTimeout(() => {
-          setReconnectAttempts(prev => prev + 1);
-          connect();
+        reconnectTimeoutRef.current = setTimeout(() => {
+          reconnectAttempts.current++;
+          connect().catch(error => {
+            console.error('Reconnection failed:', error);
+            setError('Reconnection failed');
+          });
         }, delay);
       } else {
         console.error('Max reconnection attempts reached');
+        setError('Failed to connect after multiple attempts');
         toast({
           title: "Connection Lost",
           description: "Unable to maintain real-time connection. Please refresh the page.",
           variant: "destructive",
         });
       }
-      return;
     }
-  }, [reconnectAttempts, queryClient, toast, socket]); // Added socket to dependencies
-
-  const maxReconnectAttempts = 5; // Define max reconnect attempts
-  let reconnectTimeout: NodeJS.Timeout | undefined;
-
-  const scheduleReconnect = useCallback(() => {
-    if (reconnectAttempts < maxReconnectAttempts) {
-      const delay = Math.min(1000 * Math.pow(2, reconnectAttempts), 30000);
-      console.log(`Attempting to reconnect in ${delay}ms...`);
-      setReconnectAttempts(prev => prev + 1);
-
-      reconnectTimeout = setTimeout(() => {
-        connect();
-      }, delay);
-    } else {
-      console.error('Max reconnection attempts reached');
-      // Toast is already handled in connect if it fails after max attempts
-    }
-  }, [reconnectAttempts, connect]);
+  }, [queryClient, toast]); // Added dependencies for toast and queryClient
 
   const handleUnhandledRejection = useCallback((event: PromiseRejectionEvent) => {
-    console.error('Unhandled promise rejection in WebSocket context:', event.reason);
-    event.preventDefault(); // Prevent the default browser behavior
+    // Check if the rejection is related to our WebSocket logic
+    if (event.reason && typeof event.reason === 'object' && (event.reason as any).message?.includes('WebSocket')) {
+      console.error('Unhandled promise rejection in WebSocket context:', event.reason);
+      // Optionally, you could try to trigger a reconnect or show a specific error
+      // setError('A critical WebSocket error occurred');
+    }
+    // Prevent the default browser behavior (e.g., logging to console twice)
+    // event.preventDefault(); // Only prevent if you are sure it's handled. Might hide other issues.
   }, []);
 
+
   useEffect(() => {
-    connect();
+    connect().catch(error => {
+      console.error('Initial WebSocket connection failed:', error);
+      setError('Initial connection failed');
+    });
+
     window.addEventListener('unhandledrejection', handleUnhandledRejection);
 
     return () => {
-      if (reconnectTimeout) {
-        clearTimeout(reconnectTimeout);
+      if (reconnectTimeoutRef.current) {
+        clearTimeout(reconnectTimeoutRef.current);
       }
-      if (socket && socket.readyState !== WebSocket.CLOSED) {
-        socket.close(1000, 'Component unmounting');
+      // Close the WebSocket connection gracefully
+      if (wsRef.current && wsRef.current.readyState !== WebSocket.CLOSED && wsRef.current.readyState !== WebSocket.CLOSING) {
+        wsRef.current.close(1000, 'Component unmounting');
       }
       window.removeEventListener('unhandledrejection', handleUnhandledRejection);
     };
@@ -212,22 +203,31 @@ export function useWebSocket() {
 
   // Reset reconnection attempts on successful connection
   useEffect(() => {
-    if (isConnected && reconnectAttempts > 0) {
-      setReconnectAttempts(0);
+    if (connected && reconnectAttempts.current > 0) {
+      console.log('Connection re-established, resetting reconnect attempts.');
+      reconnectAttempts.current = 0;
     }
-  }, [isConnected, reconnectAttempts]);
+  }, [connected]);
 
   const sendMessage = useCallback((message: WebSocketMessage) => {
-    if (socket && socket.readyState === WebSocket.OPEN) {
-      socket.send(JSON.stringify(message));
+    if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
+      try {
+        wsRef.current.send(JSON.stringify(message));
+      } catch (sendError) {
+        console.error('Error sending WebSocket message:', sendError);
+        setError('Failed to send message');
+      }
     } else {
-      console.warn('WebSocket not connected, cannot send message:', message);
+      console.warn('WebSocket not connected or not open, cannot send message:', message);
+      // Optionally, queue the message or inform the user
+      setError('WebSocket is not ready to send messages');
     }
-  }, [socket]);
+  }, []);
 
   return {
-    isConnected,
+    connected,
+    lastMessage,
+    error,
     sendMessage,
-    reconnectAttempts
   };
 }

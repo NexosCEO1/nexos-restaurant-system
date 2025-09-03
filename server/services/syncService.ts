@@ -149,7 +149,10 @@ export class SyncService {
     try {
       // Only sync recent changes
       const today = new Date();
-      const salesData = await toastAPI.getSalesData(storeId, today);
+      const salesData = await toastAPI.getSalesData(storeId, today).catch(error => {
+        console.error('Failed to fetch Toast sales data:', error);
+        throw new Error(`Toast API error: ${error.message}`);
+      });
       
       if (salesData.length > 0) {
         syncOperation = await storage.createSyncOperation({
@@ -158,18 +161,31 @@ export class SyncService {
           target: 'rosnet',
           status: 'in_progress',
           totalRecords: salesData.length
+        }).catch(error => {
+          console.error('Failed to create sync operation:', error);
+          throw new Error(`Database error: ${error.message}`);
         });
 
         // Process sales data with validation
-        const validatedData = await validationService.validateSalesData(salesData);
-        const accuracy = await this.processSalesSync(validatedData, storeId);
+        const validatedData = await validationService.validateSalesData(salesData).catch(error => {
+          console.error('Failed to validate sales data:', error);
+          throw new Error(`Validation error: ${error.message}`);
+        });
+        
+        const accuracy = await this.processSalesSync(validatedData, storeId).catch(error => {
+          console.error('Failed to process sales sync:', error);
+          throw new Error(`Sync processing error: ${error.message}`);
+        });
 
         await storage.updateSyncOperationStatus(
           syncOperation.id,
           'completed',
           validatedData.length,
           accuracy
-        );
+        ).catch(error => {
+          console.error('Failed to update sync operation status:', error);
+          // Continue - this is not critical
+        });
 
         console.log(`Incremental sync completed: ${validatedData.length} records with ${accuracy.toFixed(2)}% accuracy`);
       }
@@ -192,7 +208,7 @@ export class SyncService {
         }
       }
       
-      // Don't rethrow - handle gracefully
+      // Don't rethrow - handle gracefully to prevent service interruption
     }
   }
 
