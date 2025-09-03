@@ -281,7 +281,7 @@ export default function VendorManagement() {
                           <SelectValue placeholder="Select vendor" />
                         </SelectTrigger>
                         <SelectContent>
-                          {schedulesData?.schedules?.map((schedule: VendorSchedule) => (
+                          {(schedulesData as any)?.schedules?.map((schedule: VendorSchedule) => (
                             <SelectItem key={schedule.vendorName} value={schedule.vendorName}>
                               {schedule.vendorName}
                             </SelectItem>
@@ -383,7 +383,7 @@ export default function VendorManagement() {
                   Loading vendor schedules...
                 </div>
               ) : (
-                schedulesData?.schedules?.map((schedule: VendorSchedule) => (
+                (schedulesData as any)?.schedules?.map((schedule: VendorSchedule) => (
                   <Card key={schedule.vendorName} className="hover:shadow-lg transition-shadow" data-testid={`card-vendor-${schedule.vendorName}`}>
                     <CardHeader className="pb-4">
                       <CardTitle className="text-lg flex items-center justify-between">
@@ -469,7 +469,7 @@ export default function VendorManagement() {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {ordersData?.orders?.map((order: VendorOrder) => (
+                      {(ordersData as any)?.orders?.map((order: VendorOrder) => (
                         <TableRow key={order.id} data-testid={`row-order-${order.orderNumber}`}>
                           <TableCell className="font-mono text-sm">
                             {order.orderNumber}
@@ -494,7 +494,7 @@ export default function VendorManagement() {
                             }
                           </TableCell>
                           <TableCell>
-                            <Badge variant={order.aiGenerated ? "default" : "secondary"}>
+                            <Badge variant={order.intelligentGenerated ? "default" : "secondary"}>
                               {order.intelligentGenerated ? 'Intelligent' : 'Manual'}
                             </Badge>
                           </TableCell>
@@ -527,7 +527,7 @@ export default function VendorManagement() {
                       <div className="flex items-center space-x-2">
                         <Package className="h-8 w-8 text-blue-500" />
                         <div>
-                          <p className="text-2xl font-bold">{analyticsData?.analytics?.totalOrders || 0}</p>
+                          <p className="text-2xl font-bold">{(analyticsData as any)?.analytics?.totalOrders || 0}</p>
                           <p className="text-sm text-gray-500">Total Orders (30d)</p>
                         </div>
                       </div>
@@ -540,7 +540,7 @@ export default function VendorManagement() {
                         <DollarSign className="h-8 w-8 text-green-500" />
                         <div>
                           <p className="text-2xl font-bold">
-                            ${(analyticsData?.analytics?.totalValue || 0).toFixed(0)}
+                            ${((analyticsData as any)?.analytics?.totalValue || 0).toFixed(0)}
                           </p>
                           <p className="text-sm text-gray-500">Total Value</p>
                         </div>
@@ -553,7 +553,7 @@ export default function VendorManagement() {
                       <div className="flex items-center space-x-2">
                         <TrendingUp className="h-8 w-8 text-purple-500" />
                         <div>
-                          <p className="text-2xl font-bold">{analyticsData?.analytics?.costSavings || 0}%</p>
+                          <p className="text-2xl font-bold">{(analyticsData as any)?.analytics?.costSavings || 0}%</p>
                           <p className="text-sm text-gray-500">Cost Savings</p>
                         </div>
                       </div>
@@ -566,7 +566,7 @@ export default function VendorManagement() {
                         <Clock className="h-8 w-8 text-orange-500" />
                         <div>
                           <p className="text-2xl font-bold">
-                            {(analyticsData?.analytics?.managerTimeSaved || 0).toFixed(1)}h
+                            {((analyticsData as any)?.analytics?.managerTimeSaved || 0).toFixed(1)}h
                           </p>
                           <p className="text-sm text-gray-500">Time Saved</p>
                         </div>
@@ -591,7 +591,7 @@ export default function VendorManagement() {
                         </TableRow>
                       </TableHeader>
                       <TableBody>
-                        {analyticsData?.analytics?.vendorBreakdown?.map((vendor: any, index: number) => (
+                        {(analyticsData as any)?.analytics?.vendorBreakdown?.map((vendor: any, index: number) => (
                           <TableRow key={vendor.vendorId} data-testid={`row-vendor-perf-${index}`}>
                             <TableCell className="font-medium">{vendor.vendorId}</TableCell>
                             <TableCell>{vendor.orderCount}</TableCell>
