@@ -38,7 +38,7 @@ const pricingTiers: PricingTier[] = [
     idealFor: ["Small restaurant groups", "Regional chains", "Family-owned businesses"],
     features: [
       "Complete Toast/Rosnet integration",
-      "AI-powered prep list automation",
+      "Intelligent prep list automation",
       "Basic vendor ordering (3 vendors)",
       "Food cost variance tracking",
       "24/7 phone support",
@@ -103,7 +103,7 @@ const pricingTiers: PricingTier[] = [
     features: [
       "Everything in Professional",
       "Unlimited vendor integrations",
-      "AI labor scheduling optimization",
+      "Intelligent labor scheduling optimization",
       "Multi-location dashboards",
       "Advanced waste reduction analytics",
       "Custom API integrations",
@@ -164,7 +164,7 @@ const pricingTiers: PricingTier[] = [
       "No setup fees",
       "Custom enterprise deployment",
       "Dedicated cloud infrastructure",
-      "Advanced AI model customization",
+      "Advanced intelligent model customization",
       "Real-time predictive analytics",
       "C-suite executive dashboards",
       "Global 24/7 support",
@@ -372,7 +372,7 @@ export function PricingTiers() {
           </div>
         </div>
         <p className="text-blue-700 mt-3 text-sm">
-          <strong>Note:</strong> All pricing includes our patented AI technology, complete integration support, 
+          <strong>Note:</strong> All pricing includes our patented intelligent technology, complete integration support, 
           and proven ROI guarantee. Enterprise customers receive dedicated infrastructure and custom SLA agreements.
         </p>
       </div>

@@ -125,7 +125,7 @@ export function FeaturesShowcase() {
       benefits: [
         "Automatic prep list generation at 5:00 AM EST",
         "Station-based organization for kitchen efficiency",
-        "AI-powered demand forecasting and seasonal adjustments",
+        "Intelligent demand forecasting and seasonal adjustments",
         "Eliminates manual 'Prep On Hand Entry' in Rosnet",
         "Real-time inventory tracking and waste optimization"
       ],
@@ -159,7 +159,7 @@ export function FeaturesShowcase() {
       icon: <BarChart3 className="w-6 h-6" />,
       title: "Real-Time Analytics & Insights",
       subtitle: "Advanced Business Intelligence",
-      description: "Comprehensive analytics dashboard providing real-time insights into food costs, labor efficiency, sales trends, and operational performance. Our AI-powered analytics help identify cost-saving opportunities and optimize restaurant operations.",
+      description: "Comprehensive analytics dashboard providing real-time insights into food costs, labor efficiency, sales trends, and operational performance. Our intelligent analytics help identify cost-saving opportunities and optimize restaurant operations.",
       benefits: [
         "Real-time food cost analysis and variance tracking",
         "Labor efficiency monitoring and optimization",
@@ -176,15 +176,15 @@ export function FeaturesShowcase() {
     },
     "security-ai-safety": {
       icon: <Lock className="w-6 h-6" />,
-      title: "Security & AI Safety",
+      title: "Security & System Safety",
       subtitle: "125% Safe with Zero Risk Guarantee",
-      description: "NEXOS employs military-grade security with AI systems that are completely controlled and limited. Our AI will NEVER exceed its programmed functions, corrupt your systems, or take autonomous actions. We guarantee that NEXOS operates in a completely sandboxed environment with read-only access to your data. The AI cannot and will not make any unauthorized changes to your POS, modify transactions, access customer data, or perform any actions beyond its specifically programmed tasks. Every single operation is pre-defined, monitored in real-time, and can be instantly reversed. Your restaurant operations remain 100% under your control at all times.",
+      description: "NEXOS employs military-grade security with intelligent systems that are completely controlled and limited. Our automation will NEVER exceed its programmed functions, corrupt your systems, or take autonomous actions. We guarantee that NEXOS operates in a completely sandboxed environment with read-only access to your data. The system cannot and will not make any unauthorized changes to your POS, modify transactions, access customer data, or perform any actions beyond its specifically programmed tasks. Every single operation is pre-defined, monitored in real-time, and can be instantly reversed. Your restaurant operations remain 100% under your control at all times.",
       benefits: [
-        "🔒 AI is 100% controlled and cannot exceed programmed functions",
+        "🔒 System is 100% controlled and cannot exceed programmed functions",
         "🚫 Zero autonomous decision-making outside designated parameters", 
-        "🏛️ Complete system isolation - AI cannot access unauthorized areas",
+        "🏛️ Complete system isolation - automation cannot access unauthorized areas",
         "👁️ Read-only access to POS data with no ability to modify transactions",
-        "📋 All AI actions are logged, monitored, and instantly reversible",
+        "📋 All system actions are logged, monitored, and instantly reversible",
         "🛡️ Military-grade AES-256 encryption and enterprise security protocols",
         "✅ SOC 2 Type II compliance with regular third-party security audits",
         "🔍 24/7 security monitoring and automated threat detection",
@@ -196,7 +196,7 @@ export function FeaturesShowcase() {
       metrics: {
         "Security Compliance": "SOC 2 Type II Certified",
         "Data Encryption": "AES-256 Military Grade",
-        "AI Safety Rating": "125% Safe & Controlled",
+        "System Safety Rating": "125% Safe & Controlled",
         "System Isolation": "100% Sandboxed Operations"
       }
     },
@@ -225,11 +225,11 @@ export function FeaturesShowcase() {
     <div className="w-full max-w-7xl mx-auto p-6">
       <div className="text-center mb-8">
         <h1 className="text-4xl font-bold text-foreground mb-4">
-          NEXOS: Universal AI-Powered Restaurant Operating System
+          NEXOS: Universal Next-Generation Restaurant Operating System
         </h1>
         <p className="text-xl text-muted-foreground max-w-4xl mx-auto">
           The world's first universal restaurant technology bridge that automatically connects ANY POS system 
-          to ANY operational software while providing revolutionary AI-powered automation capabilities.
+          to ANY operational software while providing revolutionary intelligent automation capabilities.
         </p>
         <div className="flex flex-wrap justify-center gap-3 mt-6">
           <Badge variant="secondary" className="px-4 py-2">
