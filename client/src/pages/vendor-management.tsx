@@ -218,7 +218,7 @@ export default function VendorManagement() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900" data-testid="page-vendor-management">
+    <div className="min-h-screen nexos-tech-pattern" data-testid="page-vendor-management">
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="mb-8">

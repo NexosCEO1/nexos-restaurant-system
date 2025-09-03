@@ -20,7 +20,7 @@ export default function Pricing() {
   const roiCalc = calculateROI(locationCount, 15247, selectedTier);
 
   return (
-    <div className="min-h-screen bg-background" data-testid="page-pricing">
+    <div className="min-h-screen nexos-tech-pattern" data-testid="page-pricing">
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="text-center space-y-6 mb-12">
@@ -34,19 +34,19 @@ export default function Pricing() {
           
           {/* Quick Stats */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-            <div className="bg-card p-4 rounded-lg shadow-sm border-2 border-green-500/20">
+            <div className="professional-glass p-4 rounded-lg border-2 border-green-500/20">
               <div className="text-2xl font-bold text-green-600 dark:text-green-400">127%</div>
               <div className="text-sm text-green-700 dark:text-green-300 font-medium">Better than manual</div>
             </div>
-            <div className="bg-card p-4 rounded-lg shadow-sm">
+            <div className="professional-glass p-4 rounded-lg">
               <div className="text-2xl font-bold text-chart-2">23.1%</div>
               <div className="text-sm text-muted-foreground">Waste reduction</div>
             </div>
-            <div className="bg-card p-4 rounded-lg shadow-sm">
+            <div className="professional-glass p-4 rounded-lg">
               <div className="text-2xl font-bold text-chart-5">$15,247</div>
               <div className="text-sm text-muted-foreground">Avg monthly savings</div>
             </div>
-            <div className="bg-card p-4 rounded-lg shadow-sm">
+            <div className="professional-glass p-4 rounded-lg">
               <div className="text-2xl font-bold text-primary">ROI</div>
               <div className="text-sm text-muted-foreground">Guaranteed</div>
             </div>

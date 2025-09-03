@@ -4,23 +4,23 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(210, 20%, 97%);
-  --foreground: hsl(222, 20%, 11%);
-  --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(222, 20%, 11%);
+  --background: hsl(210, 20%, 98%);
+  --foreground: hsl(222, 25%, 15%);
+  --card: hsla(0, 0%, 100%, 0.95);
+  --card-foreground: hsl(222, 25%, 15%);
   --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(222, 20%, 11%);
+  --popover-foreground: hsl(222, 25%, 15%);
   --primary: hsl(221, 83%, 53%);
   --primary-foreground: hsl(0, 0%, 98%);
-  --secondary: hsl(210, 40%, 95%);
-  --secondary-foreground: hsl(222, 20%, 25%);
-  --muted: hsl(210, 40%, 96%);
-  --muted-foreground: hsl(215, 16%, 47%);
-  --accent: hsl(210, 40%, 92%);
-  --accent-foreground: hsl(222, 20%, 25%);
+  --secondary: hsl(210, 45%, 94%);
+  --secondary-foreground: hsl(222, 25%, 25%);
+  --muted: hsla(210, 45%, 96%, 0.8);
+  --muted-foreground: hsl(215, 20%, 45%);
+  --accent: hsl(210, 45%, 92%);
+  --accent-foreground: hsl(222, 25%, 25%);
   --destructive: hsl(0, 84%, 60%);
   --destructive-foreground: hsl(0, 0%, 98%);
-  --border: hsl(214, 32%, 91%);
+  --border: hsl(214, 32%, 88%);
   --input: hsl(214, 32%, 91%);
   --ring: hsl(221, 83%, 53%);
   --chart-1: hsl(221, 83%, 53%);
@@ -28,13 +28,13 @@
   --chart-3: hsl(262, 83%, 58%);
   --chart-4: hsl(287, 100%, 84%);
   --chart-5: hsl(173, 80%, 40%);
-  --sidebar: hsl(210, 20%, 98%);
-  --sidebar-foreground: hsl(222, 20%, 11%);
+  --sidebar: hsla(210, 25%, 97%, 0.95);
+  --sidebar-foreground: hsl(222, 25%, 15%);
   --sidebar-primary: hsl(221, 83%, 53%);
   --sidebar-primary-foreground: hsl(0, 0%, 98%);
-  --sidebar-accent: hsl(210, 40%, 92%);
-  --sidebar-accent-foreground: hsl(222, 20%, 25%);
-  --sidebar-border: hsl(214, 32%, 91%);
+  --sidebar-accent: hsl(210, 45%, 90%);
+  --sidebar-accent-foreground: hsl(222, 25%, 25%);
+  --sidebar-border: hsl(214, 32%, 86%);
   --sidebar-ring: hsl(221, 83%, 53%);
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-serif: Georgia, serif;
@@ -54,19 +54,19 @@
 
 .dark {
   --background: hsl(222, 47%, 11%);
-  --foreground: hsl(215, 20%, 95%);
-  --card: hsl(222, 47%, 15%);
-  --card-foreground: hsl(215, 20%, 95%);
+  --foreground: hsl(215, 25%, 92%);
+  --card: hsla(222, 47%, 15%, 0.95);
+  --card-foreground: hsl(215, 25%, 92%);
   --popover: hsl(222, 47%, 15%);
-  --popover-foreground: hsl(215, 20%, 95%);
+  --popover-foreground: hsl(215, 25%, 92%);
   --primary: hsl(192, 95%, 68%);
   --primary-foreground: hsl(222, 47%, 11%);
   --secondary: hsl(222, 47%, 21%);
-  --secondary-foreground: hsl(215, 20%, 85%);
-  --muted: hsl(222, 47%, 18%);
-  --muted-foreground: hsl(215, 16%, 65%);
+  --secondary-foreground: hsl(215, 25%, 85%);
+  --muted: hsla(222, 47%, 18%, 0.8);
+  --muted-foreground: hsl(215, 20%, 65%);
   --accent: hsl(262, 83%, 58%);
-  --accent-foreground: hsl(215, 20%, 95%);
+  --accent-foreground: hsl(215, 25%, 92%);
   --destructive: hsl(0, 84%, 68%);
   --destructive-foreground: hsl(0, 0%, 98%);
   --border: hsl(222, 47%, 24%);
@@ -77,12 +77,12 @@
   --chart-3: hsl(262, 83%, 58%);
   --chart-4: hsl(287, 100%, 84%);
   --chart-5: hsl(43, 74%, 66%);
-  --sidebar: hsl(222, 47%, 13%);
-  --sidebar-foreground: hsl(215, 20%, 90%);
+  --sidebar: hsla(222, 47%, 13%, 0.95);
+  --sidebar-foreground: hsl(215, 25%, 90%);
   --sidebar-primary: hsl(192, 95%, 68%);
   --sidebar-primary-foreground: hsl(222, 47%, 11%);
   --sidebar-accent: hsl(222, 47%, 21%);
-  --sidebar-accent-foreground: hsl(215, 20%, 85%);
+  --sidebar-accent-foreground: hsl(215, 25%, 85%);
   --sidebar-border: hsl(222, 47%, 20%);
   --sidebar-ring: hsl(192, 95%, 68%);
 }
@@ -93,8 +93,25 @@
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-sans antialiased text-foreground;
     font-family: var(--font-sans);
+    background: 
+      radial-gradient(circle at 20% 80%, hsla(221, 83%, 53%, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, hsla(192, 95%, 68%, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, hsla(262, 83%, 58%, 0.06) 0%, transparent 50%),
+      linear-gradient(135deg, hsl(210, 25%, 98%) 0%, hsl(210, 25%, 95%) 100%);
+    background-attachment: fixed;
+    background-size: 120% 120%, 120% 120%, 100% 100%, 100% 100%;
+  }
+  
+  .dark body {
+    background: 
+      radial-gradient(circle at 20% 80%, hsla(192, 95%, 68%, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, hsla(262, 83%, 58%, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, hsla(221, 83%, 53%, 0.06) 0%, transparent 50%),
+      linear-gradient(135deg, hsl(222, 47%, 11%) 0%, hsl(222, 47%, 9%) 100%);
+    background-attachment: fixed;
+    background-size: 120% 120%, 120% 120%, 100% 100%, 100% 100%;
   }
 }
 
@@ -120,6 +137,43 @@
     background: linear-gradient(white, white) padding-box,
                linear-gradient(135deg, var(--primary), hsl(224, 71%, 50%)) border-box;
     border: 2px solid transparent;
+  }
+
+  .nexos-tech-pattern {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .nexos-tech-pattern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      linear-gradient(90deg, transparent 24%, hsla(221, 83%, 53%, 0.05) 25%, hsla(221, 83%, 53%, 0.05) 26%, transparent 27%, transparent 74%, hsla(221, 83%, 53%, 0.05) 75%, hsla(221, 83%, 53%, 0.05) 76%, transparent 77%),
+      linear-gradient(0deg, transparent 24%, hsla(192, 95%, 68%, 0.03) 25%, hsla(192, 95%, 68%, 0.03) 26%, transparent 27%, transparent 74%, hsla(192, 95%, 68%, 0.03) 75%, hsla(192, 95%, 68%, 0.03) 76%, transparent 77%);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .professional-glass {
+    backdrop-filter: blur(20px);
+    background: hsla(0, 0%, 100%, 0.85);
+    border: 1px solid hsla(214, 32%, 91%, 0.8);
+    box-shadow: 
+      0 4px 6px -1px hsla(221, 83%, 53%, 0.1),
+      0 2px 4px -2px hsla(221, 83%, 53%, 0.1);
+  }
+
+  .dark .professional-glass {
+    backdrop-filter: blur(20px);
+    background: hsla(222, 47%, 15%, 0.85);
+    border: 1px solid hsla(222, 47%, 24%, 0.8);
+    box-shadow: 
+      0 4px 6px -1px hsla(192, 95%, 68%, 0.1),
+      0 2px 4px -2px hsla(192, 95%, 68%, 0.1);
   }
 }
 
