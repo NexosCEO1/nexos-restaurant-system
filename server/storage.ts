@@ -7,7 +7,11 @@ export interface IStorage {
   // User methods
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
+  getUserByGoogleId(googleId: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  updateUserGoogleId(id: string, googleId: string): Promise<void>;
+  validatePassword(id: string, password: string): Promise<boolean>;
 
   // Store methods
   getStore(id: string): Promise<Store | undefined>;
@@ -202,6 +206,28 @@ export class DatabaseStorage implements IStorage {
     const user: User = { ...insertUser, id };
     const [createdUser] = await db.insert(users).values(user).returning();
     return createdUser;
+  }
+
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.email, email));
+    return user || undefined;
+  }
+
+  async getUserByGoogleId(googleId: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.googleId, googleId));
+    return user || undefined;
+  }
+
+  async updateUserGoogleId(id: string, googleId: string): Promise<void> {
+    await db.update(users).set({ googleId }).where(eq(users.id, id));
+  }
+
+  async validatePassword(id: string, password: string): Promise<boolean> {
+    const user = await this.getUser(id);
+    if (!user) return false;
+    // In a real app, you would hash the password and compare
+    // For now, we're doing a simple string comparison
+    return user.password === password;
   }
 
   // Store methods

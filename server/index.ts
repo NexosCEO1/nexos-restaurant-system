@@ -7,6 +7,9 @@ import { prepListService } from './services/prepListService';
 import { setupRoutes } from './routes';
 import { errorMonitoringMiddleware } from './middleware/errorMonitoring';
 import { autoFixMiddleware, autoFixErrorHandler } from './middleware/autoCorrection';
+import session from 'express-session';
+import passport from 'passport';
+import { configurePassport } from './auth';
 
 // Global error handlers to prevent crashes
 process.on('unhandledRejection', (reason, promise) => {
@@ -22,6 +25,23 @@ process.on('uncaughtException', (error) => {
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+
+// Configure sessions
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'nexos-secret-key-change-in-production',
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    secure: process.env.NODE_ENV === 'production',
+    httpOnly: true,
+    maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
+  }
+}));
+
+// Configure Passport
+configurePassport();
+app.use(passport.initialize());
+app.use(passport.session());
 
 // Enable automatic error fixing
 app.use(autoFixMiddleware);

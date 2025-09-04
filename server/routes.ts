@@ -24,6 +24,7 @@ import corporationRoutes from "./routes/corporationRoutes";
 import { testRoutes } from "./routes/testRoutes";
 import { debugEmailRoutes } from "./routes/debugEmailRoutes";
 import dashboardRoutes from './routes/dashboardRoutes';
+import { registerAuthRoutes } from "./routes/authRoutes";
 
 const schedulingService = new AISchedulingService(storage);
 const dailyReportService = new DailySalesReportService();
@@ -490,6 +491,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Mount security and encryption routes
   registerSecurityRoutes(app);
+
+  // Mount authentication routes
+  registerAuthRoutes(app);
 
   // Mount NEXOS automated billing routes
   app.use("/api/billing", billingRoutes);

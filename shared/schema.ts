@@ -22,10 +22,17 @@ export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
+  email: text("email"),
+  name: text("name"),
+  googleId: text("google_id").unique(), // Google OAuth ID
+  profilePicture: text("profile_picture"), // URL to profile image
+  authProvider: text("auth_provider").default("local"), // 'local', 'google', 'replit'
   role: text("role").notNull().default("manager"), // 'super_admin', 'corp_admin', 'manager', 'staff'
   storeId: text("store_id"), // Optional - null for corporate users
   corporationId: text("corporation_id"), // Links to corporation
   canAccessAllStores: boolean("can_access_all_stores").default(false), // For corporate admins
+  lastLogin: timestamp("last_login"),
+  createdAt: timestamp("created_at").defaultNow(),
 });
 
 export const stores = pgTable("stores", {
