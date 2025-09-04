@@ -68,51 +68,33 @@ export async function sendContactEmail(formData: ContactFormData): Promise<boole
   };
 
   try {
-    await sgMail.send(msg);
-    console.log(`✅ Contact email sent successfully from ${formData.email}`);
+    console.log('📧 Attempting to send email with SendGrid...');
+    console.log('📧 Message details:', {
+      to: msg.to,
+      from: msg.from,
+      subject: msg.subject,
+      replyTo: msg.replyTo
+    });
     
-    // Send confirmation email to the sender
-    const confirmationMsg = {
-      to: formData.email,
-      from: 'noreply@nexos-system.com',
-      subject: 'Thank you for contacting NEXOS',
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #333;">Thank you for your interest in NEXOS!</h2>
-          <p>Hello ${formData.name},</p>
-          <p>We've received your inquiry and our team will be in touch with you shortly.</p>
-          
-          <div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;">
-            <h3 style="color: #0066cc;">Your Submission Details:</h3>
-            <p><strong>Subject:</strong> ${formData.subject}</p>
-            <p><strong>Company:</strong> ${formData.company}</p>
-            <p><strong>Number of Locations:</strong> ${formData.locations}</p>
-          </div>
-          
-          <p>In the meantime, learn more about how NEXOS can transform your restaurant operations:</p>
-          <ul>
-            <li>127% efficiency improvement vs manual processes</li>
-            <li>23.1% waste reduction with intelligent prep lists</li>
-            <li>96.3% automation accuracy</li>
-            <li>Guaranteed ROI or your money back</li>
-          </ul>
-          
-          <p>Best regards,<br>The NEXOS Team</p>
-          
-          <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
-          <p style="color: #666; font-size: 12px;">
-            This is an automated response. Please do not reply to this email.
-          </p>
-        </div>
-      `
-    };
+    const response = await sgMail.send(msg);
+    console.log(`✅ Contact email sent successfully!`);
+    console.log('✅ SendGrid Response:', response[0].statusCode, response[0].headers);
     
-    await sgMail.send(confirmationMsg);
-    console.log(`✅ Confirmation email sent to ${formData.email}`);
+    // Skip confirmation email for now to simplify debugging
     
     return true;
-  } catch (error) {
-    console.error('Error sending email:', error);
+  } catch (error: any) {
+    console.error('❌ SendGrid Error Details:', {
+      message: error.message,
+      code: error.code,
+      response: error.response?.body
+    });
+    
+    if (error.code === 403) {
+      console.error('⚠️ SendGrid 403 Error - Check that mike@titaninnovationsllc.com is a verified sender in SendGrid');
+      console.error('⚠️ Go to SendGrid Dashboard > Settings > Sender Authentication to verify the email');
+    }
+    
     return false;
   }
 }
