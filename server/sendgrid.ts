@@ -60,7 +60,7 @@ export async function sendContactEmail(formData: ContactFormData): Promise<boole
 
   const msg = {
     to: 'mike@titaninnovationsllc.com',
-    from: 'noreply@nexos-system.com', // This needs to be a verified sender in SendGrid
+    from: 'mike@titaninnovationsllc.com', // Using your verified email as sender
     replyTo: formData.email,
     subject: `NEXOS Contact: ${formData.subject}`,
     text: `New contact from ${formData.name} (${formData.company})\n\nEmail: ${formData.email}\nPhone: ${formData.phone || 'Not provided'}\nLocations: ${formData.locations}\n\nMessage:\n${formData.message}`,
