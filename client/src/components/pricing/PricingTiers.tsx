@@ -342,10 +342,10 @@ export function PricingTiers() {
                 onClick={() => {
                   if (tier.name === "NEXOS Enterprise") {
                     // Open email to sales team for enterprise tier
-                    window.location.href = "mailto:sales@nexos.io?subject=NEXOS Enterprise Inquiry&body=Hello,%0D%0A%0D%0AI'm interested in NEXOS Enterprise for my restaurant organization.%0D%0A%0D%0ACompany:%0D%0ANumber of Locations:%0D%0AContact Number:%0D%0A%0D%0APlease contact me to discuss enterprise pricing and features.";
+                    window.location.href = "mailto:mike@titaninnovationsllc.com?subject=NEXOS Enterprise Inquiry&body=Hello,%0D%0A%0D%0AI'm interested in NEXOS Enterprise for my restaurant organization.%0D%0A%0D%0ACompany:%0D%0ANumber of Locations:%0D%0AContact Number:%0D%0A%0D%0APlease contact me to discuss enterprise pricing and features.";
                   } else {
                     // Navigate to billing/subscription page for other tiers
-                    window.location.href = "/billing";
+                    window.location.href = "mailto:mike@titaninnovationsllc.com?subject=NEXOS%20" + tier.name.replace(/\s+/g, '%20') + "%20Subscription&body=Hello,%0D%0A%0D%0AI'm interested in the NEXOS " + tier.name + " plan for my restaurant.%0D%0A%0D%0ARestaurant Name:%0D%0ANumber of Locations:%0D%0AContact Number:%0D%0A%0D%0APlease contact me to discuss pricing and setup.";
                   }
                 }}
                 data-testid={`button-select-${tier.name.toLowerCase().replace(/\s+/g, '-')}`}

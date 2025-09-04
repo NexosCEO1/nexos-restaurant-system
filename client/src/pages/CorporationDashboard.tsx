@@ -628,7 +628,7 @@ export default function CorporationDashboard() {
                         title: "Bulk Update",
                         description: "Contact enterprise support to update tiers for all locations.",
                       });
-                      window.location.href = "mailto:enterprise@nexos.io?subject=Bulk Tier Update Request";
+                      window.location.href = "mailto:mike@titaninnovationsllc.com?subject=Bulk Tier Update Request";
                     }}
                   >
                     <Package className="h-4 w-4 mr-2" />

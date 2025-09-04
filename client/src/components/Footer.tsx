@@ -36,16 +36,16 @@ export default function Footer() {
             <h4 className="text-lg font-semibold text-white mb-4">Support</h4>
             <ul className="space-y-2 text-sm">
               <li><Link href="/pricing" className="hover:text-cyan-400 transition-colors">Pricing</Link></li>
-              <li><a href="mailto:support@nexos.io" className="hover:text-cyan-400 transition-colors">Contact Support</a></li>
+              <li><a href="mailto:mike@titaninnovationsllc.com?subject=Support%20Request" className="hover:text-cyan-400 transition-colors">Contact Support</a></li>
               <li><a href="tel:1-800-NEXOS-PRO" className="hover:text-cyan-400 transition-colors">1-800-NEXOS-PRO</a></li>
-              <li><a href="mailto:sales@nexos.io" className="hover:text-cyan-400 transition-colors">Sales Team</a></li>
+              <li><a href="mailto:mike@titaninnovationsllc.com?subject=Sales%20Inquiry" className="hover:text-cyan-400 transition-colors">Sales Team</a></li>
             </ul>
             
             <h4 className="text-lg font-semibold text-white mb-4 mt-6">Legal</h4>
             <ul className="space-y-2 text-sm">
               <li><Link href="/privacy-policy" className="hover:text-cyan-400 transition-colors">Privacy Policy</Link></li>
               <li><Link href="/terms-of-service" className="hover:text-cyan-400 transition-colors">Terms of Service</Link></li>
-              <li><a href="mailto:legal@nexos.io" className="hover:text-cyan-400 transition-colors">Legal Inquiries</a></li>
+              <li><a href="mailto:mike@titaninnovationsllc.com?subject=Legal%20Inquiry" className="hover:text-cyan-400 transition-colors">Legal Inquiries</a></li>
             </ul>
           </div>
         </div>
