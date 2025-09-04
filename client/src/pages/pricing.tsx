@@ -212,7 +212,13 @@ export default function Pricing() {
                 <div>✓ Priority feature development</div>
                 <div>✓ 24/7 dedicated support team</div>
               </div>
-              <Button size="lg" className="bg-primary hover:bg-primary/90">
+              <Button 
+                size="lg" 
+                className="bg-primary hover:bg-primary/90"
+                onClick={() => {
+                  window.location.href = "mailto:sales@nexos.io?subject=NEXOS Enterprise Inquiry&body=Hello,%0D%0A%0D%0AI'm interested in NEXOS Enterprise solutions for my restaurant organization.%0D%0A%0D%0ACompany:%0D%0ANumber of Locations:%0D%0AContact Number:%0D%0A%0D%0APlease contact me to discuss enterprise pricing and features.";
+                }}
+              >
                 Contact Enterprise Sales
               </Button>
             </CardContent>

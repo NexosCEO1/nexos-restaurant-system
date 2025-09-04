@@ -553,7 +553,18 @@ export default function CorporationDashboard() {
                           {invoice.status}
                         </Badge>
                       </div>
-                      <Button size="sm" variant="outline">
+                      <Button 
+                        size="sm" 
+                        variant="outline"
+                        onClick={() => {
+                          toast({
+                            title: "Downloading Invoice",
+                            description: `Invoice ${invoice.invoiceNumber} will be downloaded.`,
+                          });
+                          // In a real app, this would download the PDF
+                          window.open(`/api/invoices/${invoice.id}/download`, '_blank');
+                        }}
+                      >
                         <FileText className="h-4 w-4 mr-2" />
                         Download
                       </Button>
@@ -588,7 +599,18 @@ export default function CorporationDashboard() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Payment Method</span>
-                    <Button size="sm" variant="outline">
+                    <Button 
+                      size="sm" 
+                      variant="outline"
+                      onClick={() => {
+                        toast({
+                          title: "Update Payment Method",
+                          description: "Redirecting to payment settings...",
+                        });
+                        // Navigate to billing page
+                        window.location.href = "/billing";
+                      }}
+                    >
                       Update Payment
                     </Button>
                   </div>
@@ -598,15 +620,47 @@ export default function CorporationDashboard() {
               <div>
                 <h3 className="font-medium mb-3">Bulk Operations</h3>
                 <div className="space-y-2">
-                  <Button variant="outline" className="w-full justify-start">
+                  <Button 
+                    variant="outline" 
+                    className="w-full justify-start"
+                    onClick={() => {
+                      toast({
+                        title: "Bulk Update",
+                        description: "Contact enterprise support to update tiers for all locations.",
+                      });
+                      window.location.href = "mailto:enterprise@nexos.io?subject=Bulk Tier Update Request";
+                    }}
+                  >
                     <Package className="h-4 w-4 mr-2" />
                     Update All Location Tiers
                   </Button>
-                  <Button variant="outline" className="w-full justify-start">
+                  <Button 
+                    variant="outline" 
+                    className="w-full justify-start"
+                    onClick={() => {
+                      toast({
+                        title: "Bulk Download",
+                        description: "Preparing ZIP file with all invoices...",
+                      });
+                      // In a real app, this would download all invoices as a ZIP
+                      window.open(`/api/corporation/${corpData.corporation.id}/invoices/download-all`, '_blank');
+                    }}
+                  >
                     <Receipt className="h-4 w-4 mr-2" />
                     Download All Invoices
                   </Button>
-                  <Button variant="outline" className="w-full justify-start">
+                  <Button 
+                    variant="outline" 
+                    className="w-full justify-start"
+                    onClick={() => {
+                      toast({
+                        title: "Automation Settings",
+                        description: "Opening automation configuration...",
+                      });
+                      // Navigate to settings page
+                      window.location.href = "/settings";
+                    }}
+                  >
                     <Settings className="h-4 w-4 mr-2" />
                     Configure Automation Rules
                   </Button>
