@@ -339,6 +339,15 @@ export function PricingTiers() {
                     ? "bg-gray-800 hover:bg-gray-900"
                     : `${tier.color.accent.replace('text-', 'bg-').replace('-600', '-600')} hover:${tier.color.accent.replace('text-', 'bg-').replace('-600', '-700')}`
                 }`}
+                onClick={() => {
+                  if (tier.name === "NEXOS Enterprise") {
+                    // Open email to sales team for enterprise tier
+                    window.location.href = "mailto:sales@nexos.io?subject=NEXOS Enterprise Inquiry&body=Hello,%0D%0A%0D%0AI'm interested in NEXOS Enterprise for my restaurant organization.%0D%0A%0D%0ACompany:%0D%0ANumber of Locations:%0D%0AContact Number:%0D%0A%0D%0APlease contact me to discuss enterprise pricing and features.";
+                  } else {
+                    // Navigate to billing/subscription page for other tiers
+                    window.location.href = "/billing";
+                  }
+                }}
                 data-testid={`button-select-${tier.name.toLowerCase().replace(/\s+/g, '-')}`}
               >
                 {tier.name === "NEXOS Enterprise" ? "Contact Sales" : "Get Started"}
