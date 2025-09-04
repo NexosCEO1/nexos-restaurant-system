@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Check, Star, Crown, Building2, Users, TrendingUp } from "lucide-react";
+import ContactForm from "@/components/ContactForm";
 
 interface PricingTier {
   name: string;
@@ -183,6 +185,8 @@ const pricingTiers: PricingTier[] = [
 ];
 
 export function PricingTiers() {
+  const [showContactForm, setShowContactForm] = useState(false);
+  const [contactSubject, setContactSubject] = useState("");
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
@@ -342,10 +346,12 @@ export function PricingTiers() {
                 onClick={() => {
                   if (tier.name === "NEXOS Enterprise") {
                     // Open email to sales team for enterprise tier
-                    window.location.href = "mailto:mike@titaninnovationsllc.com?subject=NEXOS Enterprise Inquiry&body=Hello,%0D%0A%0D%0AI'm interested in NEXOS Enterprise for my restaurant organization.%0D%0A%0D%0ACompany:%0D%0ANumber of Locations:%0D%0AContact Number:%0D%0A%0D%0APlease contact me to discuss enterprise pricing and features.";
+                    setContactSubject("NEXOS Enterprise Inquiry");
+                    setShowContactForm(true);
                   } else {
                     // Navigate to billing/subscription page for other tiers
-                    window.location.href = "mailto:mike@titaninnovationsllc.com?subject=NEXOS%20" + tier.name.replace(/\s+/g, '%20') + "%20Subscription&body=Hello,%0D%0A%0D%0AI'm interested in the NEXOS " + tier.name + " plan for my restaurant.%0D%0A%0D%0ARestaurant Name:%0D%0ANumber of Locations:%0D%0AContact Number:%0D%0A%0D%0APlease contact me to discuss pricing and setup.";
+                    setContactSubject(`NEXOS ${tier.name} Subscription`);
+                    setShowContactForm(true);
                   }
                 }}
                 data-testid={`button-select-${tier.name.toLowerCase().replace(/\s+/g, '-')}`}
@@ -385,6 +391,13 @@ export function PricingTiers() {
           and proven ROI guarantee. Enterprise customers receive dedicated infrastructure and custom SLA agreements.
         </p>
       </div>
+      
+      <ContactForm 
+        open={showContactForm} 
+        onClose={() => setShowContactForm(false)}
+        source="Pricing Tiers Page"
+        defaultSubject={contactSubject}
+      />
     </div>
   );
 }

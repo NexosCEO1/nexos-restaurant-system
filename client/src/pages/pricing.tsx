@@ -9,11 +9,13 @@ import { Calculator, TrendingUp, DollarSign, Building2, CheckCircle } from "luci
 import { calculateROI, calculateMonthlyPrice, formatCurrency, formatPercentage, pricingTiers } from "@/utils/pricing";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import Footer from "@/components/Footer";
+import ContactForm from "@/components/ContactForm";
 
 export default function Pricing() {
   const [locationCount, setLocationCount] = useState<number>(50);
   const [selectedTierName, setSelectedTierName] = useState<string>("NEXOS Professional");
   const [showCalculator, setShowCalculator] = useState(false);
+  const [showContactForm, setShowContactForm] = useState(false);
 
   const selectedTier = pricingTiers.find(tier => tier.name === selectedTierName) || pricingTiers[1];
   const pricingCalc = calculateMonthlyPrice(locationCount, selectedTier);
@@ -216,7 +218,7 @@ export default function Pricing() {
                 size="lg" 
                 className="bg-primary hover:bg-primary/90"
                 onClick={() => {
-                  window.location.href = "mailto:mike@titaninnovationsllc.com?subject=NEXOS Enterprise Inquiry&body=Hello,%0D%0A%0D%0AI'm interested in NEXOS Enterprise solutions for my restaurant organization.%0D%0A%0D%0ACompany:%0D%0ANumber of Locations:%0D%0AContact Number:%0D%0A%0D%0APlease contact me to discuss enterprise pricing and features.";
+                  setShowContactForm(true);
                 }}
               >
                 Contact Enterprise Sales
@@ -227,6 +229,12 @@ export default function Pricing() {
       </div>
       
       <Footer />
+      <ContactForm 
+        open={showContactForm} 
+        onClose={() => setShowContactForm(false)}
+        source="Pricing Page - Enterprise Inquiry"
+        defaultSubject="NEXOS Enterprise Inquiry"
+      />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
+import ContactForm from "@/components/ContactForm";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -73,6 +74,8 @@ export default function CorporationDashboard() {
   const [searchTerm, setSearchTerm] = useState("");
   const [filterBrand, setFilterBrand] = useState("all");
   const [showAddLocation, setShowAddLocation] = useState(false);
+  const [showContactForm, setShowContactForm] = useState(false);
+  const [contactSubject, setContactSubject] = useState("");
   
   const form = useForm<AddLocationFormData>({
     resolver: zodResolver(addLocationSchema),
@@ -628,7 +631,8 @@ export default function CorporationDashboard() {
                         title: "Bulk Update",
                         description: "Contact enterprise support to update tiers for all locations.",
                       });
-                      window.location.href = "mailto:mike@titaninnovationsllc.com?subject=Bulk Tier Update Request";
+                      setContactSubject("Bulk Tier Update Request");
+                      setShowContactForm(true);
                     }}
                   >
                     <Package className="h-4 w-4 mr-2" />
@@ -670,6 +674,13 @@ export default function CorporationDashboard() {
           </Card>
         </TabsContent>
       </Tabs>
+      
+      <ContactForm 
+        open={showContactForm} 
+        onClose={() => setShowContactForm(false)}
+        source="Corporation Dashboard"
+        defaultSubject={contactSubject}
+      />
     </div>
   );
 }

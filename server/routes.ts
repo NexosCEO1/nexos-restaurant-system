@@ -25,6 +25,7 @@ import { testRoutes } from "./routes/testRoutes";
 import { debugEmailRoutes } from "./routes/debugEmailRoutes";
 import dashboardRoutes from './routes/dashboardRoutes';
 import { registerAuthRoutes } from "./routes/authRoutes";
+import { sendContactEmail } from "./sendgrid";
 
 const schedulingService = new AISchedulingService(storage);
 const dailyReportService = new DailySalesReportService();
@@ -505,6 +506,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Dashboard routes
   app.use('/api/dashboard', dashboardRoutes);
+
+  // Contact form endpoint
+  app.post('/api/contact', async (req, res) => {
+    try {
+      const { name, email, phone, company, locations, subject, message, source } = req.body;
+      
+      // Validate required fields
+      if (!name || !email || !company || !subject || !message) {
+        return res.status(400).json({ error: 'Missing required fields' });
+      }
+      
+      const success = await sendContactEmail({
+        name,
+        email,
+        phone,
+        company,
+        locations: parseInt(locations) || 1,
+        subject,
+        message,
+        source
+      });
+      
+      if (success) {
+        res.json({ success: true, message: 'Your message has been sent successfully!' });
+      } else {
+        res.status(500).json({ error: 'Failed to send message. Please try again later.' });
+      }
+    } catch (error) {
+      console.error('Contact form error:', error);
+      res.status(500).json({ error: 'An error occurred while sending your message.' });
+    }
+  });
 
   // Sync operations endpoint
   app.get('/api/sync/operations', (req, res) => {

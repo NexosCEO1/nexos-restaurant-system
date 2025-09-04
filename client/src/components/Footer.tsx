@@ -1,7 +1,18 @@
+import { useState } from "react";
 import { Link } from "wouter";
+import ContactForm from "@/components/ContactForm";
 
 export default function Footer() {
+  const [showContactForm, setShowContactForm] = useState(false);
+  const [contactSubject, setContactSubject] = useState("");
+
+  const handleContactClick = (subject: string) => {
+    setContactSubject(subject);
+    setShowContactForm(true);
+  };
+
   return (
+    <>
     <footer className="bg-slate-900 text-slate-300 py-8 mt-auto">
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
@@ -36,16 +47,16 @@ export default function Footer() {
             <h4 className="text-lg font-semibold text-white mb-4">Support</h4>
             <ul className="space-y-2 text-sm">
               <li><Link href="/pricing" className="hover:text-cyan-400 transition-colors">Pricing</Link></li>
-              <li><a href="mailto:mike@titaninnovationsllc.com?subject=Support%20Request" className="hover:text-cyan-400 transition-colors">Contact Support</a></li>
+              <li><button onClick={() => handleContactClick("Support Request")} className="hover:text-cyan-400 transition-colors text-left">Contact Support</button></li>
               <li><a href="tel:1-800-NEXOS-PRO" className="hover:text-cyan-400 transition-colors">1-800-NEXOS-PRO</a></li>
-              <li><a href="mailto:mike@titaninnovationsllc.com?subject=Sales%20Inquiry" className="hover:text-cyan-400 transition-colors">Sales Team</a></li>
+              <li><button onClick={() => handleContactClick("Sales Inquiry")} className="hover:text-cyan-400 transition-colors text-left">Sales Team</button></li>
             </ul>
             
             <h4 className="text-lg font-semibold text-white mb-4 mt-6">Legal</h4>
             <ul className="space-y-2 text-sm">
               <li><Link href="/privacy-policy" className="hover:text-cyan-400 transition-colors">Privacy Policy</Link></li>
               <li><Link href="/terms-of-service" className="hover:text-cyan-400 transition-colors">Terms of Service</Link></li>
-              <li><a href="mailto:mike@titaninnovationsllc.com?subject=Legal%20Inquiry" className="hover:text-cyan-400 transition-colors">Legal Inquiries</a></li>
+              <li><button onClick={() => handleContactClick("Legal Inquiry")} className="hover:text-cyan-400 transition-colors text-left">Legal Inquiries</button></li>
             </ul>
           </div>
         </div>
@@ -72,5 +83,13 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+    
+    <ContactForm 
+      open={showContactForm} 
+      onClose={() => setShowContactForm(false)}
+      source="Footer"
+      defaultSubject={contactSubject}
+    />
+    </>
   );
 }
