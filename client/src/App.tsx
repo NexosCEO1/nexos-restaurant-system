@@ -14,6 +14,7 @@ import Billing from '@/pages/billing';
 import Subscription from '@/pages/subscription';
 import AuditLogs from '@/pages/audit-logs';
 import Pricing from '@/pages/pricing';
+import Scheduling from '@/pages/scheduling';
 import TermsOfService from '@/pages/TermsOfService';
 import PrivacyPolicy from '@/pages/PrivacyPolicy';
 import ServiceAgreement from '@/pages/ServiceAgreement';
@@ -99,6 +100,7 @@ function AppContent() {
               <Route path="/prep-lists" component={PrepLists} />
               <Route path="/data-folder-sync" component={DataFolderSync} />
               <Route path="/vendor-management" component={VendorManagement} />
+              <Route path="/scheduling" component={Scheduling} />
               <Route path="/settings" component={Settings} />
               <Route path="/billing" component={Billing} />
               <Route path="/subscription" component={Subscription} />
