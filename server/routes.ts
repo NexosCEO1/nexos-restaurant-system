@@ -25,7 +25,7 @@ import { testRoutes } from "./routes/testRoutes";
 import { debugEmailRoutes } from "./routes/debugEmailRoutes";
 import dashboardRoutes from './routes/dashboardRoutes';
 import { registerAuthRoutes } from "./routes/authRoutes";
-import { sendContactEmail } from "./sendgrid";
+import { sendContactEmail, sendTestEmail } from "./sendgrid";
 
 const schedulingService = new AISchedulingService(storage);
 const dailyReportService = new DailySalesReportService();
@@ -536,6 +536,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Contact form error:', error);
       res.status(500).json({ error: 'An error occurred while sending your message.' });
+    }
+  });
+
+  // Test email endpoint for debugging
+  app.post('/api/test-email', async (req, res) => {
+    try {
+      console.log('🧪 Test email endpoint called');
+      const { recipient } = req.body;
+      
+      const success = await sendTestEmail(recipient);
+      
+      if (success) {
+        res.json({ 
+          success: true, 
+          message: 'Test email sent successfully!',
+          recipient: recipient || 'mike@titaninnovationsllc.com',
+          timestamp: new Date().toISOString()
+        });
+      } else {
+        res.status(500).json({ 
+          success: false, 
+          error: 'Failed to send test email. Check server logs for details.' 
+        });
+      }
+    } catch (error) {
+      console.error('Test email error:', error);
+      res.status(500).json({ 
+        success: false, 
+        error: 'An error occurred while sending test email.' 
+      });
     }
   });
 
