@@ -310,18 +310,9 @@ export default function CorporationDashboard() {
                             render={({ field }) => (
                               <FormItem>
                                 <FormLabel>Brand</FormLabel>
-                                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                  <FormControl>
-                                    <SelectTrigger>
-                                      <SelectValue />
-                                    </SelectTrigger>
-                                  </FormControl>
-                                  <SelectContent>
-                                    <SelectItem value="IHOP">IHOP</SelectItem>
-                                    <SelectItem value="Applebee's">Applebee's</SelectItem>
-                                    <SelectItem value="Other">Other</SelectItem>
-                                  </SelectContent>
-                                </Select>
+                                <FormControl>
+                                  <Input placeholder="e.g., IHOP, Applebee's, Custom Brand" {...field} />
+                                </FormControl>
                                 <FormMessage />
                               </FormItem>
                             )}
