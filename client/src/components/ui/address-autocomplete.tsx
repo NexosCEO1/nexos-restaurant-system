@@ -20,14 +20,15 @@ export const AddressAutocomplete = React.forwardRef<
 
   useEffect(() => {
     const initializeAutocomplete = async () => {
-      if (!import.meta.env.VITE_GOOGLE_MAPS_API_KEY) {
+      const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
+      if (!apiKey) {
         console.warn('Google Maps API key not found');
         return;
       }
 
       try {
         const loader = new Loader({
-          apiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY,
+          apiKey: apiKey,
           version: 'weekly',
           libraries: ['places'],
         });
