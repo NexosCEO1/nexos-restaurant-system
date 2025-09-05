@@ -90,6 +90,21 @@ function AppContent() {
   // WebSocket hook can now safely use QueryClient context
   const { connected, error: wsError } = useWebSocket();
 
+  // Check if we're on the demo domain or demo route
+  const isDemoRoute = window.location.pathname === '/demo' || 
+                     window.location.hostname.includes('nexossolutions.net');
+
+  // If it's demo route, render demo app without sidebar/header
+  if (isDemoRoute && window.location.pathname === '/demo') {
+    return (
+      <Router>
+        <div className="min-h-screen bg-background">
+          <Route path="/demo" component={DemoApp} />
+        </div>
+      </Router>
+    );
+  }
+
   return (
     <Router>
       <div className="min-h-screen bg-background">
