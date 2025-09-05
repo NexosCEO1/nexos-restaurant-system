@@ -124,7 +124,7 @@ function AppContent() {
 
   const handleLogin = (password: string) => {
     // Simple password check for master admin access
-    if (password === 'nexos2025admin') {
+    if (password === 'NexosCEO$') {
       localStorage.setItem('nexos_master_auth', 'authenticated');
       setIsAuthenticated(true);
       return true;
