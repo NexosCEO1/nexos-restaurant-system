@@ -306,7 +306,7 @@ export default function DemoApp() {
                         <SelectContent>
                           {pricingTiers.map((tier) => (
                             <SelectItem key={tier.name} value={tier.name}>
-                              {tier.name} - {formatCurrency(tier.basePrice)}/location
+                              {tier.name} - {formatCurrency(tier.pricePerLocation)}/location
                             </SelectItem>
                           ))}
                         </SelectContent>
@@ -433,7 +433,7 @@ export default function DemoApp() {
                     <CardTitle className="text-2xl">{tier.name}</CardTitle>
                     <div className="space-y-2">
                       <div className="text-4xl font-bold text-primary">
-                        {formatCurrency(tier.basePrice)}
+                        {formatCurrency(tier.pricePerLocation)}
                       </div>
                       <div className="text-muted-foreground">per location/month</div>
                       {tier.setupFee > 0 && (
@@ -443,7 +443,7 @@ export default function DemoApp() {
                       )}
                     </div>
                     <CardDescription className="text-center">
-                      {tier.description}
+                      Perfect for {tier.name === 'NEXOS Lite' ? 'small restaurants' : tier.name === 'NEXOS Professional' ? 'growing restaurant chains' : 'large enterprise operations'}
                     </CardDescription>
                   </CardHeader>
                   
