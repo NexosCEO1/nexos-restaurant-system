@@ -24,11 +24,9 @@ process.on('uncaughtException', (error) => {
 
 const app = express();
 
-// Remove any CSP headers to bypass platform-level CSP conflicts
+// Override CSP with permissive policy to allow React to run
 app.use((req, res, next) => {
-  res.removeHeader('Content-Security-Policy');
-  res.removeHeader('Content-Security-Policy-Report-Only');
-  // Don't set any CSP header at all
+  res.setHeader('Content-Security-Policy', "default-src * 'unsafe-inline' 'unsafe-eval'; script-src * 'unsafe-inline' 'unsafe-eval'; object-src 'none';");
   next();
 });
 
