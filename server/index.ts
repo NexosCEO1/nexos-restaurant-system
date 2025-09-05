@@ -25,9 +25,16 @@ process.on('uncaughtException', (error) => {
 
 const app = express();
 
-// Override CSP with permissive policy to allow React to run
+// Override CSP with permissive policy and handle external domain requests
 app.use((req, res, next) => {
   res.setHeader('Content-Security-Policy', "default-src * 'unsafe-inline' 'unsafe-eval'; script-src * 'unsafe-inline' 'unsafe-eval'; object-src 'none';");
+  
+  // Fix for Replit external domain blocking by Vite
+  const originalHost = req.get('host');
+  if (originalHost && originalHost.includes('picard.replit.dev')) {
+    req.headers.host = 'localhost:5000';
+  }
+  
   next();
 });
 
