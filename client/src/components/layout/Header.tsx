@@ -1,11 +1,7 @@
 
 import { Bell, Search, User, CheckCircle2, AlertTriangle, Clock, X } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface HeaderProps {}
 
@@ -34,6 +30,7 @@ interface NotificationData {
 export function Header({}: HeaderProps) {
   const [notificationOpen, setNotificationOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const { data: syncData } = useQuery<NotificationData>({
     queryKey: ['/api/sync/operations'],
@@ -52,6 +49,17 @@ export function Header({}: HeaderProps) {
       setUnreadCount(recentOps.length);
     }
   }, [syncData]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setNotificationOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const getOperationIcon = (operation: SyncOperation) => {
     if (operation.status === 'completed') {
@@ -88,89 +96,87 @@ export function Header({}: HeaderProps) {
       </div>
       
       <div className="flex items-center space-x-4">
-        <Popover open={notificationOpen} onOpenChange={setNotificationOpen}>
-          <PopoverTrigger asChild>
-            <Button 
-              variant="ghost" 
-              size="sm" 
-              className="relative p-2 text-muted-foreground hover:text-foreground"
-              data-testid="button-notifications"
-            >
-              <Bell className="w-5 h-5" />
-              {unreadCount > 0 && (
-                <Badge 
-                  variant="destructive" 
-                  className="absolute -top-1 -right-1 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs"
-                >
-                  {unreadCount > 9 ? '9+' : unreadCount}
-                </Badge>
-              )}
-            </Button>
-          </PopoverTrigger>
-          <PopoverContent className="w-80 p-0" align="end">
-            <div className="flex items-center justify-between p-4 border-b">
-              <h3 className="font-semibold">Notifications</h3>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setNotificationOpen(false)}
-                className="h-6 w-6 p-0"
-              >
-                <X className="w-4 h-4" />
-              </Button>
-            </div>
-            <ScrollArea className="h-80">
-              {syncData?.operations && syncData.operations.length > 0 ? (
-                <div className="space-y-2 p-4">
-                  {syncData.operations.slice(0, 10).map((operation) => (
-                    <div key={operation.id} className="flex items-start space-x-3 p-2 rounded-lg hover:bg-muted">
-                      {getOperationIcon(operation)}
-                      <div className="flex-1 space-y-1">
-                        <p className="text-sm font-medium">
-                          {formatOperationType(operation.operationType)} Sync
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          {operation.source.toUpperCase()} → {operation.target.toUpperCase()}
-                        </p>
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs text-muted-foreground">
-                            {operation.recordsProcessed} records
-                          </span>
-                          <span className="text-xs text-muted-foreground">
-                            {formatTime(operation.completedAt)}
-                          </span>
-                        </div>
-                        {operation.accuracy && (
-                          <Badge variant="outline" className="text-xs">
-                            {operation.accuracy}% accuracy
-                          </Badge>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="p-8 text-center text-muted-foreground">
-                  <Bell className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                  <p className="text-sm">No recent notifications</p>
-                </div>
-              )}
-            </ScrollArea>
-            {syncData?.systemHealth && (
-              <div className="border-t p-3">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-muted-foreground">System Status:</span>
-                  <Badge 
-                    variant={syncData.systemHealth.overall === 'healthy' ? 'default' : 'destructive'}
-                    className="text-xs"
-                  >
-                    {syncData.systemHealth.overall}
-                  </Badge>
-                </div>
-              </div>
+        <div className="relative" ref={dropdownRef}>
+          <button 
+            className="relative p-2 text-muted-foreground hover:text-foreground"
+            onClick={() => setNotificationOpen(!notificationOpen)}
+            data-testid="button-notifications"
+          >
+            <Bell className="w-5 h-5" />
+            {unreadCount > 0 && (
+              <span className="absolute -top-1 -right-1 h-5 w-5 bg-red-500 text-white rounded-full text-xs flex items-center justify-center">
+                {unreadCount > 9 ? '9+' : unreadCount}
+              </span>
             )}
-          </PopoverContent>
-        </Popover>
+          </button>
+          
+          {notificationOpen && (
+            <div className="absolute right-0 top-full mt-2 w-80 bg-background border border-border rounded-md shadow-lg z-50">
+              <div className="flex items-center justify-between p-4 border-b border-border">
+                <h3 className="font-semibold">Notifications</h3>
+                <button
+                  onClick={() => setNotificationOpen(false)}
+                  className="p-1 hover:bg-muted rounded"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              
+              <div className="max-h-80 overflow-y-auto">
+                {syncData?.operations && syncData.operations.length > 0 ? (
+                  <div className="space-y-2 p-4">
+                    {syncData.operations.slice(0, 10).map((operation) => (
+                      <div key={operation.id} className="flex items-start space-x-3 p-2 rounded-lg hover:bg-muted">
+                        {getOperationIcon(operation)}
+                        <div className="flex-1 space-y-1">
+                          <p className="text-sm font-medium">
+                            {formatOperationType(operation.operationType)} Sync
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            {operation.source.toUpperCase()} → {operation.target.toUpperCase()}
+                          </p>
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs text-muted-foreground">
+                              {operation.recordsProcessed} records
+                            </span>
+                            <span className="text-xs text-muted-foreground">
+                              {formatTime(operation.completedAt)}
+                            </span>
+                          </div>
+                          {operation.accuracy && (
+                            <span className="inline-block bg-muted text-xs px-2 py-1 rounded">
+                              {operation.accuracy}% accuracy
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="p-8 text-center text-muted-foreground">
+                    <Bell className="w-8 h-8 mx-auto mb-2 opacity-50" />
+                    <p className="text-sm">No recent notifications</p>
+                  </div>
+                )}
+              </div>
+              
+              {syncData?.systemHealth && (
+                <div className="border-t border-border p-3">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-muted-foreground">System Status:</span>
+                    <span className={`px-2 py-1 rounded text-xs ${
+                      syncData.systemHealth.overall === 'healthy' 
+                        ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' 
+                        : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200'
+                    }`}>
+                      {syncData.systemHealth.overall}
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
         
         <div className="flex items-center space-x-3">
           <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
