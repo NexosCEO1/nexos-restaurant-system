@@ -34,6 +34,26 @@ const dailyReportService = new DailySalesReportService();
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
 
+  // Domain-based routing middleware
+  app.use((req, res, next) => {
+    const host = req.get('host');
+    
+    // If accessing via nexossolutions.net domain, redirect to demo
+    if (host && host.includes('nexossolutions.net')) {
+      if (req.path === '/' || req.path === '/index.html') {
+        return res.redirect(301, '/demo');
+      }
+    }
+    
+    // Private admin route - accessible only via direct URL
+    if (req.path.startsWith('/nexos-admin-private')) {
+      const adminPath = req.path.replace('/nexos-admin-private', '/master-admin');
+      return res.redirect(301, adminPath);
+    }
+    
+    next();
+  });
+
   // Initialize WebSocket server for real-time updates
   const wss = new WebSocketServer({ server: httpServer, path: '/ws' });
 

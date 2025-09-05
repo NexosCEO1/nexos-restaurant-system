@@ -115,6 +115,7 @@ function AppContent() {
               <Route path="/corporation" component={CorporationDashboard} />
               <Route path="/oauth-login" component={OAuthLogin} />
               <Route path="/master-admin" component={MasterAdmin} />
+              <Route path="/nexos-admin-private" component={MasterAdmin} />
               <Route path="/demo" component={DemoApp} />
             </main>
           </div>
