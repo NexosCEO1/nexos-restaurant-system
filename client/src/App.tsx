@@ -94,7 +94,8 @@ function AppContent() {
   // Check if we're on the demo domain or demo path
   const isOnDemoDomain = window.location.hostname.includes('nexossolutionsdemo.net');
   const isDemoPath = window.location.pathname === '/demo';
-  const shouldShowDemo = isOnDemoDomain || isDemoPath;
+  const isNexosNetWithDemo = window.location.hostname.includes('nexossolutions.net') && window.location.pathname === '/demo';
+  const shouldShowDemo = isOnDemoDomain || isDemoPath || isNexosNetWithDemo;
   
   // Debug logging
   console.log('🔍 NEXOS Route Debug:');
@@ -102,12 +103,13 @@ function AppContent() {
   console.log('- Pathname:', window.location.pathname);
   console.log('- Is Demo Domain:', isOnDemoDomain);
   console.log('- Is Demo Path:', isDemoPath);
+  console.log('- Is NexosNet with Demo:', isNexosNetWithDemo);
   console.log('- Should Show Demo:', shouldShowDemo);
   
   // Check if we're on the master admin domain and need authentication
   // Handle both custom domain and development URL
-  const isMasterAdminDomain = window.location.hostname.includes('nexossolutions.net') || 
-                              (!isOnDemoDomain && !isDemoPath);
+  const isMasterAdminDomain = (window.location.hostname.includes('nexossolutions.net') && !isNexosNetWithDemo) || 
+                              (!isOnDemoDomain && !isDemoPath && !isNexosNetWithDemo);
   
   const [isAuthenticated, setIsAuthenticated] = React.useState(() => {
     return localStorage.getItem('nexos_master_auth') === 'authenticated';
@@ -130,15 +132,11 @@ function AppContent() {
   
   // If it's demo domain or demo path, render demo app without sidebar/header
   if (shouldShowDemo) {
+    console.log('✅ Rendering Demo App');
     return (
-      <Router>
-        <div className="min-h-screen bg-background">
-          <Route path="/" component={DemoApp} />
-          <Route path="/demo" component={DemoApp} />
-          {/* Catch-all for demo paths */}
-          <Route component={DemoApp} />
-        </div>
-      </Router>
+      <div className="min-h-screen bg-background">
+        <DemoApp />
+      </div>
     );
   }
 
