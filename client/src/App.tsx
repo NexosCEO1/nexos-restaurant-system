@@ -97,17 +97,12 @@ function AppContent() {
   const shouldShowDemo = isOnDemoDomain || isDemoPath;
   
   // Check if we're on the master admin domain and need authentication
-  const isMasterAdminDomain = window.location.hostname.includes('nexossolutions.net');
+  // Handle both custom domain and development URL
+  const isMasterAdminDomain = window.location.hostname.includes('nexossolutions.net') || 
+                              (!isOnDemoDomain && !isDemoPath);
   
-  // Debug logging
-  console.log('Current hostname:', window.location.hostname);
-  console.log('Is demo domain:', isOnDemoDomain);
-  console.log('Is master admin domain:', isMasterAdminDomain);
-  console.log('Should show demo:', shouldShowDemo);
   const [isAuthenticated, setIsAuthenticated] = React.useState(() => {
-    const authState = localStorage.getItem('nexos_master_auth') === 'authenticated';
-    console.log('Authentication state:', authState);
-    return authState;
+    return localStorage.getItem('nexos_master_auth') === 'authenticated';
   });
 
   const handleLogin = (password: string) => {
@@ -139,7 +134,6 @@ function AppContent() {
 
   // If it's master admin domain but not authenticated, show login
   if (isMasterAdminDomain && !isAuthenticated) {
-    console.log('Showing login page for nexossolutions.net');
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
         <div className="w-full max-w-md space-y-8 p-6">
@@ -167,7 +161,7 @@ function AppContent() {
                 const formData = new FormData(e.target as HTMLFormElement);
                 const password = formData.get('password') as string;
                 if (handleLogin(password)) {
-                  console.log('Login successful');
+                  // Login successful, component will re-render
                 } else {
                   alert('Invalid password. Access denied.');
                 }
@@ -209,9 +203,6 @@ function AppContent() {
   }
   
   // If it's master admin domain and authenticated, show admin dashboard
-  if (isMasterAdminDomain && isAuthenticated) {
-    console.log('Showing authenticated master admin dashboard');
-  }
 
   return (
     <Router>
