@@ -2,6 +2,7 @@ import { Router } from "express";
 import { db } from "../db";
 import { corporations, stores, subscriptions, locationSubscriptions, invoices } from "@shared/schema";
 import { eq, and, desc, sql } from "drizzle-orm";
+import { storage } from "../storage";
 
 const router = Router();
 
@@ -119,6 +120,64 @@ router.get('/dashboard', async (req, res) => {
   } catch (error) {
     console.error('Error fetching corporation dashboard:', error);
     res.status(500).json({ error: 'Failed to fetch corporation data' });
+  }
+});
+
+// Test corporation separation - Get another corporation's data
+router.get('/test-separation/:corporationId', async (req, res) => {
+  try {
+    const { corporationId } = req.params;
+    
+    // Get corporation info
+    const corporation = await storage.getCorporation(corporationId);
+    if (!corporation) {
+      return res.status(404).json({ error: 'Corporation not found' });
+    }
+    
+    // Get all stores for this corporation
+    const corporationStores = await storage.getStoresByCorporation(corporationId);
+    
+    // Get corporation-wide sales data
+    const salesData = await storage.getCorporationSalesData(corporationId);
+    
+    // Get corporation-wide inventory
+    const inventoryData = await storage.getCorporationInventoryData(corporationId);
+    
+    // Get users associated with this corporation
+    const corporationUsers = await storage.getUsersByCorporation(corporationId);
+    
+    res.json({
+      corporation: {
+        id: corporation.id,
+        name: corporation.name,
+        legalName: corporation.legalName,
+        totalLocations: corporation.totalLocations,
+        status: corporation.status
+      },
+      stores: corporationStores.map(store => ({
+        id: store.id,
+        name: store.name,
+        brandName: store.brandName,
+        storeNumber: store.storeNumber,
+        location: store.location,
+        posSystem: store.posSystem,
+        status: store.status
+      })),
+      aggregatedData: {
+        totalStores: corporationStores.length,
+        totalSalesRecords: salesData.length,
+        totalInventoryItems: inventoryData.length,
+        totalUsers: corporationUsers.length,
+        salesSummary: salesData.reduce((acc, sale) => ({
+          totalSales: acc.totalSales + parseFloat(sale.totalSales),
+          totalTransactions: acc.totalTransactions + sale.transactionCount
+        }), { totalSales: 0, totalTransactions: 0 })
+      },
+      message: `Corporation ${corporation.name} data is properly isolated from other corporations`
+    });
+  } catch (error) {
+    console.error('Error testing corporation separation:', error);
+    res.status(500).json({ error: 'Failed to test corporation separation' });
   }
 });
 

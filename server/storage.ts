@@ -1,6 +1,6 @@
-import { type User, type InsertUser, type Store, type InsertStore, type SalesData, type InsertSalesData, type InventoryData, type InsertInventoryData, type PrepListItem, type InsertPrepListItem, type SyncOperation, type InsertSyncOperation, type AuditLog, type InsertAuditLog, type ValidationMetric, type InsertValidationMetric, type Employee, type InsertEmployee, type Shift, type InsertShift, type TimeOffRequest, type InsertTimeOffRequest, type ShiftSwapRequest, type InsertShiftSwapRequest, type LaborBudget, type InsertLaborBudget, type ComplianceRule, type InsertComplianceRule, type Vendor, type InsertVendor, type StoreVendorCredential, type InsertStoreVendorCredential, type VendorProduct, type InsertVendorProduct, type ProductMapping, type InsertProductMapping, type OrderingRule, type InsertOrderingRule, type VendorOrder, type InsertVendorOrder, type VendorOrderItem, type InsertVendorOrderItem, type OrderingAnalytics, type InsertOrderingAnalytics, type Subscription, type InsertSubscription, type BillingEvent, type InsertBillingEvent, type ServiceAgreement, type InsertServiceAgreement, type ImplementationRequest, type InsertImplementationRequest, type ClientCredential, type InsertClientCredential, type ImplementationStep, type InsertImplementationStep, type ImplementationNotification, type InsertImplementationNotification, users, stores, salesData, inventoryData, prepListItems, syncOperations, auditLogs, validationMetrics, employees, shifts, timeOffRequests, shiftSwapRequests, laborBudgets, complianceRules, vendors, storeVendorCredentials, vendorProducts, productMapping, orderingRules, vendorOrders, vendorOrderItems, orderingAnalytics, subscriptions, billingEvents, serviceAgreements, implementationRequests, clientCredentials, implementationSteps, implementationNotifications } from "@shared/schema";
+import { type User, type InsertUser, type Corporation, type InsertCorporation, type Store, type InsertStore, type SalesData, type InsertSalesData, type InventoryData, type InsertInventoryData, type PrepListItem, type InsertPrepListItem, type SyncOperation, type InsertSyncOperation, type AuditLog, type InsertAuditLog, type ValidationMetric, type InsertValidationMetric, type Employee, type InsertEmployee, type Shift, type InsertShift, type TimeOffRequest, type InsertTimeOffRequest, type ShiftSwapRequest, type InsertShiftSwapRequest, type LaborBudget, type InsertLaborBudget, type ComplianceRule, type InsertComplianceRule, type Vendor, type InsertVendor, type StoreVendorCredential, type InsertStoreVendorCredential, type VendorProduct, type InsertVendorProduct, type ProductMapping, type InsertProductMapping, type OrderingRule, type InsertOrderingRule, type VendorOrder, type InsertVendorOrder, type VendorOrderItem, type InsertVendorOrderItem, type OrderingAnalytics, type InsertOrderingAnalytics, type Subscription, type InsertSubscription, type BillingEvent, type InsertBillingEvent, type ServiceAgreement, type InsertServiceAgreement, type ImplementationRequest, type InsertImplementationRequest, type ClientCredential, type InsertClientCredential, type ImplementationStep, type InsertImplementationStep, type ImplementationNotification, type InsertImplementationNotification, users, corporations, stores, salesData, inventoryData, prepListItems, syncOperations, auditLogs, validationMetrics, employees, shifts, timeOffRequests, shiftSwapRequests, laborBudgets, complianceRules, vendors, storeVendorCredentials, vendorProducts, productMapping, orderingRules, vendorOrders, vendorOrderItems, orderingAnalytics, subscriptions, billingEvents, serviceAgreements, implementationRequests, clientCredentials, implementationSteps, implementationNotifications } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, and, gte, lte } from "drizzle-orm";
+import { eq, desc, and, gte, lte, sql } from "drizzle-orm";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -13,9 +13,18 @@ export interface IStorage {
   updateUserGoogleId(id: string, googleId: string): Promise<void>;
   validatePassword(id: string, password: string): Promise<boolean>;
 
+  // Corporation methods
+  getCorporation(id: string): Promise<Corporation | undefined>;
+  createCorporation(corporation: InsertCorporation): Promise<Corporation>;
+  updateCorporationTotalLocations(id: string, totalLocations: number): Promise<void>;
+  getCorporationSalesData(corporationId: string, date?: Date): Promise<SalesData[]>;
+  getCorporationInventoryData(corporationId: string): Promise<InventoryData[]>;
+  getUsersByCorporation(corporationId: string): Promise<User[]>;
+  
   // Store methods
   getStore(id: string): Promise<Store | undefined>;
   getStores(): Promise<Store[]>;
+  getStoresByCorporation(corporationId: string): Promise<Store[]>;
   createStore(store: InsertStore): Promise<Store>;
 
   // Sales data methods
@@ -202,9 +211,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    const [createdUser] = await db.insert(users).values(user).returning();
+    const [createdUser] = await db.insert(users).values(insertUser).returning();
     return createdUser;
   }
 
@@ -240,10 +247,72 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(stores);
   }
 
+  async getStoresByCorporation(corporationId: string): Promise<Store[]> {
+    return await db.select().from(stores).where(eq(stores.corporationId, corporationId));
+  }
+
+  // Corporation methods
+  async getCorporation(id: string): Promise<Corporation | undefined> {
+    const [corporation] = await db.select().from(corporations).where(eq(corporations.id, id));
+    return corporation || undefined;
+  }
+
+  async createCorporation(insertCorporation: InsertCorporation): Promise<Corporation> {
+    const [createdCorporation] = await db.insert(corporations).values(insertCorporation).returning();
+    return createdCorporation;
+  }
+
+  async updateCorporationTotalLocations(id: string, totalLocations: number): Promise<void> {
+    await db.update(corporations)
+      .set({ totalLocations })
+      .where(eq(corporations.id, id));
+  }
+
+  async getCorporationSalesData(corporationId: string, date?: Date): Promise<SalesData[]> {
+    // Get all stores for this corporation
+    const corporationStores = await this.getStoresByCorporation(corporationId);
+    const storeIds = corporationStores.map(store => store.id);
+    
+    if (storeIds.length === 0) return [];
+    
+    let query = db.select().from(salesData)
+      .where(sql`${salesData.storeId} IN (${sql.join(storeIds.map(id => sql`${id}`), sql`, `)})`);
+    
+    if (date) {
+      const startOfDay = new Date(date);
+      startOfDay.setHours(0, 0, 0, 0);
+      const endOfDay = new Date(date);
+      endOfDay.setHours(23, 59, 59, 999);
+      
+      query = query.where(
+        and(
+          sql`${salesData.storeId} IN (${sql.join(storeIds.map(id => sql`${id}`), sql`, `)})`,
+          gte(salesData.date, startOfDay),
+          lte(salesData.date, endOfDay)
+        )
+      ) as any;
+    }
+    
+    return await query;
+  }
+
+  async getCorporationInventoryData(corporationId: string): Promise<InventoryData[]> {
+    // Get all stores for this corporation
+    const corporationStores = await this.getStoresByCorporation(corporationId);
+    const storeIds = corporationStores.map(store => store.id);
+    
+    if (storeIds.length === 0) return [];
+    
+    return await db.select().from(inventoryData)
+      .where(sql`${inventoryData.storeId} IN (${sql.join(storeIds.map(id => sql`${id}`), sql`, `)})`);
+  }
+
+  async getUsersByCorporation(corporationId: string): Promise<User[]> {
+    return await db.select().from(users).where(eq(users.corporationId, corporationId));
+  }
+
   async createStore(insertStore: InsertStore): Promise<Store> {
-    const id = randomUUID();
-    const store: Store = { ...insertStore, id };
-    const [createdStore] = await db.insert(stores).values(store).returning();
+    const [createdStore] = await db.insert(stores).values(insertStore).returning();
     return createdStore;
   }
 
