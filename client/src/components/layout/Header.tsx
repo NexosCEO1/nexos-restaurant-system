@@ -2,6 +2,8 @@
 import { Bell, Search, User, CheckCircle2, AlertTriangle, Clock, X } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { StoreSwitcher } from "@/components/ui/store-switcher";
+import { useStore } from "@/context/StoreContext";
 
 interface HeaderProps {}
 
@@ -31,6 +33,7 @@ export function Header({}: HeaderProps) {
   const [notificationOpen, setNotificationOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const { currentStore, setCurrentStore } = useStore();
 
   const { data: syncData } = useQuery<NotificationData>({
     queryKey: ['/api/sync/operations'],
@@ -178,13 +181,22 @@ export function Header({}: HeaderProps) {
           )}
         </div>
         
-        <div className="flex items-center space-x-3">
-          <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
-            <User className="w-4 h-4 text-primary-foreground" />
-          </div>
-          <div>
-            <p className="text-sm font-medium">Manager</p>
-            <p className="text-xs text-muted-foreground">Store #1247</p>
+        <div className="flex items-center space-x-4">
+          <StoreSwitcher 
+            currentStore={currentStore}
+            onStoreChange={(store) => setCurrentStore(store)}
+          />
+          
+          <div className="flex items-center space-x-3">
+            <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+              <User className="w-4 h-4 text-primary-foreground" />
+            </div>
+            <div>
+              <p className="text-sm font-medium">Manager</p>
+              <p className="text-xs text-muted-foreground">
+                {currentStore ? `${currentStore.name} #${currentStore.storeNumber}` : 'No Store Selected'}
+              </p>
+            </div>
           </div>
         </div>
       </div>

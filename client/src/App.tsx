@@ -21,6 +21,7 @@ import ServiceAgreement from '@/pages/ServiceAgreement';
 import CorporationDashboard from '@/pages/CorporationDashboard';
 import OAuthLogin from '@/pages/OAuthLogin';
 import { useWebSocket } from '@/hooks/useWebSocket';
+import { StoreProvider } from '@/context/StoreContext';
 
 class ErrorBoundary extends React.Component<
   { children: React.ReactNode },
@@ -124,7 +125,9 @@ function App() {
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
-        <AppContent />
+        <StoreProvider>
+          <AppContent />
+        </StoreProvider>
       </QueryClientProvider>
     </ErrorBoundary>
   );

@@ -9,10 +9,18 @@ interface Store {
   storeNumber: string;
   address: any;
   status: string;
+  posSystem: string;
+  subscription: {
+    tier: string;
+    monthlyAmount: string;
+    status: string;
+  } | null;
+  managerName: string;
+  managerEmail: string;
 }
 
 interface StoreSwitcherProps {
-  currentStore?: Store;
+  currentStore?: Store | null;
   onStoreChange?: (store: Store) => void;
   className?: string;
 }
