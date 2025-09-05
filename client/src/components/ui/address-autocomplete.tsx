@@ -1,6 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Loader } from '@googlemaps/js-api-loader';
-import { Input } from './input';
+import React, { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 
 interface AddressAutocompleteProps {
@@ -10,87 +8,94 @@ interface AddressAutocompleteProps {
   className?: string;
 }
 
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      'gmpx-api-loader': any;
+      'gmpx-place-picker': any;
+    }
+  }
+}
+
 export const AddressAutocomplete = React.forwardRef<
-  HTMLInputElement,
+  HTMLElement,
   AddressAutocompleteProps
 >(({ value = '', onChange, placeholder, className, ...props }, ref) => {
-  const inputRef = useRef<HTMLInputElement>(null);
-  const autocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
-  const [isLoaded, setIsLoaded] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
   useEffect(() => {
-    const initializeAutocomplete = async () => {
-      const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
-      if (!apiKey) {
-        console.warn('Google Maps API key not found');
-        return;
-      }
-
-      try {
-        const loader = new Loader({
-          apiKey: apiKey,
-          version: 'weekly',
-          libraries: ['places'],
-        });
-
-        await loader.load();
-        setIsLoaded(true);
-
-        if (inputRef.current) {
-          autocompleteRef.current = new google.maps.places.Autocomplete(
-            inputRef.current,
-            {
-              types: ['establishment', 'geocode'],
-              fields: ['formatted_address', 'address_components', 'geometry'],
-            }
-          );
-
-          autocompleteRef.current.addListener('place_changed', () => {
-            const place = autocompleteRef.current?.getPlace();
-            if (place?.formatted_address && onChange) {
-              onChange(place.formatted_address);
-            }
-          });
-        }
-      } catch (error) {
-        console.error('Failed to load Google Maps API:', error);
-      }
-    };
-
-    initializeAutocomplete();
+    // Load the Extended Component Library
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = 'https://ajax.googleapis.com/ajax/libs/@googlemaps/extended-component-library/0.6.11/index.min.js';
+    document.head.appendChild(script);
 
     return () => {
-      if (autocompleteRef.current) {
-        google.maps.event.clearInstanceListeners(autocompleteRef.current);
-      }
+      document.head.removeChild(script);
     };
-  }, [onChange]);
+  }, []);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (onChange) {
-      onChange(e.target.value);
+  useEffect(() => {
+    if (containerRef.current) {
+      const placePicker = containerRef.current.querySelector('gmpx-place-picker');
+      if (placePicker) {
+        // Set the value if provided
+        if (value) {
+          placePicker.value = value;
+        }
+
+        // Listen for place selection
+        const handlePlaceChange = (event: any) => {
+          const place = event.target.value;
+          if (place?.formattedAddress && onChange) {
+            onChange(place.formattedAddress);
+          }
+        };
+
+        placePicker.addEventListener('gmpx-placechange', handlePlaceChange);
+
+        return () => {
+          placePicker.removeEventListener('gmpx-placechange', handlePlaceChange);
+        };
+      }
     }
-  };
+  }, [value, onChange]);
+
+  if (!apiKey) {
+    return (
+      <input
+        type="text"
+        value={value}
+        onChange={(e) => onChange?.(e.target.value)}
+        placeholder={placeholder || 'Enter address (Google Maps API key required)'}
+        className={cn(
+          "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
+          className
+        )}
+        data-testid="input-address-fallback"
+      />
+    );
+  }
 
   return (
-    <Input
-      ref={(node) => {
-        if (ref) {
-          if (typeof ref === 'function') {
-            ref(node);
-          } else {
-            (ref as React.MutableRefObject<HTMLInputElement | null>).current = node;
-          }
-        }
-        inputRef.current = node;
-      }}
-      value={value}
-      onChange={handleInputChange}
-      placeholder={placeholder || 'Start typing an address...'}
-      className={cn(className)}
-      data-testid="input-address-autocomplete"
-      {...props}
-    />
+    <div ref={containerRef} className={cn("w-full", className)}>
+      <gmpx-api-loader key={apiKey} solution-channel="GMP_GE_placepicker_v2" />
+      <gmpx-place-picker 
+        placeholder={placeholder || "Enter an address"}
+        style={{
+          width: '100%',
+          height: '40px',
+          borderRadius: '6px',
+          border: '1px solid hsl(var(--border))',
+          backgroundColor: 'hsl(var(--background))',
+          padding: '0 12px',
+          fontSize: '14px',
+          outline: 'none'
+        }}
+        data-testid="input-address-autocomplete"
+      />
+    </div>
   );
 });
 
