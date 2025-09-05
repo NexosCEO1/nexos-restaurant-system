@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { Building2, MapPin, DollarSign, Users, TrendingUp, Package, Receipt, Settings, Plus, Search, Filter, FileText } from "lucide-react";
+import { AddressAutocomplete } from "@/components/ui/address-autocomplete";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -21,7 +22,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 const addLocationSchema = z.object({
   storeName: z.string().min(2, "Store name must be at least 2 characters"),
   storeNumber: z.string().min(1, "Store number is required"),
-  brandName: z.enum(["IHOP", "Applebee's", "Other"]),
+  brandName: z.string().min(1, "Brand name is required"),
   address: z.string().min(5, "Address is required"),
   managerName: z.string().min(2, "Manager name is required"),
   managerEmail: z.string().email("Valid email required"),
@@ -326,7 +327,11 @@ export default function CorporationDashboard() {
                             <FormItem>
                               <FormLabel>Address</FormLabel>
                               <FormControl>
-                                <Input placeholder="123 Main St, City, State 12345" {...field} />
+                                <AddressAutocomplete 
+                                  placeholder="Start typing address..." 
+                                  {...field} 
+                                  data-testid="input-store-address"
+                                />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
