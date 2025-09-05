@@ -96,19 +96,17 @@ function AppContent() {
     const hostname = window.location.hostname;
     const pathname = window.location.pathname;
     
-    // Only redirect if on nexossolutions.net (master admin) but trying to access /demo
-    if (hostname.includes('nexossolutions.net') && pathname === '/demo') {
-      console.log('🔧 FIXING AUTOMATIC REDIRECT: Forcing nexossolutions.net to show login');
+    // AGGRESSIVELY prevent /demo on nexossolutions.net - redirect to root immediately
+    if (hostname.includes('nexossolutions.net') && pathname !== '/') {
+      console.log('🔧 FIXING REDIRECT: nexossolutions.net must show Master Admin at root');
       window.history.replaceState({}, '', '/');
-      window.location.reload();
-      return;
+      return; // Don't reload, just change the URL
     }
   }, []);
 
-  // SIMPLIFIED ROUTING: Show demo for demo domain OR /demo path
-  const isDemoRequest = window.location.hostname.includes('nexossolutionsdemo.net') || 
-                        window.location.pathname.includes('/demo');
-  const isMasterAdminDomain = !isDemoRequest;
+  // STRICT DOMAIN ROUTING: Only show demo on nexossolutionsdemo.net
+  const isDemoRequest = window.location.hostname.includes('nexossolutionsdemo.net');
+  const isMasterAdminDomain = window.location.hostname.includes('nexossolutions.net') || !isDemoRequest;
   
   // Debug logging
   console.log('🚀 NEXOS FIXED ROUTING:');
