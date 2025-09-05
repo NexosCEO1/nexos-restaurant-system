@@ -39,14 +39,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     const host = req.get('host');
     console.log(`🌐 Request: ${host}${req.path}`);
     
-    // Debug logging
-    console.log('🔍 Backend Debug:', {
-      host,
-      path: req.path,
-      hostIncludes: host ? host.includes('nexossolutions.net') : false,
-      isRootPath: req.path === '/' || req.path === '/index.html'
-    });
-    
     // If accessing via nexossolutions.net domain, redirect to demo
     if (host && (host.includes('nexossolutions.net') || host.includes('nexossolutions'))) {
       if (req.path === '/' || req.path === '/index.html') {

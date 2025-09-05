@@ -94,17 +94,11 @@ function AppContent() {
   const isOnDemoDomain = window.location.hostname.includes('nexossolutions.net');
   const isDemoPath = window.location.pathname === '/demo';
   
-  // Debug logging
-  console.log('🔍 Domain Debug:', {
-    hostname: window.location.hostname,
-    pathname: window.location.pathname,
-    isOnDemoDomain,
-    isDemoPath,
-    shouldShowDemo: isOnDemoDomain || isDemoPath
-  });
-
+  // Show demo for nexossolutions.net domain or /demo path
+  const shouldShowDemo = isOnDemoDomain || isDemoPath;
+  
   // If it's demo domain or demo path, render demo app without sidebar/header
-  if (isOnDemoDomain || isDemoPath) {
+  if (shouldShowDemo) {
     return (
       <Router>
         <div className="min-h-screen bg-background">
