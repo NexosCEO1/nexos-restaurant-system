@@ -22,6 +22,7 @@ import CorporationDashboard from '@/pages/CorporationDashboard';
 import OAuthLogin from '@/pages/OAuthLogin';
 import MasterAdmin from '@/pages/MasterAdmin';
 import DemoApp from '@/pages/DemoApp';
+import LoginPage from '@/components/LoginPage';
 import { useWebSocket } from '@/hooks/useWebSocket';
 import { StoreProvider } from '@/context/StoreContext';
 
@@ -91,9 +92,30 @@ function AppContent() {
   const { connected, error: wsError } = useWebSocket();
 
   // Check if we're on the demo domain or demo path
-  const isOnDemoDomain = window.location.hostname.includes('nexossolutions.net');
+  const isOnDemoDomain = window.location.hostname.includes('nexossolutionsdemo.net');
   const isDemoPath = window.location.pathname === '/demo';
   const shouldShowDemo = isOnDemoDomain || isDemoPath;
+  
+  // Check if we're on the master admin domain and need authentication
+  const isMasterAdminDomain = window.location.hostname.includes('nexossolutions.net');
+  const [isAuthenticated, setIsAuthenticated] = React.useState(() => {
+    return localStorage.getItem('nexos_master_auth') === 'authenticated';
+  });
+
+  const handleLogin = (password: string) => {
+    // Simple password check for master admin access
+    if (password === 'nexos2025admin') {
+      localStorage.setItem('nexos_master_auth', 'authenticated');
+      setIsAuthenticated(true);
+      return true;
+    }
+    return false;
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('nexos_master_auth');
+    setIsAuthenticated(false);
+  };
   
   // If it's demo domain or demo path, render demo app without sidebar/header
   if (shouldShowDemo) {
@@ -107,13 +129,18 @@ function AppContent() {
     );
   }
 
+  // If it's master admin domain but not authenticated, show login
+  if (isMasterAdminDomain && !isAuthenticated) {
+    return <LoginPage onLogin={handleLogin} />;
+  }
+
   return (
     <Router>
       <div className="min-h-screen bg-background">
         <div className="flex h-screen overflow-hidden">
           <Sidebar />
           <div className="flex-1 flex flex-col overflow-hidden">
-            <Header />
+            <Header onLogout={isMasterAdminDomain ? handleLogout : undefined} />
             <main className="flex-1 overflow-auto p-6">
               <Route path="/" component={Dashboard} />
               <Route path="/analytics" component={Analytics} />

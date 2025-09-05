@@ -1,11 +1,13 @@
 
-import { Bell, Search, User, CheckCircle2, AlertTriangle, Clock, X } from "lucide-react";
+import { Bell, Search, User, CheckCircle2, AlertTriangle, Clock, X, LogOut, ChevronDown } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { StoreSwitcher } from "@/components/ui/store-switcher";
 import { useStore } from "@/context/StoreContext";
 
-interface HeaderProps {}
+interface HeaderProps {
+  onLogout?: () => void;
+}
 
 interface SyncOperation {
   id: string;
@@ -29,10 +31,12 @@ interface NotificationData {
   };
 }
 
-export function Header({}: HeaderProps) {
+export function Header({ onLogout }: HeaderProps) {
   const [notificationOpen, setNotificationOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const userMenuRef = useRef<HTMLDivElement>(null);
   const { currentStore, setCurrentStore } = useStore();
 
   const { data: syncData } = useQuery<NotificationData>({
@@ -57,6 +61,9 @@ export function Header({}: HeaderProps) {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setNotificationOpen(false);
+      }
+      if (userMenuRef.current && !userMenuRef.current.contains(event.target as Node)) {
+        setUserMenuOpen(false);
       }
     };
 
@@ -187,16 +194,41 @@ export function Header({}: HeaderProps) {
             onStoreChange={(store) => setCurrentStore(store)}
           />
           
-          <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
-              <User className="w-4 h-4 text-primary-foreground" />
-            </div>
-            <div>
-              <p className="text-sm font-medium">Manager</p>
-              <p className="text-xs text-muted-foreground">
-                {currentStore ? `${currentStore.name} #${currentStore.storeNumber}` : 'No Store Selected'}
-              </p>
-            </div>
+          <div className="relative" ref={userMenuRef}>
+            <button 
+              onClick={() => setUserMenuOpen(!userMenuOpen)}
+              className="flex items-center space-x-3 hover:bg-muted/50 rounded-lg p-2 transition-colors"
+              data-testid="button-user-menu"
+            >
+              <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                <User className="w-4 h-4 text-primary-foreground" />
+              </div>
+              <div className="text-left">
+                <p className="text-sm font-medium">Master Admin</p>
+                <p className="text-xs text-muted-foreground">
+                  {currentStore ? `${currentStore.name} #${currentStore.storeNumber}` : 'NEXOS System'}
+                </p>
+              </div>
+              {onLogout && <ChevronDown className="w-4 h-4 text-muted-foreground" />}
+            </button>
+
+            {onLogout && userMenuOpen && (
+              <div className="absolute right-0 top-full mt-2 w-48 bg-popover border border-border rounded-lg shadow-lg z-50">
+                <div className="p-2">
+                  <button
+                    onClick={() => {
+                      onLogout();
+                      setUserMenuOpen(false);
+                    }}
+                    className="w-full flex items-center gap-3 px-3 py-2 text-sm text-destructive hover:bg-destructive/10 rounded-md transition-colors"
+                    data-testid="button-logout"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    Sign Out
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
