@@ -111,7 +111,7 @@ export const StoreSwitcher = React.forwardRef<
                     </div>
                   </div>
                   
-                  {currentStore.id === store.id && (
+                  {currentStore?.id === store.id && (
                     <Check className="w-4 h-4 text-primary" />
                   )}
                 </button>
