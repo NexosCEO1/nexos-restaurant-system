@@ -1,4 +1,5 @@
 import express, { type Request, Response, NextFunction } from "express";
+import path from "path";
 import { WebSocketServer } from 'ws';
 import { createServer } from 'http';
 import { storage } from './storage';
@@ -100,6 +101,10 @@ app.use((req, res, next) => {
   } else {
     // Serve static files in production
     app.use(express.static('dist/public'));
+    // Serve React app for all non-API routes in production
+    app.get('*', (req, res) => {
+      res.sendFile(path.join(__dirname, '../../dist/public/index.html'));
+    });
   }
 
   // ALWAYS serve the app on the port specified in the environment variable PORT
