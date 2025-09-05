@@ -96,6 +96,14 @@ function AppContent() {
   const isDemoPath = window.location.pathname === '/demo';
   const shouldShowDemo = isOnDemoDomain || isDemoPath;
   
+  // Debug logging
+  console.log('🔍 NEXOS Route Debug:');
+  console.log('- Hostname:', window.location.hostname);
+  console.log('- Pathname:', window.location.pathname);
+  console.log('- Is Demo Domain:', isOnDemoDomain);
+  console.log('- Is Demo Path:', isDemoPath);
+  console.log('- Should Show Demo:', shouldShowDemo);
+  
   // Check if we're on the master admin domain and need authentication
   // Handle both custom domain and development URL
   const isMasterAdminDomain = window.location.hostname.includes('nexossolutions.net') || 
@@ -127,6 +135,8 @@ function AppContent() {
         <div className="min-h-screen bg-background">
           <Route path="/" component={DemoApp} />
           <Route path="/demo" component={DemoApp} />
+          {/* Catch-all for demo paths */}
+          <Route component={DemoApp} />
         </div>
       </Router>
     );
