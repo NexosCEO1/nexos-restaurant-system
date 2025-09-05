@@ -91,6 +91,20 @@ function AppContent() {
   // WebSocket hook can now safely use QueryClient context
   const { connected, error: wsError } = useWebSocket();
 
+  // FORCE CORRECT ROUTING: Override any external redirects
+  React.useEffect(() => {
+    const hostname = window.location.hostname;
+    const pathname = window.location.pathname;
+    
+    // If on nexossolutions.net but got redirected to /demo, force back to root
+    if (hostname.includes('nexossolutions.net') && pathname === '/demo') {
+      console.log('🔧 FIXING AUTOMATIC REDIRECT: Forcing nexossolutions.net to show login');
+      window.history.replaceState({}, '', '/');
+      window.location.reload();
+      return;
+    }
+  }, []);
+
   // SIMPLIFIED ROUTING: Show demo if /demo path OR demo domain
   const isDemoRequest = window.location.pathname.includes('/demo') || 
                         window.location.hostname.includes('nexossolutionsdemo.net');
