@@ -91,28 +91,18 @@ function AppContent() {
   // WebSocket hook can now safely use QueryClient context
   const { connected, error: wsError } = useWebSocket();
 
-  // Check if we're on the demo domain or demo path
-  const isOnDemoDomain = window.location.hostname.includes('nexossolutionsdemo.net');
-  const isDemoPath = window.location.pathname === '/demo';
-  const isNexosNetWithDemo = window.location.hostname.includes('nexossolutions.net') && window.location.pathname === '/demo';
-  const shouldShowDemo = isOnDemoDomain || (isDemoPath && !window.location.hostname.includes('nexossolutions.net')) || isNexosNetWithDemo;
+  // SIMPLIFIED ROUTING: Show demo if /demo path OR demo domain
+  const isDemoRequest = window.location.pathname.includes('/demo') || 
+                        window.location.hostname.includes('nexossolutionsdemo.net');
+  const isMasterAdminDomain = !isDemoRequest;
   
   // Debug logging
-  console.log('🔍 NEXOS Route Debug:');
+  console.log('🚀 NEXOS FIXED ROUTING:');
+  console.log('- Full URL:', window.location.href);
   console.log('- Hostname:', window.location.hostname);
   console.log('- Pathname:', window.location.pathname);
-  console.log('- Is Demo Domain:', isOnDemoDomain);
-  console.log('- Is Demo Path:', isDemoPath);
-  console.log('- Is NexosNet with Demo:', isNexosNetWithDemo);
-  console.log('- Is NexosNet Root:', window.location.hostname.includes('nexossolutions.net') && window.location.pathname === '/');
-  console.log('- Should Show Demo:', shouldShowDemo);
-  console.log('- Is Master Admin Domain:', isMasterAdminDomain);
-  
-  // Check if we're on the master admin domain and need authentication
-  const isNexosNetRoot = window.location.hostname.includes('nexossolutions.net') && window.location.pathname === '/';
-  const isMasterAdminDomain = isNexosNetRoot || 
-                              (window.location.hostname.includes('nexossolutions.net') && !isNexosNetWithDemo) || 
-                              (!isOnDemoDomain && !isDemoPath && !isNexosNetWithDemo);
+  console.log('- Show Demo?', isDemoRequest);
+  console.log('- Show Master Admin?', isMasterAdminDomain);
   
   const [isAuthenticated, setIsAuthenticated] = React.useState(() => {
     return localStorage.getItem('nexos_master_auth') === 'authenticated';
@@ -133,8 +123,8 @@ function AppContent() {
     setIsAuthenticated(false);
   };
   
-  // If it's demo domain or demo path, render demo app without sidebar/header
-  if (shouldShowDemo) {
+  // DEMO: Show demo page for /demo paths or demo domain
+  if (isDemoRequest) {
     console.log('✅ Rendering Demo App');
     return (
       <div className="min-h-screen bg-background">
