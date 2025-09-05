@@ -1,4 +1,4 @@
-import { Utensils, TrendingUp, FolderSync, ClipboardList, BarChart, FileText, Settings, ShoppingCart, DollarSign, CreditCard, Plus, Building2, CalendarDays } from "lucide-react";
+import { Utensils, TrendingUp, FolderSync, ClipboardList, BarChart, FileText, Settings, ShoppingCart, DollarSign, CreditCard, Plus, Building2, CalendarDays, Shield } from "lucide-react";
 import { Link, useLocation } from "wouter";
 
 export function Sidebar() {
@@ -17,6 +17,7 @@ export function Sidebar() {
     { icon: BarChart, label: "Analytics", path: "/analytics", active: location === "/analytics" },
     { icon: FileText, label: "Audit Logs", path: "/audit-logs", active: location === "/audit-logs" },
     { icon: Settings, label: "Settings", path: "/settings", active: location === "/settings" },
+    { icon: Shield, label: "Master Admin", path: "/master-admin", active: location === "/master-admin" },
   ];
 
   return (
