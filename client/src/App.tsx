@@ -91,17 +91,32 @@ function AppContent() {
   // WebSocket hook can now safely use QueryClient context
   const { connected, error: wsError } = useWebSocket();
 
-  // FORCE CORRECT ROUTING: Override any external redirects
+  // AGGRESSIVE ROUTING FIX: Prevent any paths on nexossolutions.net  
   React.useEffect(() => {
     const hostname = window.location.hostname;
     const pathname = window.location.pathname;
     
-    // AGGRESSIVELY prevent /demo on nexossolutions.net - redirect to root immediately
+    // NUCLEAR OPTION: nexossolutions.net must ALWAYS be at root
     if (hostname.includes('nexossolutions.net') && pathname !== '/') {
-      console.log('🔧 FIXING REDIRECT: nexossolutions.net must show Master Admin at root');
-      window.history.replaceState({}, '', '/');
-      return; // Don't reload, just change the URL
+      console.log('🚫 BLOCKING PATH:', pathname, 'on nexossolutions.net - forcing root');
+      window.location.href = 'https://nexossolutions.net/';
+      return;
     }
+  }, []);
+
+  // CONTINUOUS MONITORING: Check every second to prevent redirects
+  React.useEffect(() => {
+    const interval = setInterval(() => {
+      const hostname = window.location.hostname;
+      const pathname = window.location.pathname;
+      
+      if (hostname.includes('nexossolutions.net') && pathname !== '/') {
+        console.log('🚨 DETECTED UNWANTED PATH:', pathname, '- redirecting to root');
+        window.location.href = 'https://nexossolutions.net/';
+      }
+    }, 1000);
+
+    return () => clearInterval(interval);
   }, []);
 
   // STRICT DOMAIN ROUTING: Only show demo on nexossolutionsdemo.net

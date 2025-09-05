@@ -31,7 +31,7 @@ app.use((req, res, next) => {
   
   // Fix for Replit external domain blocking by Vite
   const originalHost = req.get('host');
-  if (originalHost && originalHost.includes('picard.replit.dev')) {
+  if (originalHost && (originalHost.includes('picard.replit.dev') || originalHost.includes('nexossolutions.net') || originalHost.includes('nexossolutionsdemo.net'))) {
     req.headers.host = 'localhost:5000';
   }
   
@@ -113,6 +113,7 @@ app.use((req, res, next) => {
       res.sendFile(path.join(__dirname, '../../dist/public/index.html'));
     });
   }
+  
 
   // ALWAYS serve the app on the port specified in the environment variable PORT
   // Other ports are firewalled. Default to 5000 if not specified.
