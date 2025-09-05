@@ -20,6 +20,7 @@ import PrivacyPolicy from '@/pages/PrivacyPolicy';
 import ServiceAgreement from '@/pages/ServiceAgreement';
 import CorporationDashboard from '@/pages/CorporationDashboard';
 import OAuthLogin from '@/pages/OAuthLogin';
+import MasterAdmin from '@/pages/MasterAdmin';
 import { useWebSocket } from '@/hooks/useWebSocket';
 import { StoreProvider } from '@/context/StoreContext';
 
@@ -112,6 +113,7 @@ function AppContent() {
               <Route path="/service-agreement" component={ServiceAgreement} />
               <Route path="/corporation" component={CorporationDashboard} />
               <Route path="/oauth-login" component={OAuthLogin} />
+              <Route path="/master-admin" component={MasterAdmin} />
             </main>
           </div>
         </div>
