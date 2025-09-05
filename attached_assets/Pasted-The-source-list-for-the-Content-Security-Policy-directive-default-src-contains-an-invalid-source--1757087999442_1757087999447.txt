@@ -1,0 +1,2556 @@
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+@mikedelgiorno17/Nexos:1  The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+@mikedelgiorno17/Nexos:1  The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+@mikedelgiorno17/Nexos:1  The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+ 
+      /////////////////////
+   ///////////////////////////
+  ////////@@@@@@@//////////////
+  ////////@@@@@@@//////////////
+  ////////@@@@@@@//////////////        Curious and driven?
+  ///////////////@@@@@@@///////        Work with us!
+  ///////////////@@@@@@@///////
+  ///////////////@@@@@@@///////        https://join.replit.com/hack.with.us
+  ////////@@@@@@@//////////////
+  ////////@@@@@@@//////////////
+  ////////@@@@@@#//////////////
+   ///////////////////////////
+      /////////////////////
+      
+ [LaunchDarkly] LaunchDarkly client initialized
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+Unrecognized feature: 'ambient-light-sensor'.
+Unrecognized feature: 'ambient-light-sensor'.
+Unrecognized feature: 'ambient-light-sensor'.
+Unrecognized feature: 'ambient-light-sensor'.
+Unrecognized feature: 'ambient-light-sensor'.
+Unrecognized feature: 'battery'.
+Unrecognized feature: 'battery'.
+Unrecognized feature: 'battery'.
+Unrecognized feature: 'battery'.
+Unrecognized feature: 'battery'.
+Unrecognized feature: 'execution-while-not-rendered'.
+Unrecognized feature: 'execution-while-not-rendered'.
+Unrecognized feature: 'execution-while-not-rendered'.
+Unrecognized feature: 'execution-while-not-rendered'.
+Unrecognized feature: 'execution-while-not-rendered'.
+Unrecognized feature: 'execution-while-out-of-viewport'.
+Unrecognized feature: 'execution-while-out-of-viewport'.
+Unrecognized feature: 'execution-while-out-of-viewport'.
+Unrecognized feature: 'execution-while-out-of-viewport'.
+Unrecognized feature: 'execution-while-out-of-viewport'.
+Unrecognized feature: 'layout-animations'.
+Unrecognized feature: 'layout-animations'.
+Unrecognized feature: 'layout-animations'.
+Unrecognized feature: 'layout-animations'.
+Unrecognized feature: 'layout-animations'.
+Unrecognized feature: 'legacy-image-formats'.
+Unrecognized feature: 'legacy-image-formats'.
+Unrecognized feature: 'legacy-image-formats'.
+Unrecognized feature: 'legacy-image-formats'.
+Unrecognized feature: 'legacy-image-formats'.
+Unrecognized feature: 'navigation-override'.
+Unrecognized feature: 'navigation-override'.
+Unrecognized feature: 'navigation-override'.
+Unrecognized feature: 'navigation-override'.
+Unrecognized feature: 'navigation-override'.
+Unrecognized feature: 'oversized-images'.
+Unrecognized feature: 'oversized-images'.
+Unrecognized feature: 'oversized-images'.
+Unrecognized feature: 'oversized-images'.
+Unrecognized feature: 'oversized-images'.
+Unrecognized feature: 'publickey-credentials'.
+Unrecognized feature: 'publickey-credentials'.
+Unrecognized feature: 'publickey-credentials'.
+Unrecognized feature: 'publickey-credentials'.
+Unrecognized feature: 'publickey-credentials'.
+Unrecognized feature: 'speaker-selection'.
+Unrecognized feature: 'speaker-selection'.
+Unrecognized feature: 'speaker-selection'.
+Unrecognized feature: 'speaker-selection'.
+Unrecognized feature: 'speaker-selection'.
+Unrecognized feature: 'unoptimized-images'.
+Unrecognized feature: 'unoptimized-images'.
+Unrecognized feature: 'unoptimized-images'.
+Unrecognized feature: 'unoptimized-images'.
+Unrecognized feature: 'unoptimized-images'.
+Unrecognized feature: 'unsized-media'.
+Unrecognized feature: 'unsized-media'.
+Unrecognized feature: 'unsized-media'.
+Unrecognized feature: 'unsized-media'.
+Unrecognized feature: 'unsized-media'.
+  Unrecognized feature: 'pointer-lock'.
+_ @ framework-43c1fcfbfa64cbf6.js:1
+Allow attribute will take precedence over 'allowfullscreen'.
+Allow attribute will take precedence over 'allowfullscreen'.
+Allow attribute will take precedence over 'allowfullscreen'.
+Allow attribute will take precedence over 'allowfullscreen'.
+Allow attribute will take precedence over 'allowfullscreen'.
+Allow attribute will take precedence over 'allowpaymentrequest'.
+Allow attribute will take precedence over 'allowpaymentrequest'.
+Allow attribute will take precedence over 'allowpaymentrequest'.
+Allow attribute will take precedence over 'allowpaymentrequest'.
+Allow attribute will take precedence over 'allowpaymentrequest'.
+ stallwart: failed ping 1
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+ stallwart: failed ping 2
+ stallwart: failed ping 3
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+WARNING: Too many active WebGL contexts. Oldest context will be lost.
+ stallwart: failed ping 4
+ stallwart: failed ping 5
+ stallwart: session stalled
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+WebGL: INVALID_OPERATION: delete: object does not belong to this context
+  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+ webglcontextlost event received
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+@mikedelgiorno17/Nexos:1 Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner.
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+ webglcontextlost event received
+ webglcontextlost event received
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+ webglcontextlost event received
+  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+  
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 commitComplete listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:41756)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fileDirty listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:41876)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fileClean listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:41991)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 commitStart listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42108)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 promptUserReconnect listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:43382)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 cursor listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42211)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 removeCursor listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42315)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fileSavedChanged listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42429)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:43679)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fsError listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:43865)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 transparentReconnect listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:44700)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 changes listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:46586)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 commitComplete listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:41756)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fileDirty listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:41876)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fileClean listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:41991)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 commitStart listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42108)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 promptUserReconnect listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:43382)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 cursor listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42211)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 removeCursor listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42315)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fileSavedChanged listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42429)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:43679)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fsError listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:43865)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 transparentReconnect listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:44700)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 changes listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:46586)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+gravatar.com/avatar/ede298653b0340d6ba014762f4ac2b9d?d=404:1   Failed to load resource: the server responded with a status of 404 ()
+gravatar.com/avatar/ede298653b0340d6ba014762f4ac2b9d?d=404:1   Failed to load resource: the server responded with a status of 404 ()
+_app-4520d5417b0eec3c.js:38  WARN: A component changed from uncontrolled to controlled.
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  WARN: A component changed from uncontrolled to controlled.
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  WARN: A component changed from uncontrolled to controlled.
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+gravatar.com/avatar/ede298653b0340d6ba014762f4ac2b9d?d=404:1   Failed to load resource: the server responded with a status of 404 ()
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 commitComplete listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:41756)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fileDirty listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:41876)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fileClean listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:41991)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 commitStart listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42108)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 promptUserReconnect listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:43382)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 cursor listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42211)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 removeCursor listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42315)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fileSavedChanged listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42429)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:43679)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fsError listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:43865)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 transparentReconnect listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:44700)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 changes listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:46586)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 commitComplete listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:41756)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fileDirty listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:41876)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fileClean listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:41991)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 commitStart listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42108)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 promptUserReconnect listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:43382)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 cursor listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42211)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 removeCursor listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42315)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fileSavedChanged listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42429)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:43679)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fsError listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:43865)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 transparentReconnect listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:44700)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 changes listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:46586)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 commitComplete listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:41756)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fileDirty listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:41876)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fileClean listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:41991)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 commitStart listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42108)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 promptUserReconnect listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:43382)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 cursor listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42211)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 removeCursor listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42315)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fileSavedChanged listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42429)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:43679)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fsError listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:43865)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 transparentReconnect listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:44700)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 changes listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:46586)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 commitComplete listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:41756)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fileDirty listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:41876)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fileClean listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:41991)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 commitStart listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42108)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 promptUserReconnect listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:43382)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 cursor listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42211)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 removeCursor listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42315)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fileSavedChanged listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:42429)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:43679)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 fsError listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:43865)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 transparentReconnect listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:44700)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 changes listeners added. Use emitter.setMaxListeners() to increase limit
+    at l (2255-0291e0c120ba7ddc.js:1:63056)
+    at f.addListener (2255-0291e0c120ba7ddc.js:1:65942)
+    at h (7276-70028d664f0b3e49.js:1:46586)
+    at Object.watchTextFile (7276-70028d664f0b3e49.js:1:47534)
+    at 236-8ef6869e30b4b86a.js:1:1366635
+    at Array.map (<anonymous>)
+    at 236-8ef6869e30b4b86a.js:1:1366610
+    at oO (framework-43c1fcfbfa64cbf6.js:1:125387)
+    at uB (framework-43c1fcfbfa64cbf6.js:1:154382)
+    at framework-43c1fcfbfa64cbf6.js:1:152768
+    at uO (framework-43c1fcfbfa64cbf6.js:1:152834)
+    at u_ (framework-43c1fcfbfa64cbf6.js:1:137498)
+    at r6 (framework-43c1fcfbfa64cbf6.js:1:86196)
+    at framework-43c1fcfbfa64cbf6.js:1:134876
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webglcontextrestored event received
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38 webglcontextlost event received
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  webgl context not restored; firing onContextLoss
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+gravatar.com/avatar/ede298653b0340d6ba014762f4ac2b9d?d=404:1   Failed to load resource: the server responded with a status of 404 ()
+_app-4520d5417b0eec3c.js:38  WARN: A component changed from uncontrolled to controlled.
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  WARN: A component changed from controlled to uncontrolled.
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  WARN: A component changed from uncontrolled to controlled.
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+my-deployments:1  Access to fetch at 'https://sp.replit.com/v1/t' from origin 'https://replit.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+t:1   Failed to load resource: net::ERR_FAILED
+gravatar.com/avatar/ede298653b0340d6ba014762f4ac2b9d?d=404:1   Failed to load resource: the server responded with a status of 404 ()
+_app-4520d5417b0eec3c.js:38  WARN: A component changed from uncontrolled to controlled.
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+gravatar.com/avatar/ede298653b0340d6ba014762f4ac2b9d?d=404:1   Failed to load resource: the server responded with a status of 404 ()
+gravatar.com/avatar/ede298653b0340d6ba014762f4ac2b9d?d=404:1   Failed to load resource: the server responded with a status of 404 ()
+attached_assets/IMG_6313_1757086422885.jpeg:1   Failed to load resource: the server responded with a status of 404 ()
+gravatar.com/avatar/ede298653b0340d6ba014762f4ac2b9d?d=404:1   Failed to load resource: the server responded with a status of 404 ()
+_app-4520d5417b0eec3c.js:38  WARN: A component changed from uncontrolled to controlled.
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+gravatar.com/avatar/ede298653b0340d6ba014762f4ac2b9d?d=404:1   Failed to load resource: the server responded with a status of 404 ()
+_app-4520d5417b0eec3c.js:38  WARN: A component changed from uncontrolled to controlled.
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  WARN: A component changed from uncontrolled to controlled.
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_app-4520d5417b0eec3c.js:38  WARN: A component changed from uncontrolled to controlled.
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+gravatar.com/avatar/ede298653b0340d6ba014762f4ac2b9d?d=404:1   Failed to load resource: the server responded with a status of 404 ()
+attached_assets/IMG_6314_1757087000409.jpeg:1   Failed to load resource: the server responded with a status of 404 ()
+gravatar.com/avatar/ede298653b0340d6ba014762f4ac2b9d?d=404:1   Failed to load resource: the server responded with a status of 404 ()
+gravatar.com/avatar/ede298653b0340d6ba014762f4ac2b9d?d=404:1   Failed to load resource: the server responded with a status of 404 ()
+_app-4520d5417b0eec3c.js:38  task queue exceeded allotted deadline by 118ms
+(anonymous) @ _app-4520d5417b0eec3c.js:38
+_process @ 7b975a49.5096d4ae9b9496c3.js:3
+(anonymous) @ 7b975a49.5096d4ae9b9496c3.js:3
+n @ _app-4520d5417b0eec3c.js:38
+(index):1   Failed to load resource: the server responded with a status of 403 (Forbidden)
+workspace_iframe.html?initialPath=%2F&id=%3Areck%3A:151   GET https://ebf0e8e8-163e-4202-8dbc-d37ae7912e14-00-2l1xvaklc7fbi.picard.replit.dev/ 503 (Service Unavailable)
+(anonymous) @ workspace_iframe.html?initialPath=%2F&id=%3Areck%3A:151
+   GET https://ebf0e8e8-163e-4202-8dbc-d37ae7912e14-00-2l1xvaklc7fbi.picard.replit.dev/ 503 (Service Unavailable)
+(anonymous) @ workspace_iframe.htm…F&id=%3Areck%3A:151
+   GET https://ebf0e8e8-163e-4202-8dbc-d37ae7912e14-00-2l1xvaklc7fbi.picard.replit.dev/ 503 (Service Unavailable)
+(anonymous) @ workspace_iframe.htm…F&id=%3Areck%3A:151
+workspace_iframe.html?initialPath=%2F&id=%3Areck%3A:151   GET https://ebf0e8e8-163e-4202-8dbc-d37ae7912e14-00-2l1xvaklc7fbi.picard.replit.dev/ 502 (Bad Gateway)
+(anonymous) @ workspace_iframe.html?initialPath=%2F&id=%3Areck%3A:151
+   GET https://ebf0e8e8-163e-4202-8dbc-d37ae7912e14-00-2l1xvaklc7fbi.picard.replit.dev/ 502 (Bad Gateway)
+(anonymous) @ workspace_iframe.htm…F&id=%3Areck%3A:151
+workspace_iframe.html?initialPath=%2F&id=%3Areck%3A:151   GET https://ebf0e8e8-163e-4202-8dbc-d37ae7912e14-00-2l1xvaklc7fbi.picard.replit.dev/ 502 (Bad Gateway)
+(anonymous) @ workspace_iframe.html?initialPath=%2F&id=%3Areck%3A:151
