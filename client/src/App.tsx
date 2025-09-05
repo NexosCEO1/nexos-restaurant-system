@@ -96,7 +96,7 @@ function AppContent() {
     const hostname = window.location.hostname;
     const pathname = window.location.pathname;
     
-    // If on nexossolutions.net but got redirected to /demo, force back to root
+    // Only redirect if on nexossolutions.net (master admin) but trying to access /demo
     if (hostname.includes('nexossolutions.net') && pathname === '/demo') {
       console.log('🔧 FIXING AUTOMATIC REDIRECT: Forcing nexossolutions.net to show login');
       window.history.replaceState({}, '', '/');
@@ -105,9 +105,9 @@ function AppContent() {
     }
   }, []);
 
-  // SIMPLIFIED ROUTING: Show demo if /demo path OR demo domain
-  const isDemoRequest = window.location.pathname.includes('/demo') || 
-                        window.location.hostname.includes('nexossolutionsdemo.net');
+  // SIMPLIFIED ROUTING: Show demo for demo domain OR /demo path
+  const isDemoRequest = window.location.hostname.includes('nexossolutionsdemo.net') || 
+                        window.location.pathname.includes('/demo');
   const isMasterAdminDomain = !isDemoRequest;
   
   // Debug logging
