@@ -13,6 +13,7 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { Building2, MapPin, DollarSign, Users, TrendingUp, Package, Receipt, Settings, Plus, Search, Filter, FileText } from "lucide-react";
 import { AddressAutocomplete } from "@/components/ui/address-autocomplete";
+import { useStore } from "@/context/StoreContext";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -77,6 +78,7 @@ export default function CorporationDashboard() {
   const [showAddLocation, setShowAddLocation] = useState(false);
   const [showContactForm, setShowContactForm] = useState(false);
   const [contactSubject, setContactSubject] = useState("");
+  const { setCurrentStore } = useStore();
   
   const form = useForm<AddLocationFormData>({
     resolver: zodResolver(addLocationSchema),
@@ -460,7 +462,18 @@ export default function CorporationDashboard() {
               {/* Locations Grid */}
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {filteredLocations.map(location => (
-                  <Card key={location.id}>
+                  <Card 
+                    key={location.id} 
+                    className="cursor-pointer hover:shadow-md transition-shadow"
+                    onClick={() => {
+                      setCurrentStore(location);
+                      toast({
+                        title: "Store Selected",
+                        description: `Now managing ${location.name} #${location.storeNumber}`,
+                      });
+                    }}
+                    data-testid={`store-card-${location.storeNumber}`}
+                  >
                     <CardHeader>
                       <div className="flex items-center justify-between">
                         <div>
