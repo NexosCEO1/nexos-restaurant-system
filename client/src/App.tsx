@@ -93,6 +93,15 @@ function AppContent() {
   // Check if we're on the demo domain - show demo for nexossolutions.net
   const isOnDemoDomain = window.location.hostname.includes('nexossolutions.net');
   const isDemoPath = window.location.pathname === '/demo';
+  
+  // Debug logging
+  console.log('🔍 Domain Debug:', {
+    hostname: window.location.hostname,
+    pathname: window.location.pathname,
+    isOnDemoDomain,
+    isDemoPath,
+    shouldShowDemo: isOnDemoDomain || isDemoPath
+  });
 
   // If it's demo domain or demo path, render demo app without sidebar/header
   if (isOnDemoDomain || isDemoPath) {
