@@ -117,6 +117,7 @@ export function calculateROI(locationCount: number, avgSavingsPerLocation: numbe
   paybackPeriodMonths: number;
   netMonthlySavings: number;
   roi: number;
+  paybackMonths: number;
 } {
   const pricing = calculateMonthlyPrice(locationCount, customTier);
   const monthlySavings = avgSavingsPerLocation * locationCount;
