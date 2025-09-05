@@ -95,7 +95,7 @@ function AppContent() {
   const isOnDemoDomain = window.location.hostname.includes('nexossolutionsdemo.net');
   const isDemoPath = window.location.pathname === '/demo';
   const isNexosNetWithDemo = window.location.hostname.includes('nexossolutions.net') && window.location.pathname === '/demo';
-  const shouldShowDemo = isOnDemoDomain || isDemoPath || isNexosNetWithDemo;
+  const shouldShowDemo = isOnDemoDomain || (isDemoPath && !window.location.hostname.includes('nexossolutions.net')) || isNexosNetWithDemo;
   
   // Debug logging
   console.log('🔍 NEXOS Route Debug:');
@@ -104,11 +104,14 @@ function AppContent() {
   console.log('- Is Demo Domain:', isOnDemoDomain);
   console.log('- Is Demo Path:', isDemoPath);
   console.log('- Is NexosNet with Demo:', isNexosNetWithDemo);
+  console.log('- Is NexosNet Root:', window.location.hostname.includes('nexossolutions.net') && window.location.pathname === '/');
   console.log('- Should Show Demo:', shouldShowDemo);
+  console.log('- Is Master Admin Domain:', isMasterAdminDomain);
   
   // Check if we're on the master admin domain and need authentication
-  // Handle both custom domain and development URL
-  const isMasterAdminDomain = (window.location.hostname.includes('nexossolutions.net') && !isNexosNetWithDemo) || 
+  const isNexosNetRoot = window.location.hostname.includes('nexossolutions.net') && window.location.pathname === '/';
+  const isMasterAdminDomain = isNexosNetRoot || 
+                              (window.location.hostname.includes('nexossolutions.net') && !isNexosNetWithDemo) || 
                               (!isOnDemoDomain && !isDemoPath && !isNexosNetWithDemo);
   
   const [isAuthenticated, setIsAuthenticated] = React.useState(() => {
