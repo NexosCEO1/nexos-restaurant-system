@@ -73,6 +73,7 @@ export function calculateMonthlyPrice(locationCount: number, customTier?: Pricin
   finalPrice: number;
   tier: PricingTier;
   monthlyCost: number;
+  monthlyTotal: number;
   annualCost: number;
 } {
   const tier = customTier || getPricingTier(locationCount);
@@ -102,6 +103,7 @@ export function calculateMonthlyPrice(locationCount: number, customTier?: Pricin
     finalPrice,
     tier,
     monthlyCost,
+    monthlyTotal: monthlyCost,
     annualCost
   };
 }
@@ -113,14 +115,18 @@ export function calculateROI(locationCount: number, avgSavingsPerLocation: numbe
   roiPercentage: number;
   roiRatio: number;
   paybackPeriodMonths: number;
+  netMonthlySavings: number;
+  roi: number;
 } {
   const pricing = calculateMonthlyPrice(locationCount, customTier);
   const monthlySavings = avgSavingsPerLocation * locationCount;
   const monthlyCost = pricing.monthlyCost;
   const netProfit = monthlySavings - monthlyCost;
-  const roiPercentage = ((netProfit / monthlyCost) * 100);
-  const roiRatio = monthlySavings / monthlyCost;
-  const paybackPeriodMonths = monthlyCost / netProfit;
+  const netMonthlySavings = monthlySavings - monthlyCost;
+  const roiPercentage = monthlyCost > 0 ? ((netProfit / monthlyCost) * 100) : 0;
+  const roi = roiPercentage;
+  const roiRatio = monthlyCost > 0 ? monthlySavings / monthlyCost : 0;
+  const paybackPeriodMonths = netProfit > 0 ? monthlyCost / netProfit : 0;
 
   return {
     monthlySavings,
@@ -128,7 +134,10 @@ export function calculateROI(locationCount: number, avgSavingsPerLocation: numbe
     netProfit,
     roiPercentage,
     roiRatio,
-    paybackPeriodMonths
+    paybackPeriodMonths,
+    netMonthlySavings,
+    roi,
+    paybackMonths: Math.max(1, Math.round(paybackPeriodMonths))
   };
 }
 
@@ -141,6 +150,11 @@ export function formatCurrency(amount: number): string {
 }
 
 export function formatPercentage(value: number, showSign: boolean = true): string {
+  // Handle undefined, null, or NaN values
+  if (value === undefined || value === null || isNaN(value)) {
+    return '0.0%';
+  }
+  
   const sign = showSign && value > 0 ? '+' : '';
   return `${sign}${value.toFixed(1)}%`;
 }
