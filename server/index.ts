@@ -4,7 +4,7 @@ import { createServer } from 'http';
 import { storage } from './storage';
 import { syncService } from './services/syncService';
 import { prepListService } from './services/prepListService';
-import { setupRoutes } from './routes';
+import { registerRoutes } from './routes';
 import { errorMonitoringMiddleware } from './middleware/errorMonitoring';
 import { autoFixMiddleware, autoFixErrorHandler } from './middleware/autoCorrection';
 import session from 'express-session';
