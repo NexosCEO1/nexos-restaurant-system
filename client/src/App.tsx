@@ -98,8 +98,16 @@ function AppContent() {
   
   // Check if we're on the master admin domain and need authentication
   const isMasterAdminDomain = window.location.hostname.includes('nexossolutions.net');
+  
+  // Debug logging
+  console.log('Current hostname:', window.location.hostname);
+  console.log('Is demo domain:', isOnDemoDomain);
+  console.log('Is master admin domain:', isMasterAdminDomain);
+  console.log('Should show demo:', shouldShowDemo);
   const [isAuthenticated, setIsAuthenticated] = React.useState(() => {
-    return localStorage.getItem('nexos_master_auth') === 'authenticated';
+    const authState = localStorage.getItem('nexos_master_auth') === 'authenticated';
+    console.log('Authentication state:', authState);
+    return authState;
   });
 
   const handleLogin = (password: string) => {
@@ -131,7 +139,78 @@ function AppContent() {
 
   // If it's master admin domain but not authenticated, show login
   if (isMasterAdminDomain && !isAuthenticated) {
-    return <LoginPage onLogin={handleLogin} />;
+    console.log('Showing login page for nexossolutions.net');
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+        <div className="w-full max-w-md space-y-8 p-6">
+          <div className="text-center">
+            <div className="mx-auto h-12 w-12 flex items-center justify-center rounded-full bg-blue-600">
+              <div className="h-6 w-6 text-white font-bold">N</div>
+            </div>
+            <h2 className="mt-6 text-3xl font-bold tracking-tight text-white">
+              NEXOS Master Admin
+            </h2>
+            <p className="mt-2 text-sm text-gray-400">
+              Secure access to enterprise management system
+            </p>
+          </div>
+
+          <div className="bg-white/10 backdrop-blur border border-white/20 rounded-lg p-6">
+            <div className="space-y-4">
+              <div>
+                <h3 className="text-xl font-semibold text-white mb-2">Authentication Required</h3>
+                <p className="text-gray-300 text-sm">Enter the master admin password to access the system</p>
+              </div>
+
+              <form onSubmit={(e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target as HTMLFormElement);
+                const password = formData.get('password') as string;
+                if (handleLogin(password)) {
+                  console.log('Login successful');
+                } else {
+                  alert('Invalid password. Access denied.');
+                }
+              }} className="space-y-4">
+                <div>
+                  <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-2">
+                    Master Password
+                  </label>
+                  <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    required
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md bg-white/90 text-black placeholder-gray-500"
+                    placeholder="Enter master admin password"
+                    data-testid="input-master-password"
+                  />
+                </div>
+
+                <button 
+                  type="submit" 
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-md transition-colors"
+                  data-testid="button-login-submit"
+                >
+                  Access System
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div className="text-center">
+            <p className="text-xs text-gray-500">
+              NEXOS Enterprise Management System • Secure Access Portal
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  
+  // If it's master admin domain and authenticated, show admin dashboard
+  if (isMasterAdminDomain && isAuthenticated) {
+    console.log('Showing authenticated master admin dashboard');
   }
 
   return (
