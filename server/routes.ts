@@ -34,9 +34,23 @@ const dailyReportService = new DailySalesReportService();
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
 
-  // Domain-based routing middleware - REMOVED automatic redirect
+  // Domain-based routing middleware with enhanced debugging
   app.use((req, res, next) => {
-    // Let our React app handle domain routing instead of server redirects
+    const host = req.get('host');
+    const protocol = req.get('x-forwarded-proto') || 'http';
+    const fullUrl = `${protocol}://${host}${req.path}`;
+    
+    console.log(`🌐 Request: ${fullUrl} | User-Agent: ${req.get('user-agent')?.substring(0, 50)}...`);
+    
+    // Handle domain-specific routing
+    if (host && (host.includes('nexossolutions.net') || host.includes('nexossolutionsdemo.net'))) {
+      console.log(`🔄 Domain routing for: ${host}`);
+      
+      // Serve the React app for domain requests
+      if (req.path === '/' || req.path === '/index.html') {
+        console.log(`📱 Serving React app for domain: ${host}`);
+      }
+    }
     
     // Private admin route - accessible only via direct URL  
     if (req.path.startsWith('/nexos-admin-private')) {
@@ -524,6 +538,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Dashboard routes
   app.use('/api/dashboard', dashboardRoutes);
+
+  // Domain health check endpoint
+  app.get('/health', (req, res) => {
+    const host = req.get('host');
+    const timestamp = new Date().toISOString();
+    console.log(`🏥 Health check from: ${host} at ${timestamp}`);
+    
+    res.json({
+      status: 'healthy',
+      timestamp,
+      host,
+      server: 'NEXOS',
+      domains: {
+        'nexossolutions.net': 'configured',
+        'nexossolutionsdemo.net': 'configured'
+      }
+    });
+  });
 
   // Contact form endpoint
   app.post('/api/contact', async (req, res) => {
