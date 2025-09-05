@@ -39,8 +39,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     const host = req.get('host');
     console.log(`🌐 Request: ${host}${req.path}`);
     
-    // If accessing via nexossolutions.net domain, redirect to demo
-    if (host && (host.includes('nexossolutions.net') || host.includes('nexossolutions'))) {
+    // If accessing via nexossolutionsdemo.net domain, redirect to demo
+    if (host && (host.includes('nexossolutionsdemo.net') || host.includes('nexossolutionsdemo'))) {
       if (req.path === '/' || req.path === '/index.html') {
         console.log(`🔄 Redirecting ${host}${req.path} to /demo`);
         return res.redirect(301, '/demo');
