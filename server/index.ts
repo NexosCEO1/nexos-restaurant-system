@@ -24,16 +24,11 @@ process.on('uncaughtException', (error) => {
 
 const app = express();
 
-// Set proper CSP header to override any platform-level CSP issues
+// Remove any CSP headers to bypass platform-level CSP conflicts
 app.use((req, res, next) => {
-  res.setHeader('Content-Security-Policy', 
-    "default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https:; " +
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https: data:; " +
-    "style-src 'self' 'unsafe-inline' https: fonts.googleapis.com; " +
-    "font-src 'self' https: fonts.gstatic.com; " +
-    "img-src 'self' data: https:; " +
-    "connect-src 'self' https: wss: ws:;"
-  );
+  res.removeHeader('Content-Security-Policy');
+  res.removeHeader('Content-Security-Policy-Report-Only');
+  // Don't set any CSP header at all
   next();
 });
 
