@@ -38,10 +38,10 @@ export const StoreSwitcher = React.forwardRef<
     refetchInterval: 60000, // Refresh every minute
   });
 
-  // Filter stores by current brand
-  const storesInBrand = corpData?.locations?.filter(
-    store => store.brandName === currentStore?.brandName
-  ) || [];
+  // Filter stores by current brand, or show all stores if no current store selected
+  const storesInBrand = currentStore 
+    ? corpData?.locations?.filter(store => store.brandName === currentStore.brandName) || []
+    : corpData?.locations || [];
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -54,8 +54,9 @@ export const StoreSwitcher = React.forwardRef<
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  if (!currentStore || storesInBrand.length <= 1) {
-    return null; // Don't show switcher if no current store or only one store in brand
+  // Always show the switcher if there are stores available
+  if (!corpData?.locations || corpData.locations.length === 0) {
+    return null; // Only hide if no stores exist at all
   }
 
   return (
@@ -67,8 +68,17 @@ export const StoreSwitcher = React.forwardRef<
       >
         <Store className="w-4 h-4 text-muted-foreground" />
         <div className="text-left">
-          <p className="font-medium text-foreground">{currentStore.name}</p>
-          <p className="text-xs text-muted-foreground">#{currentStore.storeNumber}</p>
+          {currentStore ? (
+            <>
+              <p className="font-medium text-foreground">{currentStore.name}</p>
+              <p className="text-xs text-muted-foreground">#{currentStore.storeNumber}</p>
+            </>
+          ) : (
+            <>
+              <p className="font-medium text-foreground">Select Store</p>
+              <p className="text-xs text-muted-foreground">Choose a location</p>
+            </>
+          )}
         </div>
         <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
@@ -77,7 +87,7 @@ export const StoreSwitcher = React.forwardRef<
         <div className="absolute left-0 top-full mt-2 w-64 bg-background border border-border rounded-md shadow-lg z-50">
           <div className="p-2">
             <div className="px-2 py-1 text-xs font-medium text-muted-foreground border-b border-border mb-2">
-              {currentStore.brandName} Stores ({storesInBrand.length})
+              {currentStore ? `${currentStore.brandName} Stores (${storesInBrand.length})` : `All Stores (${storesInBrand.length})`}
             </div>
             
             <div className="max-h-60 overflow-y-auto">
