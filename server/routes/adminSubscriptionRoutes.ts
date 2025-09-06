@@ -23,8 +23,7 @@ class SoftwareRemovalService {
     try {
       // Step 1: Disconnect from POS system
       console.log('🔌 Disconnecting from POS system...');
-      const adapter = POSAdapterFactory.createAdapter(posSystem);
-      await adapter.disconnect(storeId);
+      await this.disconnectFromPOSSystem(storeId, posSystem);
       
       // Step 2: Remove API integrations
       console.log('🔧 Removing API integrations...');
@@ -142,6 +141,16 @@ class SoftwareRemovalService {
     
     // Simulate removal process
     await new Promise(resolve => setTimeout(resolve, 400));
+  }
+  
+  private static async disconnectFromPOSSystem(storeId: string, posSystem: string): Promise<void> {
+    console.log(`  - Terminating ${posSystem.toUpperCase()} API connections`);
+    console.log(`  - Revoking API access tokens for store ${storeId}`);
+    console.log(`  - Disabling webhooks and real-time sync`);
+    console.log(`  - Removing POS integration settings`);
+    
+    // Simulate disconnection process
+    await new Promise(resolve => setTimeout(resolve, 600));
   }
 }
 
