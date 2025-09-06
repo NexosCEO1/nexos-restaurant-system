@@ -346,36 +346,11 @@ export default function MasterAdmin() {
       {/* Main Content Tabs */}
       <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-4">
         <TabsList className="grid w-full grid-cols-5">
-          <TabsTrigger 
-            value="overview" 
-            onClick={() => console.log('🔍 TabsTrigger clicked: overview')}
-          >
-            Network Overview
-          </TabsTrigger>
-          <TabsTrigger 
-            value="corporations"
-            onClick={() => console.log('🔍 TabsTrigger clicked: corporations')}
-          >
-            Corporations
-          </TabsTrigger>
-          <TabsTrigger 
-            value="subscriptions"
-            onClick={() => console.log('🔍 TabsTrigger clicked: subscriptions')}
-          >
-            Subscriptions
-          </TabsTrigger>
-          <TabsTrigger 
-            value="integrations"
-            onClick={() => console.log('🔍 TabsTrigger clicked: integrations')}
-          >
-            Integrations
-          </TabsTrigger>
-          <TabsTrigger 
-            value="monitoring"
-            onClick={() => console.log('🔍 TabsTrigger clicked: monitoring')}
-          >
-            System Monitoring
-          </TabsTrigger>
+          <TabsTrigger value="overview">Network Overview</TabsTrigger>
+          <TabsTrigger value="corporations">Corporations</TabsTrigger>
+          <TabsTrigger value="subscriptions">Subscriptions</TabsTrigger>
+          <TabsTrigger value="integrations">Integrations</TabsTrigger>
+          <TabsTrigger value="monitoring">System Monitoring</TabsTrigger>
         </TabsList>
 
         {/* Network Overview Tab */}
