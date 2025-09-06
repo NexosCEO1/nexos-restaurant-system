@@ -138,6 +138,13 @@ router.get('/systems', async (req, res) => {
         currentlyActive: true
       },
       {
+        name: 'Vitabyte POS',
+        id: 'vitabyte',
+        description: 'All-in-One F&B Platform with Simphony Oracle & RPower',
+        capabilities: ['Sales', 'Inventory', 'Payment Processing', 'Online Ordering'],
+        currentlyActive: true
+      },
+      {
         name: 'Clover POS',
         id: 'clover',
         description: 'Enterprise POS system',

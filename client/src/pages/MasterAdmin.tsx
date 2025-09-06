@@ -127,7 +127,7 @@ export default function MasterAdmin() {
       revenue: 680000,
       status: 'active',
       lastSync: '2025-09-05T03:04:12.456Z',
-      integrations: ['Clover POS', 'Rosnet', 'Food King']
+      integrations: ['Vitabyte POS', 'Rosnet', 'Food King']
     },
     {
       id: '3',
@@ -144,11 +144,12 @@ export default function MasterAdmin() {
     { id: '1', name: 'Toast POS', type: 'pos', status: 'active', clients: 5, version: '2.1.4', lastUpdate: '2025-09-01' },
     { id: '2', name: 'Clover POS', type: 'pos', status: 'active', clients: 3, version: '1.8.2', lastUpdate: '2025-08-28' },
     { id: '3', name: 'Square POS', type: 'pos', status: 'active', clients: 2, version: '3.0.1', lastUpdate: '2025-09-03' },
-    { id: '4', name: 'Rosnet', type: 'software', status: 'active', clients: 10, version: '4.2.1', lastUpdate: '2025-09-02' },
-    { id: '5', name: 'Sysco', type: 'vendor', status: 'active', clients: 8, version: '1.5.3', lastUpdate: '2025-08-30' },
-    { id: '6', name: 'US Foods', type: 'vendor', status: 'active', clients: 6, version: '2.0.7', lastUpdate: '2025-09-01' },
-    { id: '7', name: 'Stripe', type: 'payment', status: 'active', clients: 12, version: '5.1.2', lastUpdate: '2025-09-04' },
-    { id: '8', name: 'PayPal', type: 'payment', status: 'pending', clients: 0, version: '3.2.0', lastUpdate: '2025-09-05' }
+    { id: '4', name: 'Vitabyte POS', type: 'pos', status: 'active', clients: 4, version: '1.2.8', lastUpdate: '2025-09-05' },
+    { id: '5', name: 'Rosnet', type: 'software', status: 'active', clients: 10, version: '4.2.1', lastUpdate: '2025-09-02' },
+    { id: '6', name: 'Sysco', type: 'vendor', status: 'active', clients: 8, version: '1.5.3', lastUpdate: '2025-08-30' },
+    { id: '7', name: 'US Foods', type: 'vendor', status: 'active', clients: 6, version: '2.0.7', lastUpdate: '2025-09-01' },
+    { id: '8', name: 'Stripe', type: 'payment', status: 'active', clients: 12, version: '5.1.2', lastUpdate: '2025-09-04' },
+    { id: '9', name: 'PayPal', type: 'payment', status: 'pending', clients: 0, version: '3.2.0', lastUpdate: '2025-09-05' }
   ];
 
   const mockAlerts: SystemAlert[] = [
