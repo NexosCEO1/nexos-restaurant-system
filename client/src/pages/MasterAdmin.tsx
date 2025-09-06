@@ -25,7 +25,11 @@ import {
   MapPin,
   Filter,
   Search,
-  Download
+  Download,
+  DollarSign,
+  Calendar,
+  Trash2,
+  AlertCircle
 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -33,6 +37,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { useToast } from '@/hooks/use-toast';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { apiRequest } from '@/lib/queryClient';
 
 interface NetworkStats {
   totalCorporations: number;
@@ -69,6 +78,30 @@ interface SystemAlert {
   message: string;
   timestamp: string;
   source: string;
+}
+
+interface SubscriptionData {
+  id: string;
+  corporationId: string;
+  corporationName: string;
+  tier: string;
+  monthlyAmount: number;
+  locationCount: number;
+  status: 'active' | 'past_due' | 'cancelled';
+  startDate: string;
+  nextBillingDate: string;
+  stores: Store[];
+}
+
+interface Store {
+  id: string;
+  name: string;
+  location: string;
+  status: 'active' | 'cancelled';
+  activatedAt: string;
+  contractStartDate: string;
+  monthsActive: number;
+  canCancel: boolean;
 }
 
 export default function MasterAdmin() {
@@ -296,9 +329,10 @@ export default function MasterAdmin() {
 
       {/* Main Content Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid w-full grid-cols-5">
           <TabsTrigger value="overview">Network Overview</TabsTrigger>
           <TabsTrigger value="corporations">Corporations</TabsTrigger>
+          <TabsTrigger value="subscriptions">Subscriptions</TabsTrigger>
           <TabsTrigger value="integrations">Integrations</TabsTrigger>
           <TabsTrigger value="monitoring">System Monitoring</TabsTrigger>
         </TabsList>
@@ -430,6 +464,11 @@ export default function MasterAdmin() {
           </div>
         </TabsContent>
 
+        {/* Subscriptions Tab - Admin Only */}
+        <TabsContent value="subscriptions" className="space-y-4">
+          <SubscriptionManagement />
+        </TabsContent>
+
         {/* Integrations Tab */}
         <TabsContent value="integrations" className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -544,6 +583,367 @@ export default function MasterAdmin() {
           </div>
         </TabsContent>
       </Tabs>
+    </div>
+  );
+}
+
+// Subscription Management Component - Admin Only
+function SubscriptionManagement() {
+  const [selectedSubscription, setSelectedSubscription] = useState<SubscriptionData | null>(null);
+  const [showCancelDialog, setShowCancelDialog] = useState(false);
+  const [selectedStore, setSelectedStore] = useState<string>('');
+  const [isProcessingCancellation, setIsProcessingCancellation] = useState(false);
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  // Fetch all subscriptions
+  const { data: subscriptions, isLoading } = useQuery<SubscriptionData[]>({
+    queryKey: ['/api/admin/subscriptions'],
+    refetchInterval: 60000,
+  });
+
+  // Mock subscription data for development
+  const mockSubscriptions: SubscriptionData[] = [
+    {
+      id: 'sub-1',
+      corporationId: 'doherty-enterprises',
+      corporationName: 'Doherty Enterprises',
+      tier: 'Enterprise',
+      monthlyAmount: 198000, // $1,500 x 132 locations
+      locationCount: 132,
+      status: 'active',
+      startDate: '2024-01-15T00:00:00Z',
+      nextBillingDate: '2025-10-15T00:00:00Z',
+      stores: [
+        {
+          id: 'store-1',
+          name: 'IHOP Downtown',
+          location: 'New York, NY',
+          status: 'active',
+          activatedAt: '2024-01-15T00:00:00Z',
+          contractStartDate: '2024-01-15T00:00:00Z',
+          monthsActive: 8,
+          canCancel: false // Less than 36 months
+        },
+        {
+          id: 'store-2', 
+          name: 'Applebees Times Square',
+          location: 'New York, NY',
+          status: 'active',
+          activatedAt: '2021-06-01T00:00:00Z',
+          contractStartDate: '2021-06-01T00:00:00Z',
+          monthsActive: 39,
+          canCancel: true // More than 36 months
+        }
+      ]
+    },
+    {
+      id: 'sub-2',
+      corporationId: 'restaurant-holdings',
+      corporationName: 'Restaurant Holdings Inc',
+      tier: 'Professional',
+      monthlyAmount: 18000, // $1,500 x 12 locations
+      locationCount: 12,
+      status: 'active',
+      startDate: '2024-03-01T00:00:00Z',
+      nextBillingDate: '2025-11-01T00:00:00Z',
+      stores: [
+        {
+          id: 'store-3',
+          name: 'Vitabyte Cafe',
+          location: 'Chicago, IL',
+          status: 'active',
+          activatedAt: '2024-03-01T00:00:00Z',
+          contractStartDate: '2024-03-01T00:00:00Z',
+          monthsActive: 6,
+          canCancel: false
+        }
+      ]
+    }
+  ];
+
+  const subscriptionList = subscriptions || mockSubscriptions;
+
+  // Cancel service mutation with complete software removal
+  const cancelServiceMutation = useMutation({
+    mutationFn: async ({ storeId, subscriptionId }: { storeId: string; subscriptionId: string }) => {
+      setIsProcessingCancellation(true);
+      
+      // Step 1: Validate 36-month minimum term
+      const store = selectedSubscription?.stores.find(s => s.id === storeId);
+      if (!store || !store.canCancel) {
+        throw new Error(`Service cancellation denied: 36-month minimum term not met. Location has been active for ${store?.monthsActive} months.`);
+      }
+
+      // Step 2: Admin-only validation
+      const response = await apiRequest('POST', `/api/admin/subscriptions/${subscriptionId}/cancel-store`, {
+        storeId,
+        adminId: 'current-admin-id', // In production, get from auth context
+        reason: 'admin_cancellation',
+        removeAllSoftware: true
+      });
+      
+      return response.json();
+    },
+    onSuccess: (data) => {
+      setIsProcessingCancellation(false);
+      setShowCancelDialog(false);
+      setSelectedStore('');
+      
+      toast({
+        title: "Service Cancelled Successfully",
+        description: `Store service cancelled. All NEXOS software has been removed from client systems. Contract end date: ${data.contractEndDate}`,
+      });
+      
+      queryClient.invalidateQueries({ queryKey: ['/api/admin/subscriptions'] });
+    },
+    onError: (error: any) => {
+      setIsProcessingCancellation(false);
+      
+      toast({
+        title: "Cancellation Failed",
+        description: error.message || "Unable to cancel service. Please verify minimum term requirements.",
+        variant: "destructive",
+      });
+    }
+  });
+
+  const openCancelDialog = (subscription: SubscriptionData) => {
+    setSelectedSubscription(subscription);
+    setShowCancelDialog(true);
+  };
+
+  const handleCancelService = () => {
+    if (!selectedSubscription || !selectedStore) {
+      toast({
+        title: "Selection Required",
+        description: "Please select a store to cancel.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    cancelServiceMutation.mutate({ 
+      storeId: selectedStore, 
+      subscriptionId: selectedSubscription.id 
+    });
+  };
+
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+    }).format(amount);
+  };
+
+  const calculateMonthsRemaining = (startDate: string) => {
+    const start = new Date(startDate);
+    const now = new Date();
+    const monthsActive = Math.floor((now.getTime() - start.getTime()) / (1000 * 60 * 60 * 24 * 30));
+    return Math.max(0, 36 - monthsActive);
+  };
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <div className="text-center">
+          <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full mx-auto mb-4" />
+          <p className="text-muted-foreground">Loading subscriptions...</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-2xl font-bold flex items-center gap-2">
+            <DollarSign className="w-6 h-6 text-green-600" />
+            Subscription Management
+          </h2>
+          <p className="text-muted-foreground">Admin-only access to manage all corporation subscriptions</p>
+        </div>
+        <Badge variant="destructive" className="bg-red-600">
+          ⚠️ Admin Only
+        </Badge>
+      </div>
+
+      {/* Subscriptions List */}
+      <div className="grid gap-6">
+        {subscriptionList.map((subscription) => (
+          <Card key={subscription.id} className="border-2">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="text-xl">{subscription.corporationName}</CardTitle>
+                  <CardDescription>
+                    {subscription.tier} Plan • {subscription.locationCount} locations • 
+                    {formatCurrency(subscription.monthlyAmount)}/month
+                  </CardDescription>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge 
+                    variant={subscription.status === 'active' ? 'default' : 'destructive'}
+                    className={subscription.status === 'active' ? 'bg-green-600' : ''}
+                  >
+                    {subscription.status}
+                  </Badge>
+                  <Button
+                    variant="destructive"
+                    size="sm"
+                    onClick={() => openCancelDialog(subscription)}
+                    data-testid={`cancel-service-${subscription.id}`}
+                  >
+                    <Trash2 className="w-4 h-4 mr-2" />
+                    Cancel Service
+                  </Button>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                  <div>
+                    <span className="font-medium">Contract Start:</span>
+                    <p className="text-muted-foreground">
+                      {new Date(subscription.startDate).toLocaleDateString()}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="font-medium">Next Billing:</span>
+                    <p className="text-muted-foreground">
+                      {new Date(subscription.nextBillingDate).toLocaleDateString()}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="font-medium">Annual Revenue:</span>
+                    <p className="text-green-600 font-bold">
+                      {formatCurrency(subscription.monthlyAmount * 12)}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Store Details */}
+                <div>
+                  <h4 className="font-medium mb-2">Active Locations ({subscription.stores.length}):</h4>
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
+                    {subscription.stores.slice(0, 4).map((store) => (
+                      <div 
+                        key={store.id} 
+                        className={`p-3 rounded-lg border ${
+                          store.canCancel ? 'border-orange-200 bg-orange-50' : 'border-green-200 bg-green-50'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <p className="font-medium text-sm">{store.name}</p>
+                            <p className="text-xs text-muted-foreground">{store.location}</p>
+                          </div>
+                          <div className="text-right">
+                            <Badge 
+                              variant={store.canCancel ? "destructive" : "default"}
+                              className="text-xs"
+                            >
+                              {store.canCancel ? 'Can Cancel' : `${calculateMonthsRemaining(store.contractStartDate)}mo left`}
+                            </Badge>
+                            <p className="text-xs text-muted-foreground mt-1">
+                              {store.monthsActive} months active
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  {subscription.stores.length > 4 && (
+                    <p className="text-sm text-muted-foreground mt-2">
+                      +{subscription.stores.length - 4} more locations
+                    </p>
+                  )}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {/* Store Cancellation Dialog */}
+      <Dialog open={showCancelDialog} onOpenChange={setShowCancelDialog}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-red-600">
+              <AlertCircle className="w-5 h-5" />
+              Cancel Store Service
+            </DialogTitle>
+            <DialogDescription>
+              Select which store to cancel NEXOS service for. This action will completely remove all software from their systems.
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="space-y-4">
+            <div>
+              <Label htmlFor="store-select">Select Store to Cancel:</Label>
+              <Select value={selectedStore} onValueChange={setSelectedStore}>
+                <SelectTrigger data-testid="store-selection-dropdown">
+                  <SelectValue placeholder="Choose a store..." />
+                </SelectTrigger>
+                <SelectContent>
+                  {selectedSubscription?.stores.map((store) => (
+                    <SelectItem 
+                      key={store.id} 
+                      value={store.id}
+                      disabled={!store.canCancel}
+                    >
+                      <div className="flex items-center justify-between w-full">
+                        <span>{store.name}</span>
+                        {!store.canCancel && (
+                          <Badge variant="secondary" className="ml-2 text-xs">
+                            36mo minimum not met
+                          </Badge>
+                        )}
+                      </div>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            
+            {selectedStore && (
+              <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
+                <h4 className="font-medium text-red-800 mb-2">⚠️ Complete Software Removal</h4>
+                <p className="text-sm text-red-700">
+                  This will immediately remove all NEXOS software, integrations, and data access from the selected location's systems.
+                </p>
+              </div>
+            )}
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setShowCancelDialog(false)}>
+              Cancel
+            </Button>
+            <Button 
+              variant="destructive" 
+              onClick={handleCancelService}
+              disabled={!selectedStore || isProcessingCancellation}
+              data-testid="confirm-cancellation-button"
+            >
+              {isProcessingCancellation ? (
+                <>
+                  <div className="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full mr-2" />
+                  Removing Software...
+                </>
+              ) : (
+                <>
+                  <Trash2 className="w-4 h-4 mr-2" />
+                  Confirm Cancellation
+                </>
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
