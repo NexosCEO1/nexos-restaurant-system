@@ -26,6 +26,7 @@ import { debugEmailRoutes } from "./routes/debugEmailRoutes";
 import dashboardRoutes from './routes/dashboardRoutes';
 import { registerAuthRoutes } from "./routes/authRoutes";
 import { registerMasterAdminRoutes } from "./routes/masterAdminRoutes";
+import adminSubscriptionRoutes from "./routes/adminSubscriptionRoutes";
 import { sendContactEmail, sendTestEmail } from "./sendgrid";
 
 const schedulingService = new AISchedulingService(storage);
@@ -533,6 +534,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.use("/api/implementation", implementationRoutes);
   app.use("/api/agreements", agreementRoutes);
   app.use("/api/corporation", corporationRoutes);
+  
+  // Mount admin subscription management routes - Admin Only
+  app.use("/api/admin", adminSubscriptionRoutes);
+  
   app.use("/api", testRoutes);
   app.use("/api", debugEmailRoutes);
 
