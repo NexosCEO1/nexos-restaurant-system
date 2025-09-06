@@ -240,7 +240,7 @@ function AppContent() {
           <div className="flex-1 flex flex-col overflow-hidden">
             <Header onLogout={isMasterAdminDomain ? handleLogout : undefined} />
             <main className="flex-1 overflow-auto p-6">
-              <Route path="/" component={Dashboard} />
+              <Route path="/" component={isMasterAdminDomain ? MasterAdmin : Dashboard} />
               <Route path="/analytics" component={Analytics} />
               <Route path="/prep-lists" component={PrepLists} />
               <Route path="/data-folder-sync" component={DataFolderSync} />
