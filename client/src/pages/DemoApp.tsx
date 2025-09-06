@@ -241,37 +241,104 @@ export default function DemoApp() {
               ))}
             </div>
 
-            {/* Live Demo Section */}
-            <Card className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-950/20 dark:to-blue-950/20 border-2 border-green-200 dark:border-green-800">
-              <CardHeader>
-                <CardTitle className="flex items-center space-x-2 text-green-700 dark:text-green-300">
-                  <PlayCircle className="w-6 h-6" />
-                  <span>🎯 Live System Status</span>
-                </CardTitle>
-                <CardDescription className="text-green-600 dark:text-green-400">
-                  This is a live demonstration showing real NEXOS operations across multiple restaurant locations
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="text-center p-4 bg-white dark:bg-slate-900 rounded-lg border">
-                    <div className="text-2xl font-bold text-green-600">99.83%</div>
-                    <div className="text-sm text-muted-foreground">Toast POS Sync Accuracy</div>
-                    <div className="text-xs text-green-600 mt-1">✅ Last sync: 2 mins ago</div>
-                  </div>
-                  <div className="text-center p-4 bg-white dark:bg-slate-900 rounded-lg border">
-                    <div className="text-2xl font-bold text-blue-600">247</div>
-                    <div className="text-sm text-muted-foreground">Records Processed</div>
-                    <div className="text-xs text-blue-600 mt-1">🔄 Processing now</div>
-                  </div>
-                  <div className="text-center p-4 bg-white dark:bg-slate-900 rounded-lg border">
-                    <div className="text-2xl font-bold text-purple-600">Healthy</div>
-                    <div className="text-sm text-muted-foreground">System Status</div>
-                    <div className="text-xs text-purple-600 mt-1">🟢 All systems operational</div>
-                  </div>
+            {/* Products & Services Section - Like Vitabyte */}
+            <div className="bg-slate-50 dark:bg-slate-900 py-16 mt-16">
+              <div className="container mx-auto px-4">
+                <div className="text-center mb-12">
+                  <h2 className="text-3xl font-bold text-slate-800 dark:text-slate-100 mb-4">
+                    Our Products
+                  </h2>
+                  <p className="text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
+                    Comprehensive restaurant technology solutions for modern operations
+                  </p>
                 </div>
-              </CardContent>
-            </Card>
+                
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                  <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow">
+                    <CardHeader className="text-center pb-4">
+                      <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <Building2 className="w-8 h-8 text-blue-600 dark:text-blue-400" />
+                      </div>
+                      <CardTitle className="text-xl">Universal POS Integration</CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-center">
+                      <p className="text-slate-600 dark:text-slate-300 mb-4">
+                        Connect with Toast, Vitabyte, Clover, Square, and 12+ other POS systems seamlessly.
+                      </p>
+                      <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
+                        Enterprise Ready
+                      </Badge>
+                    </CardContent>
+                  </Card>
+                  
+                  <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow">
+                    <CardHeader className="text-center pb-4">
+                      <div className="w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <CreditCard className="w-8 h-8 text-purple-600 dark:text-purple-400" />
+                      </div>
+                      <CardTitle className="text-xl">Payment Processing</CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-center">
+                      <p className="text-slate-600 dark:text-slate-300 mb-4">
+                        Unified payment infrastructure with contactless, mobile, and traditional payment support.
+                      </p>
+                      <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
+                        PCI Compliant
+                      </Badge>
+                    </CardContent>
+                  </Card>
+                  
+                  <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow">
+                    <CardHeader className="text-center pb-4">
+                      <div className="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <Smartphone className="w-8 h-8 text-green-600 dark:text-green-400" />
+                      </div>
+                      <CardTitle className="text-xl">Online Ordering</CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-center">
+                      <p className="text-slate-600 dark:text-slate-300 mb-4">
+                        Mobile-optimized ordering platform with real-time menu management and delivery integration.
+                      </p>
+                      <Badge className="bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">
+                        Mobile First
+                      </Badge>
+                    </CardContent>
+                  </Card>
+                </div>
+                
+                {/* Live Demo Status */}
+                <Card className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-950/20 dark:to-blue-950/20 border-2 border-green-200 dark:border-green-800">
+                  <CardHeader>
+                    <CardTitle className="flex items-center space-x-2 text-green-700 dark:text-green-300">
+                      <PlayCircle className="w-6 h-6" />
+                      <span>🎯 Live System Status</span>
+                    </CardTitle>
+                    <CardDescription className="text-green-600 dark:text-green-400">
+                      Real-time demonstration of NEXOS operations across restaurant locations
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="text-center p-4 bg-white dark:bg-slate-900 rounded-lg border">
+                        <div className="text-2xl font-bold text-green-600">99.96%</div>
+                        <div className="text-sm text-muted-foreground">Sync Accuracy</div>
+                        <div className="text-xs text-green-600 mt-1">✅ Enterprise Grade</div>
+                      </div>
+                      <div className="text-center p-4 bg-white dark:bg-slate-900 rounded-lg border">
+                        <div className="text-2xl font-bold text-blue-600">254</div>
+                        <div className="text-sm text-muted-foreground">Records Processed</div>
+                        <div className="text-xs text-blue-600 mt-1">🔄 Just completed</div>
+                      </div>
+                      <div className="text-center p-4 bg-white dark:bg-slate-900 rounded-lg border">
+                        <div className="text-2xl font-bold text-purple-600">Healthy</div>
+                        <div className="text-sm text-muted-foreground">System Status</div>
+                        <div className="text-xs text-purple-600 mt-1">🟢 All systems operational</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
           </TabsContent>
 
           {/* ROI Calculator Tab */}
@@ -420,6 +487,137 @@ export default function DemoApp() {
             </Card>
           </TabsContent>
 
+          {/* Services Section - Like Vitabyte */}
+          <TabsContent value="overview" className="space-y-8">
+            <div className="bg-white dark:bg-slate-950 py-16">
+              <div className="container mx-auto px-4">
+                <div className="text-center mb-12">
+                  <h2 className="text-3xl font-bold text-slate-800 dark:text-slate-100 mb-4">
+                    Our Services
+                  </h2>
+                  <p className="text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
+                    Comprehensive support and services to scale your restaurant operations profitably
+                  </p>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                  {/* Service Cards */}
+                  <div className="text-center group">
+                    <div className="w-20 h-20 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                      <Zap className="w-10 h-10 text-blue-600 dark:text-blue-400" />
+                    </div>
+                    <h3 className="text-xl font-semibold mb-4">Implementation & Setup</h3>
+                    <p className="text-slate-600 dark:text-slate-300">
+                      Expert implementation team handles complete system deployment, training, and integration across all your locations.
+                    </p>
+                  </div>
+                  
+                  <div className="text-center group">
+                    <div className="w-20 h-20 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                      <Shield className="w-10 h-10 text-green-600 dark:text-green-400" />
+                    </div>
+                    <h3 className="text-xl font-semibold mb-4">24/7 Technical Support</h3>
+                    <p className="text-slate-600 dark:text-slate-300">
+                      Round-the-clock technical support with dedicated account management for enterprise clients and guaranteed response times.
+                    </p>
+                  </div>
+                  
+                  <div className="text-center group">
+                    <div className="w-20 h-20 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                      <BarChart3 className="w-10 h-10 text-purple-600 dark:text-purple-400" />
+                    </div>
+                    <h3 className="text-xl font-semibold mb-4">Custom Analytics</h3>
+                    <p className="text-slate-600 dark:text-slate-300">
+                      Tailored reporting and analytics dashboards designed for your specific business requirements and KPIs.
+                    </p>
+                  </div>
+                </div>
+                
+                {/* Payment Options Section */}
+                <div className="bg-gradient-to-r from-slate-100 to-blue-50 dark:from-slate-900 dark:to-blue-950 rounded-2xl p-8 mb-16">
+                  <div className="text-center mb-8">
+                    <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-4">
+                      Payment Options
+                    </h2>
+                    <p className="text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+                      Flexible payment processing solutions integrated with your POS system
+                    </p>
+                  </div>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div className="text-center p-4 bg-white dark:bg-slate-800 rounded-lg shadow">
+                      <CreditCard className="w-8 h-8 text-blue-600 mx-auto mb-3" />
+                      <h4 className="font-semibold mb-2">Credit Cards</h4>
+                      <p className="text-sm text-slate-600 dark:text-slate-300">Visa, Mastercard, Amex, Discover</p>
+                    </div>
+                    
+                    <div className="text-center p-4 bg-white dark:bg-slate-800 rounded-lg shadow">
+                      <Smartphone className="w-8 h-8 text-green-600 mx-auto mb-3" />
+                      <h4 className="font-semibold mb-2">Mobile Payments</h4>
+                      <p className="text-sm text-slate-600 dark:text-slate-300">Apple Pay, Google Pay, Samsung Pay</p>
+                    </div>
+                    
+                    <div className="text-center p-4 bg-white dark:bg-slate-800 rounded-lg shadow">
+                      <Wifi className="w-8 h-8 text-purple-600 mx-auto mb-3" />
+                      <h4 className="font-semibold mb-2">Contactless</h4>
+                      <p className="text-sm text-slate-600 dark:text-slate-300">NFC, Tap-to-Pay, RFID</p>
+                    </div>
+                    
+                    <div className="text-center p-4 bg-white dark:bg-slate-800 rounded-lg shadow">
+                      <Package className="w-8 h-8 text-orange-600 mx-auto mb-3" />
+                      <h4 className="font-semibant mb-2">Gift Cards</h4>
+                      <p className="text-sm text-slate-600 dark:text-slate-300">Digital & Physical Cards</p>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Call to Action */}
+                <div className="text-center">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                    <Card className="border-2 border-blue-200 dark:border-blue-800 hover:shadow-lg transition-shadow cursor-pointer">
+                      <CardContent className="p-6 text-center">
+                        <Users className="w-12 h-12 text-blue-600 mx-auto mb-4" />
+                        <h3 className="text-lg font-semibold mb-2">Careers</h3>
+                        <p className="text-slate-600 dark:text-slate-300 text-sm mb-4">
+                          Join our growing team of restaurant technology experts
+                        </p>
+                        <Button variant="outline" size="sm">
+                          View Opportunities
+                        </Button>
+                      </CardContent>
+                    </Card>
+                    
+                    <Card className="border-2 border-green-200 dark:border-green-800 hover:shadow-lg transition-shadow cursor-pointer">
+                      <CardContent className="p-6 text-center">
+                        <Settings className="w-12 h-12 text-green-600 mx-auto mb-4" />
+                        <h3 className="text-lg font-semibold mb-2">Our Services</h3>
+                        <p className="text-slate-600 dark:text-slate-300 text-sm mb-4">
+                          Complete implementation and ongoing support services
+                        </p>
+                        <Button variant="outline" size="sm">
+                          Learn More
+                        </Button>
+                      </CardContent>
+                    </Card>
+                    
+                    <Card className="border-2 border-purple-200 dark:border-purple-800 hover:shadow-lg transition-shadow cursor-pointer">
+                      <CardContent className="p-6 text-center">
+                        <Globe className="w-12 h-12 text-purple-600 mx-auto mb-4" />
+                        <h3 className="text-lg font-semibold mb-2">Contact Us</h3>
+                        <p className="text-slate-600 dark:text-slate-300 text-sm mb-4">
+                          Ready to transform your restaurant operations?
+                        </p>
+                        <Button variant="outline" size="sm">
+                          Get Started
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </TabsContent>
+          
           {/* Pricing Plans Tab */}
           <TabsContent value="pricing" className="space-y-8">
             <div className="text-center space-y-4">
