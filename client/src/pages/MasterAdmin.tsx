@@ -107,13 +107,18 @@ interface Store {
 export default function MasterAdmin() {
   const [filterStatus, setFilterStatus] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useState(() => {
+    // Persist tab state across re-renders
+    return localStorage.getItem('nexos_master_active_tab') || 'overview';
+  });
   
   // Debug function to track tab changes
   const handleTabChange = (value: string) => {
     console.log('🔍 MasterAdmin: Tab changing to:', value);
     console.log('🔍 MasterAdmin: Current activeTab:', activeTab);
     console.log('🔍 MasterAdmin: Setting activeTab to:', value);
+    // Persist tab state to localStorage
+    localStorage.setItem('nexos_master_active_tab', value);
     setActiveTab(value);
   };
   

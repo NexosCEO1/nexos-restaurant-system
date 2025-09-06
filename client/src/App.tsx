@@ -91,45 +91,9 @@ function AppContent() {
   // WebSocket hook can now safely use QueryClient context
   const { connected, error: wsError } = useWebSocket();
 
-  // AGGRESSIVE ROUTING FIX: Prevent any paths on nexossolutions.net  
-  React.useEffect(() => {
-    const hostname = window.location.hostname;
-    const pathname = window.location.pathname;
-    
-    // NUCLEAR OPTION: nexossolutions.net must ALWAYS be at root
-    if (hostname.includes('nexossolutions.net') && pathname !== '/') {
-      console.log('🚫 BLOCKING PATH:', pathname, 'on nexossolutions.net - forcing root');
-      window.location.href = 'https://nexossolutions.net/';
-      return;
-    }
-  }, []);
-
-  // CONTINUOUS MONITORING: Check every second to prevent redirects
-  React.useEffect(() => {
-    const interval = setInterval(() => {
-      const hostname = window.location.hostname;
-      const pathname = window.location.pathname;
-      
-      if (hostname.includes('nexossolutions.net') && pathname !== '/') {
-        console.log('🚨 DETECTED UNWANTED PATH:', pathname, '- redirecting to root');
-        window.location.href = 'https://nexossolutions.net/';
-      }
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  // STRICT DOMAIN ROUTING: Only show demo on nexossolutionsdemo.net
+  // DOMAIN ROUTING: Simple domain detection without aggressive monitoring
   const isDemoRequest = window.location.hostname.includes('nexossolutionsdemo.net');
   const isMasterAdminDomain = window.location.hostname.includes('nexossolutions.net') || !isDemoRequest;
-  
-  // Debug logging
-  console.log('🚀 NEXOS FIXED ROUTING:');
-  console.log('- Full URL:', window.location.href);
-  console.log('- Hostname:', window.location.hostname);
-  console.log('- Pathname:', window.location.pathname);
-  console.log('- Show Demo?', isDemoRequest);
-  console.log('- Show Master Admin?', isMasterAdminDomain);
   
   const [isAuthenticated, setIsAuthenticated] = React.useState(() => {
     return localStorage.getItem('nexos_master_auth') === 'authenticated';
