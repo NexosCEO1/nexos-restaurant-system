@@ -113,16 +113,19 @@ export default function MasterAdmin() {
   const handleTabChange = (value: string) => {
     console.log('🔍 MasterAdmin: Tab changing to:', value);
     console.log('🔍 MasterAdmin: Current activeTab:', activeTab);
+    console.log('🔍 MasterAdmin: Setting activeTab to:', value);
     setActiveTab(value);
   };
   
   // Debug effect to track state changes
   React.useEffect(() => {
     console.log('🔍 MasterAdmin: Component mounted, activeTab:', activeTab);
+    console.log('🔍 MasterAdmin: Component render at:', new Date().toISOString());
   }, []);
   
   React.useEffect(() => {
     console.log('🔍 MasterAdmin: activeTab state updated to:', activeTab);
+    console.log('🔍 MasterAdmin: State change at:', new Date().toISOString());
   }, [activeTab]);
 
   // Network Overview Query
