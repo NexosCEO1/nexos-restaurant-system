@@ -100,83 +100,94 @@ export default function DemoApp() {
 
   const nexosFeatures = [
     {
-      icon: Zap,
-      title: "Automatic POS Integration",
-      stats: "99.8% Accuracy",
-      description: "NEXOS automatically connects to ANY POS system (Toast, Clover, Square, Restaurant365) and extracts sales data, inventory levels, and transaction details in real-time. No manual data entry required - everything flows seamlessly from your POS to business intelligence platforms like Rosnet."
-    },
-    {
-      icon: Package,
-      title: "Intelligent Vendor Ordering",
-      stats: "96.3% Efficiency Gain",
-      description: "Revolutionary AI-powered vendor ordering that analyzes sales patterns, seasonal trends, and inventory levels to automatically generate and submit orders to vendors like Sysco, US Foods, and Food King. The system learns your restaurant's patterns and optimizes ordering to reduce waste and prevent stockouts."
+      icon: Building2,
+      title: "Universal POS Integration",
+      stats: "12+ POS Systems Supported",
+      description: "NEXOS seamlessly integrates with major POS platforms including Toast, Clover, Square, Vitabyte, Simphony Oracle, RPower, and Restaurant365. Our universal adapters eliminate the complexity of disconnected systems, providing unified data flow across your entire technology stack."
     },
     {
       icon: BarChart3,
-      title: "Real-time Data Validation",
-      stats: "127% Better Than Manual",
-      description: "Advanced validation algorithms continuously monitor data accuracy, completeness, and consistency across all systems. Automatically detects and corrects discrepancies, ensuring your business intelligence reports are always accurate and actionable."
+      title: "Advanced Analytics & Reporting",
+      stats: "Real-time Business Intelligence",
+      description: "Deploy comprehensive reporting and analytics that provide total operational visibility. Track sales performance, inventory levels, labor costs, and customer trends across all locations with customizable dashboards designed for restaurant operations."
     },
     {
-      icon: Calendar,
-      title: "Smart Prep List Generation",
-      stats: "23.1% Waste Reduction",
-      description: "AI-driven prep list creation that analyzes historical sales data, weather patterns, local events, and seasonal trends to predict exactly what items need to be prepared and in what quantities. Eliminates guesswork and dramatically reduces food waste."
+      icon: Zap,
+      title: "Payment Processing Integration",
+      stats: "Unified Payment Infrastructure",
+      description: "Integrate modern payment processing with your existing POS system. Support for credit cards, mobile payments, contactless transactions, and integrated tipping - all while maintaining compliance with PCI DSS standards."
+    },
+    {
+      icon: Package,
+      title: "Inventory & Order Management",
+      stats: "Automated Supply Chain",
+      description: "Streamline inventory tracking and vendor ordering with intelligent automation. Real-time stock levels, automated reorder points, and vendor management tools help optimize costs and prevent stockouts across your restaurant operations."
     },
     {
       icon: Users,
-      title: "Automated Labor Scheduling",
-      stats: "31% Labor Cost Savings",
-      description: "Intelligent scheduling system that optimizes staff schedules based on predicted sales volume, historical patterns, and business requirements. Ensures optimal coverage while minimizing labor costs and improving employee satisfaction."
+      title: "Staff Management & Scheduling",
+      stats: "Optimized Labor Costs",
+      description: "Comprehensive staff management tools including scheduling, time tracking, payroll integration, and performance analytics. Optimize labor costs while ensuring adequate coverage for peak service periods."
     },
     {
       icon: Shield,
-      title: "Military-Grade Security",
-      stats: "Enterprise-Level Protection",
-      description: "AES-256 encryption, real-time threat monitoring, comprehensive audit logging, and multi-factor authentication ensure your restaurant data is protected with the same security standards used by financial institutions and government agencies."
+      title: "Enterprise Security & Support",
+      stats: "24/7 Technical Support",
+      description: "Enterprise-grade security with AES-256 encryption, compliance reporting, and dedicated technical support. Our team provides implementation, training, and ongoing support to ensure your restaurant technology runs smoothly."
     }
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-950 dark:to-blue-950">
+    <div className="min-h-screen bg-white dark:bg-slate-950">
       {/* Hero Header */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-blue-600 to-purple-600 text-white">
-        <div className="absolute inset-0 bg-black/20"></div>
-        <div className="relative container mx-auto px-4 py-16">
-          <div className="text-center space-y-6">
-            <div className="flex items-center justify-center space-x-3 mb-4">
-              <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
-                <Utensils className="w-8 h-8" />
+      <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 text-white">
+        <div className="absolute inset-0 bg-black/30"></div>
+        <div className="relative container mx-auto px-4 py-20">
+          <div className="text-center space-y-8">
+            <div className="flex items-center justify-center space-x-4 mb-6">
+              <div className="w-16 h-16 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-sm border border-white/20">
+                <Building2 className="w-10 h-10" />
               </div>
-              <h1 className="text-5xl font-bold">NEXOS</h1>
+              <h1 className="text-6xl font-bold tracking-tight">NEXOS</h1>
             </div>
-            <p className="text-xl opacity-90 max-w-3xl mx-auto">
-              Next-Generation Restaurant Operating System
+            <p className="text-2xl font-light opacity-90 max-w-2xl mx-auto">
+              All-in-One Restaurant Technology Platform
             </p>
-            <p className="text-lg opacity-80 max-w-4xl mx-auto">
-              The world's first universal restaurant automation platform that eliminates manual processes, 
-              connects ANY POS system to ANY operational software, and delivers guaranteed ROI through 
-              intelligent automation.
+            <p className="text-lg opacity-80 max-w-5xl mx-auto leading-relaxed">
+              NEXOS provides enterprise-grade technology solutions to restaurants, chains, and franchises. 
+              Since our founding, we've delivered unified POS integration, automated operations, and intelligent 
+              business analytics — all under one platform designed for the demands of modern F&B operations.
             </p>
             
-            {/* Quick Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mt-8">
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-                <div className="text-2xl font-bold">247</div>
-                <div className="text-sm opacity-80">Active Stores</div>
+            {/* Trust Stats */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto mt-12">
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                <div className="text-3xl font-bold mb-1">2024</div>
+                <div className="text-sm opacity-80 uppercase tracking-wide">Founded Year</div>
               </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-                <div className="text-2xl font-bold">127%</div>
-                <div className="text-sm opacity-80">Efficiency Gain</div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                <div className="text-3xl font-bold mb-1">1</div>
+                <div className="text-sm opacity-80 uppercase tracking-wide">Year in Business</div>
               </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-                <div className="text-2xl font-bold">$15K</div>
-                <div className="text-sm opacity-80">Avg Monthly Savings</div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                <div className="text-3xl font-bold mb-1">500+</div>
+                <div className="text-sm opacity-80 uppercase tracking-wide">Active Customers</div>
               </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-                <div className="text-2xl font-bold">24/7</div>
-                <div className="text-sm opacity-80">Automated Operations</div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                <div className="text-3xl font-bold mb-1">100%</div>
+                <div className="text-sm opacity-80 uppercase tracking-wide">Customer Satisfaction</div>
               </div>
+            </div>
+
+            {/* Purpose Statement */}
+            <div className="max-w-4xl mx-auto mt-16 p-8 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10">
+              <h2 className="text-2xl font-semibold mb-4">Purpose-Built for the Demands of F&B</h2>
+              <p className="text-lg opacity-90 leading-relaxed">
+                At NEXOS, quality means reliability, speed, and control. Every product and service is tailored to the 
+                operational realities of restaurants, bars, cafés, and chains — not generic templates. Our ability to 
+                customize complex workflows, deploy advanced reporting, and integrate modern POS infrastructure makes 
+                us a trusted partner to growing restaurant operations.
+              </p>
             </div>
           </div>
         </div>
@@ -192,17 +203,27 @@ export default function DemoApp() {
 
           {/* System Overview Tab */}
           <TabsContent value="overview" className="space-y-8">
-            <div className="text-center space-y-4">
-              <h2 className="text-3xl font-bold text-foreground">
-                <Sparkles className="inline w-8 h-8 mr-2 text-primary" />
-                How NEXOS Transforms Restaurant Operations
+            <div className="text-center space-y-6 mb-12">
+              <h2 className="text-4xl font-bold text-slate-800 dark:text-slate-100">
+                What is our Goal
               </h2>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-                Click on any feature below to see how NEXOS automates your restaurant operations
+              <p className="text-xl text-slate-600 dark:text-slate-300 max-w-4xl mx-auto leading-relaxed">
+                NEXOS's mission is to enable restaurant groups and hospitality brands to scale profitably with a 
+                unified technology backbone. By eliminating the complexity of disconnected POS, payment, and 
+                operations software, we help our clients deliver better service, streamline costs, and gain total 
+                operational visibility — all while staying focused on what they do best: serving guests.
               </p>
-              <div className="flex items-center justify-center space-x-2 text-primary">
+            </div>
+            <div className="text-center space-y-4 mb-8">
+              <h3 className="text-2xl font-semibold text-slate-800 dark:text-slate-100">
+                Smart Systems for Better Business
+              </h3>
+              <p className="text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
+                Explore our comprehensive restaurant technology solutions designed for enterprise operations
+              </p>
+              <div className="flex items-center justify-center space-x-2 text-blue-600 dark:text-blue-400">
                 <Eye className="w-4 h-4" />
-                <span className="text-sm font-medium">Interactive Demo - Click Features to Explore</span>
+                <span className="text-sm font-medium">Click any solution to learn more</span>
               </div>
             </div>
 
