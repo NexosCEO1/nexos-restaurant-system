@@ -108,6 +108,18 @@ export default function MasterAdmin() {
   const [filterStatus, setFilterStatus] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState('overview');
+  
+  // Debug function to track tab changes
+  const handleTabChange = (value: string) => {
+    console.log('🔍 MasterAdmin: Tab changing to:', value);
+    console.log('🔍 MasterAdmin: Current activeTab:', activeTab);
+    setActiveTab(value);
+  };
+  
+  // Debug effect to track state changes
+  React.useEffect(() => {
+    console.log('🔍 MasterAdmin: activeTab state updated to:', activeTab);
+  }, [activeTab]);
 
   // Network Overview Query
   const { data: networkStats } = useQuery<NetworkStats>({
@@ -328,7 +340,7 @@ export default function MasterAdmin() {
       </div>
 
       {/* Main Content Tabs */}
-      <Tabs value={activeTab} onValueChange={setActiveTab} defaultValue="overview" className="space-y-4">
+      <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-4">
         <TabsList className="grid w-full grid-cols-5">
           <TabsTrigger value="overview">Network Overview</TabsTrigger>
           <TabsTrigger value="corporations">Corporations</TabsTrigger>
