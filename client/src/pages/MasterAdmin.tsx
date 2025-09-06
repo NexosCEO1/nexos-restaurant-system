@@ -328,7 +328,7 @@ export default function MasterAdmin() {
       </div>
 
       {/* Main Content Tabs */}
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
+      <Tabs value={activeTab} onValueChange={setActiveTab} defaultValue="overview" className="space-y-4">
         <TabsList className="grid w-full grid-cols-5">
           <TabsTrigger value="overview">Network Overview</TabsTrigger>
           <TabsTrigger value="corporations">Corporations</TabsTrigger>
