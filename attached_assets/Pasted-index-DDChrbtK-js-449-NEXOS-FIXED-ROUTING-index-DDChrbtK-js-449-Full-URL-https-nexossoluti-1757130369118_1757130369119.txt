@@ -1,0 +1,35 @@
+index-DDChrbtK.js:449 🚀 NEXOS FIXED ROUTING:
+index-DDChrbtK.js:449 - Full URL: https://nexossolutions.net/
+index-DDChrbtK.js:449 - Hostname: nexossolutions.net
+index-DDChrbtK.js:449 - Pathname: /
+index-DDChrbtK.js:449 - Show Demo? false
+index-DDChrbtK.js:449 - Show Master Admin? true
+index-DDChrbtK.js:388 Connecting to WebSocket: wss://nexossolutions.net/ws
+index-DDChrbtK.js:388 Connecting to WebSocket: wss://nexossolutions.net/ws
+index-DDChrbtK.js:388 WebSocket connected
+index-DDChrbtK.js:388 WebSocket message received: {type: 'connection', status: 'connected'}
+index-DDChrbtK.js:388 WebSocket connection confirmed
+index-DDChrbtK.js:388 WebSocket connected
+index-DDChrbtK.js:449 🚀 NEXOS FIXED ROUTING:
+index-DDChrbtK.js:449 - Full URL: https://nexossolutions.net/
+index-DDChrbtK.js:449 - Hostname: nexossolutions.net
+index-DDChrbtK.js:449 - Pathname: /
+index-DDChrbtK.js:449 - Show Demo? false
+index-DDChrbtK.js:449 - Show Master Admin? true
+index-DDChrbtK.js:388 WebSocket message received: {type: 'connection', status: 'connected'}
+index-DDChrbtK.js:388 WebSocket connection confirmed
+index-DDChrbtK.js:449 🚀 NEXOS FIXED ROUTING:
+index-DDChrbtK.js:449 - Full URL: https://nexossolutions.net/
+index-DDChrbtK.js:449 - Hostname: nexossolutions.net
+index-DDChrbtK.js:449 - Pathname: /
+index-DDChrbtK.js:449 - Show Demo? false
+index-DDChrbtK.js:449 - Show Master Admin? true
+favicon.ico:1   GET https://nexossolutions.net/favicon.ico 500 (Internal Server Error)
+index-DDChrbtK.js:388 WebSocket message received: {type: 'sync_status_update', operations: Array(3), systemHealth: {…}, timestamp: '2025-09-06T03:45:35.765Z'}
+index-DDChrbtK.js:449 🚀 NEXOS FIXED ROUTING:
+index-DDChrbtK.js:449 - Full URL: https://nexossolutions.net/
+index-DDChrbtK.js:449 - Hostname: nexossolutions.net
+index-DDChrbtK.js:449 - Pathname: /
+index-DDChrbtK.js:449 - Show Demo? false
+index-DDChrbtK.js:449 - Show Master Admin? true
+index-DDChrbtK.js:388 WebSocket message received: {type: 'sync_status_update', operations: Array(3), systemHealth: {…}, timestamp: '2025-09-06T03:45:35.765Z'}
