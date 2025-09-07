@@ -33,7 +33,7 @@ import {
   Settings,
   Globe
 } from 'lucide-react';
-import { calculateROI, calculateMonthlyPrice, formatCurrency, formatPercentage, pricingTiers } from '@/utils/pricing';
+import { calculateROI, calculateMonthlyPrice, formatCurrency, formatPercentage, pricingTiers, handleContactSales } from '@/utils/pricing';
 
 const NexosFeature = ({ 
   icon: Icon, 
@@ -167,20 +167,20 @@ export default function DemoApp() {
             {/* Trust Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto mt-12">
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-                <div className="text-3xl font-bold mb-1">2024</div>
-                <div className="text-sm opacity-80 uppercase tracking-wide">Founded Year</div>
+                <div className="text-3xl font-bold mb-1">12+</div>
+                <div className="text-sm opacity-80 uppercase tracking-wide">POS Systems</div>
               </div>
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-                <div className="text-3xl font-bold mb-1">1</div>
-                <div className="text-sm opacity-80 uppercase tracking-wide">Year in Business</div>
+                <div className="text-3xl font-bold mb-1">96%</div>
+                <div className="text-sm opacity-80 uppercase tracking-wide">Automation Accuracy</div>
               </div>
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-                <div className="text-3xl font-bold mb-1">500+</div>
-                <div className="text-sm opacity-80 uppercase tracking-wide">Active Customers</div>
+                <div className="text-3xl font-bold mb-1">47%</div>
+                <div className="text-sm opacity-80 uppercase tracking-wide">Labor Cost Savings</div>
               </div>
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-                <div className="text-3xl font-bold mb-1">100%</div>
-                <div className="text-sm opacity-80 uppercase tracking-wide">Customer Satisfaction</div>
+                <div className="text-3xl font-bold mb-1">24/7</div>
+                <div className="text-sm opacity-80 uppercase tracking-wide">Auto Operations</div>
               </div>
             </div>
 
@@ -688,6 +688,8 @@ export default function DemoApp() {
                           : 'variant-outline'
                       }`}
                       variant={tier.name === 'NEXOS Professional' ? 'default' : 'outline'}
+                      onClick={() => handleContactSales(tier.name)}
+                      data-testid={`contact-sales-${tier.name.toLowerCase().replace(/\s+/g, '-')}`}
                     >
                       {tier.name === 'NEXOS Professional' ? 'Get Started' : 'Contact Sales'}
                       <ArrowRight className="w-4 h-4 ml-2" />
@@ -708,7 +710,12 @@ export default function DemoApp() {
                     For large restaurant groups with 100+ locations, we offer custom enterprise solutions 
                     with dedicated support, custom integrations, and volume pricing.
                   </p>
-                  <Button variant="outline" className="border-purple-300 text-purple-700 hover:bg-purple-50 dark:border-purple-700 dark:text-purple-300">
+                  <Button 
+                    variant="outline" 
+                    className="border-purple-300 text-purple-700 hover:bg-purple-50 dark:border-purple-700 dark:text-purple-300"
+                    onClick={() => handleContactSales('NEXOS Enterprise')}
+                    data-testid="contact-enterprise-sales"
+                  >
                     Contact Enterprise Sales
                   </Button>
                 </CardContent>
