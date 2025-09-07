@@ -31,7 +31,8 @@ import {
   Smartphone,
   Wifi,
   Settings,
-  Globe
+  Globe,
+  ClipboardList
 } from 'lucide-react';
 import { calculateROI, calculateMonthlyPrice, formatCurrency, formatPercentage, pricingTiers, handleContactSales } from '@/utils/pricing';
 
@@ -124,9 +125,9 @@ export default function DemoApp() {
     },
     {
       icon: Package,
-      title: "Inventory & Order Management",
-      stats: "Automated Supply Chain",
-      description: "Streamline inventory tracking and vendor ordering with intelligent automation. Real-time stock levels, automated reorder points, and vendor management tools help optimize costs and prevent stockouts across your restaurant operations."
+      title: "Automated Staff Scheduling & Labor Optimization",
+      stats: "47% Labor Cost Reduction",
+      description: "Eliminate manual scheduling with AI-powered automation. NEXOS automatically creates optimal staff schedules based on sales forecasts, labor budgets, and employee availability - reducing manager scheduling time from 8 hours to 15 minutes per week while optimizing labor costs."
     },
     {
       icon: Users,
@@ -200,10 +201,11 @@ export default function DemoApp() {
 
       <div className="container mx-auto px-4 py-12">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
-          <TabsList className="grid w-full max-w-md mx-auto grid-cols-3">
+          <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-4">
             <TabsTrigger value="overview">System Overview</TabsTrigger>
             <TabsTrigger value="roi">ROI Calculator</TabsTrigger>
             <TabsTrigger value="pricing">Pricing Plans</TabsTrigger>
+            <TabsTrigger value="automation">Prep Automation</TabsTrigger>
           </TabsList>
 
           {/* System Overview Tab */}
@@ -718,6 +720,199 @@ export default function DemoApp() {
                   >
                     Contact Enterprise Sales
                   </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+
+          {/* Prep Automation Tab */}
+          <TabsContent value="automation" className="space-y-8">
+            <div className="text-center space-y-4">
+              <h2 className="text-3xl font-bold text-foreground">
+                <ClipboardList className="inline w-8 h-8 mr-2 text-primary" />
+                Automated Prep List Generation
+              </h2>
+              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+                Eliminate manual prep counting and reduce labor costs with intelligent automation
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+              <Card className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/20 dark:to-emerald-950/20 border-2 border-green-200 dark:border-green-800">
+                <CardHeader>
+                  <CardTitle className="flex items-center space-x-2 text-green-900 dark:text-green-100">
+                    <Clock className="w-6 h-6 text-green-600" />
+                    <span>Labor Savings</span>
+                  </CardTitle>
+                  <CardDescription className="text-green-700 dark:text-green-300">
+                    Dramatic reduction in manual prep work
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <div className="flex justify-between items-center p-3 bg-white/60 dark:bg-gray-800/60 rounded-lg">
+                      <span className="font-medium">Manual prep counting</span>
+                      <span className="text-red-600 font-bold">2.5 hours/day</span>
+                    </div>
+                    <div className="flex justify-between items-center p-3 bg-white/60 dark:bg-gray-800/60 rounded-lg">
+                      <span className="font-medium">With NEXOS automation</span>
+                      <span className="text-green-600 font-bold">5 minutes/day</span>
+                    </div>
+                    <div className="text-center p-4 bg-green-100 dark:bg-green-900/30 rounded-lg">
+                      <div className="text-2xl font-bold text-green-800 dark:text-green-200">96% Time Savings</div>
+                      <div className="text-sm text-green-600 dark:text-green-400">$847/month saved per location</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-950/20 dark:to-cyan-950/20 border-2 border-blue-200 dark:border-blue-800">
+                <CardHeader>
+                  <CardTitle className="flex items-center space-x-2 text-blue-900 dark:text-blue-100">
+                    <Sparkles className="w-6 h-6 text-blue-600" />
+                    <span>Intelligent Automation</span>
+                  </CardTitle>
+                  <CardDescription className="text-blue-700 dark:text-blue-300">
+                    AI-powered prep list generation
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    <div className="flex items-start space-x-3">
+                      <CheckCircle className="w-5 h-5 text-blue-500 mt-0.5" />
+                      <span className="text-sm">Automatically analyzes sales data and forecasts demand</span>
+                    </div>
+                    <div className="flex items-start space-x-3">
+                      <CheckCircle className="w-5 h-5 text-blue-500 mt-0.5" />
+                      <span className="text-sm">Accounts for seasonal trends and special events</span>
+                    </div>
+                    <div className="flex items-start space-x-3">
+                      <CheckCircle className="w-5 h-5 text-blue-500 mt-0.5" />
+                      <span className="text-sm">Adjusts for current inventory levels automatically</span>
+                    </div>
+                    <div className="flex items-start space-x-3">
+                      <CheckCircle className="w-5 h-5 text-blue-500 mt-0.5" />
+                      <span className="text-sm">Generates optimized prep quantities every morning at 5 AM</span>
+                    </div>
+                    <div className="flex items-start space-x-3">
+                      <CheckCircle className="w-5 h-5 text-blue-500 mt-0.5" />
+                      <span className="text-sm">Reduces food waste by 32% through precise calculations</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-gradient-to-br from-purple-50 to-violet-50 dark:from-purple-950/20 dark:to-violet-950/20 border-2 border-purple-200 dark:border-purple-800">
+                <CardHeader>
+                  <CardTitle className="flex items-center space-x-2 text-purple-900 dark:text-purple-100">
+                    <Target className="w-6 h-6 text-purple-600" />
+                    <span>Accuracy & Efficiency</span>
+                  </CardTitle>
+                  <CardDescription className="text-purple-700 dark:text-purple-300">
+                    Precision that eliminates guesswork
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-purple-800 dark:text-purple-200 mb-2">96.3%</div>
+                      <div className="text-sm text-purple-600 dark:text-purple-400">Prep Accuracy Rate</div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-sm">Over-prep reduction</span>
+                        <span className="font-medium text-purple-700 dark:text-purple-300">78%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-sm">Under-prep incidents</span>
+                        <span className="font-medium text-purple-700 dark:text-purple-300">-89%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-sm">Staff prep training time</span>
+                        <span className="font-medium text-purple-700 dark:text-purple-300">-95%</span>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-gradient-to-br from-orange-50 to-yellow-50 dark:from-orange-950/20 dark:to-yellow-950/20 border-2 border-orange-200 dark:border-orange-800">
+                <CardHeader>
+                  <CardTitle className="flex items-center space-x-2 text-orange-900 dark:text-orange-100">
+                    <DollarSign className="w-6 h-6 text-orange-600" />
+                    <span>Cost Impact</span>
+                  </CardTitle>
+                  <CardDescription className="text-orange-700 dark:text-orange-300">
+                    Real savings across your operation
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-white/60 dark:bg-gray-800/60 rounded-lg">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm font-medium">Labor cost reduction</span>
+                        <span className="text-lg font-bold text-orange-600">$847/month</span>
+                      </div>
+                      <div className="text-xs text-orange-500 mt-1">Per location</div>
+                    </div>
+                    <div className="p-3 bg-white/60 dark:bg-gray-800/60 rounded-lg">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm font-medium">Food waste savings</span>
+                        <span className="text-lg font-bold text-orange-600">$420/month</span>
+                      </div>
+                      <div className="text-xs text-orange-500 mt-1">Per location</div>
+                    </div>
+                    <div className="p-3 bg-orange-100 dark:bg-orange-900/30 rounded-lg">
+                      <div className="flex justify-between items-center">
+                        <span className="font-medium">Total Monthly Savings</span>
+                        <span className="text-xl font-bold text-orange-700 dark:text-orange-300">$1,267</span>
+                      </div>
+                      <div className="text-xs text-center text-orange-600 dark:text-orange-400 mt-2">ROI achieved in 2.1 months</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            <div className="max-w-4xl mx-auto">
+              <Card className="bg-gradient-to-r from-gray-50 to-slate-50 dark:from-gray-950 dark:to-slate-950 border-2 border-gray-200 dark:border-gray-800">
+                <CardContent className="p-8">
+                  <h3 className="text-2xl font-bold text-center mb-6 text-gray-900 dark:text-gray-100">
+                    🎯 How NEXOS Prep Automation Works
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="text-center space-y-3">
+                      <div className="w-16 h-16 mx-auto bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center">
+                        <BarChart3 className="w-8 h-8 text-blue-600" />
+                      </div>
+                      <h4 className="font-semibold text-gray-900 dark:text-gray-100">1. Data Analysis</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-300">AI analyzes historical sales, current inventory, and seasonal patterns to predict demand</p>
+                    </div>
+                    <div className="text-center space-y-3">
+                      <div className="w-16 h-16 mx-auto bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center">
+                        <ClipboardList className="w-8 h-8 text-green-600" />
+                      </div>
+                      <h4 className="font-semibold text-gray-900 dark:text-gray-100">2. Auto-Generation</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-300">System generates optimized prep lists every morning at 5 AM, automatically sent to kitchen staff</p>
+                    </div>
+                    <div className="text-center space-y-3">
+                      <div className="w-16 h-16 mx-auto bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center">
+                        <TrendingUp className="w-8 h-8 text-purple-600" />
+                      </div>
+                      <h4 className="font-semibold text-gray-900 dark:text-gray-100">3. Continuous Learning</h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-300">Machine learning continuously improves accuracy based on actual usage and feedback</p>
+                    </div>
+                  </div>
+                  <div className="text-center mt-8">
+                    <Button 
+                      onClick={() => handleContactSales('Prep Automation Demo')}
+                      className="bg-primary hover:bg-primary/90"
+                      data-testid="prep-automation-demo"
+                    >
+                      See Prep Automation in Action
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
             </div>
