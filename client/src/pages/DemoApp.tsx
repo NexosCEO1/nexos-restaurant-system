@@ -26,7 +26,12 @@ import {
   Utensils,
   PlayCircle,
   Eye,
-  MousePointer
+  MousePointer,
+  CreditCard,
+  Smartphone,
+  Wifi,
+  Settings,
+  Globe
 } from 'lucide-react';
 import { calculateROI, calculateMonthlyPrice, formatCurrency, formatPercentage, pricingTiers } from '@/utils/pricing';
 
