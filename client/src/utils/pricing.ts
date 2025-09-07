@@ -16,7 +16,7 @@ export const pricingTiers: PricingTier[] = [
     pricePerLocation: 2750,
     yearlyIncrease: 5,
     setupFee: 500,
-    features: ["Basic POS Integration", "Daily Reports", "Standard Support"]
+    features: ["Basic POS Integration", "Daily Reports", "Standard Support", "Automated Inventory Tracking"]
   },
   {
     name: "NEXOS Professional", 
@@ -25,7 +25,7 @@ export const pricingTiers: PricingTier[] = [
     pricePerLocation: 2400,
     yearlyIncrease: 5,
     setupFee: 750,
-    features: ["Multi-POS Support", "Advanced Analytics", "Prep Automation", "Priority Support"]
+    features: ["Everything in Essential", "Multi-POS Support", "Advanced Analytics", "Automated Prep Lists", "Automated Scheduling", "Priority Support"]
   },
   {
     name: "NEXOS Advanced",
@@ -34,7 +34,7 @@ export const pricingTiers: PricingTier[] = [
     pricePerLocation: 2100,
     yearlyIncrease: 5,
     setupFee: 1000,
-    features: ["Vendor Management", "Intelligent Ordering", "Custom Reports", "API Access"]
+    features: ["Everything in Professional", "Automated Vendor Management", "Intelligent Auto-Ordering", "Custom Reports", "API Access", "Labor Cost Optimization"]
   },
   {
     name: "NEXOS Elite",
@@ -43,7 +43,7 @@ export const pricingTiers: PricingTier[] = [
     pricePerLocation: 1950,
     yearlyIncrease: 5,
     setupFee: 1500,
-    features: ["Advanced Analytics", "Smart Ordering", "Multi-Brand Support", "Dedicated Account Manager"]
+    features: ["Everything in Advanced", "Predictive Analytics", "Smart Forecasting", "Multi-Brand Support", "Dedicated Account Manager", "Advanced Labor Analytics"]
   },
   {
     name: "NEXOS Enterprise",
@@ -52,7 +52,7 @@ export const pricingTiers: PricingTier[] = [
     pricePerLocation: 1800,
     yearlyIncrease: 5,
     setupFee: 0,
-    features: ["Custom Integration", "White-Label", "24/7 Support", "SLA Guarantee"]
+    features: ["Everything in Elite", "Custom Integrations", "White-Label Solutions", "24/7 Premium Support", "SLA Guarantee", "Enterprise Security", "Custom Automation Rules"]
   }
 ];
 
@@ -158,4 +158,13 @@ export function formatPercentage(value: number, showSign: boolean = true): strin
   
   const sign = showSign && value > 0 ? '+' : '';
   return `${sign}${value.toFixed(1)}%`;
+}
+
+// Contact sales functionality
+export function handleContactSales(tierName: string) {
+  const subject = `Interested in ${tierName} - NEXOS Restaurant Management`;
+  const body = `Hi NEXOS team,\n\nI'm interested in learning more about the ${tierName} plan for my restaurant operation.\n\nPlease contact me to discuss:\n- Pricing and implementation\n- Feature demonstrations\n- Integration with our existing systems\n\nThank you!`;
+  
+  const mailtoLink = `mailto:sales@nexossolutions.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.open(mailtoLink, '_blank');
 }
