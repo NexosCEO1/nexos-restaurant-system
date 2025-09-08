@@ -580,12 +580,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const analysis = await claudeService.analyzeCustomerFeedback(feedback, storeId);
       
       // Log security event for AI usage tracking
-      securityMonitoring.logSecurityEvent('ai_analysis', {
-        type: 'customer_feedback',
-        storeId,
-        confidence: analysis.confidence,
-        profitImpact: analysis.profitImpact
-      }, 'low');
+      securityMonitoring.logSecurityEvent({
+        eventType: 'ai_analysis',
+        severity: 'low',
+        details: {
+          type: 'customer_feedback',
+          storeId,
+          confidence: analysis.confidence,
+          profitImpact: analysis.profitImpact
+        }
+      });
       
       res.json(analysis);
     } catch (error) {
@@ -604,17 +608,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       // Get recent sales and inventory data for analysis
-      const salesData = await storage.getSalesData(storeId, 30); // Last 30 days
-      const inventoryData = await storage.getInventoryData(storeId, 7); // Last 7 days
+      const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+      const salesData = await storage.getSalesData(storeId, thirtyDaysAgo); // Last 30 days
+      const inventoryData = await storage.getInventoryData(storeId); // Current inventory
       
       const report = await claudeService.generateExecutiveReport(salesData, inventoryData, storeId);
       
       // Log high-value AI usage for enterprise tracking
-      securityMonitoring.logSecurityEvent('ai_executive_report', {
-        storeId,
-        reportType: 'comprehensive',
-        dataPoints: salesData.length + inventoryData.length
-      }, 'medium');
+      securityMonitoring.logSecurityEvent({
+        eventType: 'ai_executive_report',
+        severity: 'medium',
+        details: {
+          storeId,
+          reportType: 'comprehensive',
+          dataPoints: salesData.length + inventoryData.length
+        }
+      });
       
       res.json(report);
     } catch (error) {
@@ -635,10 +644,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const analysis = await claudeService.analyzeMarketTrends(marketData, competitorData, industry);
       
       // Log strategic intelligence usage
-      securityMonitoring.logSecurityEvent('ai_market_analysis', {
-        industry,
-        analysisType: 'competitive_intelligence'
-      }, 'medium');
+      securityMonitoring.logSecurityEvent({
+        eventType: 'ai_market_analysis',
+        severity: 'medium',
+        details: {
+          industry,
+          analysisType: 'competitive_intelligence'
+        }
+      });
       
       res.json(analysis);
     } catch (error) {
@@ -657,19 +670,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       // Get comprehensive menu performance data
-      const menuData = await storage.getMenuItems(storeId);
-      const salesData = await storage.getSalesData(storeId, timeframe);
-      const profitMargins = await storage.getProfitMargins(storeId);
+      // Note: Using inventory data as menu proxy until getMenuItems is implemented
+      const menuData = await storage.getInventoryData(storeId);
+      const timeframeDaysAgo = new Date(Date.now() - timeframe * 24 * 60 * 60 * 1000);
+      const salesData = await storage.getSalesData(storeId, timeframeDaysAgo);
+      // Note: Using sales data as profit margins proxy until getProfitMargins is implemented
+      const profitMargins = salesData;
       
       const optimization = await claudeService.optimizeMenuStrategy(menuData, salesData, profitMargins);
       
       // Log profit optimization analysis
-      securityMonitoring.logSecurityEvent('ai_menu_optimization', {
-        storeId,
-        menuItems: menuData.length,
-        timeframe,
-        projectedROI: optimization.profitImpactProjections?.totalImpact || 0
-      }, 'medium');
+      securityMonitoring.logSecurityEvent({
+        eventType: 'ai_menu_optimization',
+        severity: 'medium',
+        details: {
+          storeId,
+          menuItems: menuData.length,
+          timeframe,
+          projectedROI: optimization.profitImpactProjections?.totalImpact || 0
+        }
+      });
       
       res.json(optimization);
     } catch (error) {
@@ -690,18 +710,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let rawData = [];
       
       // Fetch appropriate data based on type
+      const timeframeDaysAgo = new Date(Date.now() - timeframe * 24 * 60 * 60 * 1000);
       switch (dataType) {
         case 'sales':
-          rawData = await storage.getSalesData(storeId, timeframe);
+          rawData = await storage.getSalesData(storeId, timeframeDaysAgo);
           break;
         case 'inventory':
-          rawData = await storage.getInventoryData(storeId, timeframe);
+          rawData = await storage.getInventoryData(storeId);
           break;
         case 'labor':
-          rawData = await storage.getLaborData(storeId, timeframe);
+          // Note: Using shifts data as labor proxy until getLaborData is implemented
+          rawData = await storage.getShiftsByStore(storeId, timeframeDaysAgo);
           break;
         case 'validation':
-          rawData = await storage.getValidationMetrics(storeId, timeframe);
+          rawData = await storage.getValidationMetrics(storeId, timeframeDaysAgo);
           break;
         default:
           return res.status(400).json({ error: 'Invalid dataType' });
@@ -710,12 +732,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const insights = await claudeService.generateDataInsights(dataType, rawData, context);
       
       // Log data intelligence usage
-      securityMonitoring.logSecurityEvent('ai_data_insights', {
-        dataType,
-        storeId,
-        recordsAnalyzed: rawData.length,
-        confidenceScore: insights.confidenceScore
-      }, 'low');
+      securityMonitoring.logSecurityEvent({
+        eventType: 'ai_data_insights',
+        severity: 'low',
+        details: {
+          dataType,
+          storeId,
+          recordsAnalyzed: rawData.length,
+          confidenceScore: insights.confidenceScore
+        }
+      });
       
       res.json(insights);
     } catch (error) {
@@ -737,12 +763,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Log operational AI assistance (higher priority for critical situations)
       const logLevel = urgency === 'critical' ? 'high' : urgency === 'high' ? 'medium' : 'low';
-      securityMonitoring.logSecurityEvent('ai_operational_guidance', {
-        urgency,
-        storeId,
-        situationType: situation.substring(0, 50), // First 50 chars for privacy
-        immediateActionsCount: guidance.immediateActions?.length || 0
-      }, logLevel);
+      securityMonitoring.logSecurityEvent({
+        eventType: 'ai_operational_guidance',
+        severity: logLevel,
+        details: {
+          urgency,
+          storeId,
+          situationType: situation.substring(0, 50), // First 50 chars for privacy
+          immediateActionsCount: guidance.immediateActions?.length || 0
+        }
+      });
       
       res.json(guidance);
     } catch (error) {
