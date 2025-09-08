@@ -28,9 +28,11 @@ import { registerAuthRoutes } from "./routes/authRoutes";
 import { registerMasterAdminRoutes } from "./routes/masterAdminRoutes";
 import adminSubscriptionRoutes from "./routes/adminSubscriptionRoutes";
 import { sendContactEmail, sendTestEmail } from "./sendgrid";
+import ClaudeIntelligenceService from "./ai-automation/claude-intelligence-service";
 
 const schedulingService = new AISchedulingService(storage);
 const dailyReportService = new DailySalesReportService();
+const claudeService = new ClaudeIntelligenceService();
 
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
@@ -543,6 +545,221 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Dashboard routes
   app.use('/api/dashboard', dashboardRoutes);
+
+  // 🧠 Claude AI Intelligence Routes for NEXOS Enterprise
+  
+  // Customer Feedback Analysis with Business Intelligence
+  app.post('/api/ai/analyze-feedback', async (req, res) => {
+    try {
+      const { feedback, storeId } = req.body;
+      
+      if (!feedback || !storeId) {
+        return res.status(400).json({ error: 'Missing feedback or storeId' });
+      }
+      
+      const analysis = await claudeService.analyzeCustomerFeedback(feedback, storeId);
+      
+      // Log security event for AI usage tracking
+      securityMonitoring.logSecurityEvent('ai_analysis', {
+        type: 'customer_feedback',
+        storeId,
+        confidence: analysis.confidence,
+        profitImpact: analysis.profitImpact
+      }, 'low');
+      
+      res.json(analysis);
+    } catch (error) {
+      console.error('Claude feedback analysis error:', error);
+      res.status(500).json({ error: 'Failed to analyze customer feedback' });
+    }
+  });
+
+  // Executive Business Intelligence Reports
+  app.post('/api/ai/executive-report', async (req, res) => {
+    try {
+      const { storeId, includeProjections = false } = req.body;
+      
+      if (!storeId) {
+        return res.status(400).json({ error: 'Missing storeId' });
+      }
+      
+      // Get recent sales and inventory data for analysis
+      const salesData = await storage.getSalesData(storeId, 30); // Last 30 days
+      const inventoryData = await storage.getInventoryData(storeId, 7); // Last 7 days
+      
+      const report = await claudeService.generateExecutiveReport(salesData, inventoryData, storeId);
+      
+      // Log high-value AI usage for enterprise tracking
+      securityMonitoring.logSecurityEvent('ai_executive_report', {
+        storeId,
+        reportType: 'comprehensive',
+        dataPoints: salesData.length + inventoryData.length
+      }, 'medium');
+      
+      res.json(report);
+    } catch (error) {
+      console.error('Claude executive report error:', error);
+      res.status(500).json({ error: 'Failed to generate executive report' });
+    }
+  });
+
+  // Market Intelligence and Competitive Analysis
+  app.post('/api/ai/market-analysis', async (req, res) => {
+    try {
+      const { marketData, competitorData, industry = 'restaurant' } = req.body;
+      
+      if (!marketData || !competitorData) {
+        return res.status(400).json({ error: 'Missing market or competitor data' });
+      }
+      
+      const analysis = await claudeService.analyzeMarketTrends(marketData, competitorData, industry);
+      
+      // Log strategic intelligence usage
+      securityMonitoring.logSecurityEvent('ai_market_analysis', {
+        industry,
+        analysisType: 'competitive_intelligence'
+      }, 'medium');
+      
+      res.json(analysis);
+    } catch (error) {
+      console.error('Claude market analysis error:', error);
+      res.status(500).json({ error: 'Failed to analyze market trends' });
+    }
+  });
+
+  // Menu Optimization with Profit Intelligence
+  app.post('/api/ai/optimize-menu', async (req, res) => {
+    try {
+      const { storeId, timeframe = 30 } = req.body;
+      
+      if (!storeId) {
+        return res.status(400).json({ error: 'Missing storeId' });
+      }
+      
+      // Get comprehensive menu performance data
+      const menuData = await storage.getMenuItems(storeId);
+      const salesData = await storage.getSalesData(storeId, timeframe);
+      const profitMargins = await storage.getProfitMargins(storeId);
+      
+      const optimization = await claudeService.optimizeMenuStrategy(menuData, salesData, profitMargins);
+      
+      // Log profit optimization analysis
+      securityMonitoring.logSecurityEvent('ai_menu_optimization', {
+        storeId,
+        menuItems: menuData.length,
+        timeframe,
+        projectedROI: optimization.profitImpactProjections?.totalImpact || 0
+      }, 'medium');
+      
+      res.json(optimization);
+    } catch (error) {
+      console.error('Claude menu optimization error:', error);
+      res.status(500).json({ error: 'Failed to optimize menu strategy' });
+    }
+  });
+
+  // Natural Language Data Insights Generation
+  app.post('/api/ai/data-insights', async (req, res) => {
+    try {
+      const { dataType, storeId, context, timeframe = 7 } = req.body;
+      
+      if (!dataType || !storeId) {
+        return res.status(400).json({ error: 'Missing dataType or storeId' });
+      }
+      
+      let rawData = [];
+      
+      // Fetch appropriate data based on type
+      switch (dataType) {
+        case 'sales':
+          rawData = await storage.getSalesData(storeId, timeframe);
+          break;
+        case 'inventory':
+          rawData = await storage.getInventoryData(storeId, timeframe);
+          break;
+        case 'labor':
+          rawData = await storage.getLaborData(storeId, timeframe);
+          break;
+        case 'validation':
+          rawData = await storage.getValidationMetrics(storeId, timeframe);
+          break;
+        default:
+          return res.status(400).json({ error: 'Invalid dataType' });
+      }
+      
+      const insights = await claudeService.generateDataInsights(dataType, rawData, context);
+      
+      // Log data intelligence usage
+      securityMonitoring.logSecurityEvent('ai_data_insights', {
+        dataType,
+        storeId,
+        recordsAnalyzed: rawData.length,
+        confidenceScore: insights.confidenceScore
+      }, 'low');
+      
+      res.json(insights);
+    } catch (error) {
+      console.error('Claude data insights error:', error);
+      res.status(500).json({ error: 'Failed to generate data insights' });
+    }
+  });
+
+  // Real-time Operational Guidance and Decision Support
+  app.post('/api/ai/operational-guidance', async (req, res) => {
+    try {
+      const { situation, urgency = 'medium', storeId } = req.body;
+      
+      if (!situation) {
+        return res.status(400).json({ error: 'Missing situation description' });
+      }
+      
+      const guidance = await claudeService.getOperationalGuidance(situation, urgency);
+      
+      // Log operational AI assistance (higher priority for critical situations)
+      const logLevel = urgency === 'critical' ? 'high' : urgency === 'high' ? 'medium' : 'low';
+      securityMonitoring.logSecurityEvent('ai_operational_guidance', {
+        urgency,
+        storeId,
+        situationType: situation.substring(0, 50), // First 50 chars for privacy
+        immediateActionsCount: guidance.immediateActions?.length || 0
+      }, logLevel);
+      
+      res.json(guidance);
+    } catch (error) {
+      console.error('Claude operational guidance error:', error);
+      res.status(500).json({ error: 'Failed to provide operational guidance' });
+    }
+  });
+
+  // AI Intelligence System Health Check
+  app.get('/api/ai/health', async (req, res) => {
+    try {
+      // Test basic Claude connectivity with a simple request
+      const testAnalysis = await claudeService.generateDataInsights('health_check', [{ test: true }], 'System health verification');
+      
+      res.json({
+        status: 'healthy',
+        model: 'claude-sonnet-4-20250514',
+        capabilities: [
+          'customer_feedback_analysis',
+          'executive_reporting',
+          'market_intelligence',
+          'menu_optimization',
+          'data_insights',
+          'operational_guidance'
+        ],
+        lastTest: new Date().toISOString(),
+        testConfidence: testAnalysis.confidenceScore
+      });
+    } catch (error) {
+      console.error('Claude health check failed:', error);
+      res.status(500).json({ 
+        status: 'unhealthy',
+        error: 'Claude AI service unavailable',
+        timestamp: new Date().toISOString()
+      });
+    }
+  });
 
   // Domain health check endpoint
   app.get('/health', (req, res) => {
