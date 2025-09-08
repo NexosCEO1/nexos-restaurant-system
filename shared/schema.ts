@@ -568,14 +568,6 @@ export const insertClientCredentialSchema = createInsertSchema(clientCredentials
 export const insertImplementationStepSchema = createInsertSchema(implementationSteps).omit({ id: true });
 export const insertImplementationNotificationSchema = createInsertSchema(implementationNotifications).omit({ id: true, sentAt: true });
 
-// Billing types
-export type Subscription = typeof subscriptions.$inferSelect;
-export type InsertSubscription = z.infer<typeof insertSubscriptionSchema>;
-export type BillingEvent = typeof billingEvents.$inferSelect;
-export type InsertBillingEvent = z.infer<typeof insertBillingEventSchema>;
-export type ServiceAgreement = typeof serviceAgreements.$inferSelect;
-export type InsertServiceAgreement = z.infer<typeof insertServiceAgreementSchema>;
-
 // Implementation types
 export type ImplementationRequest = typeof implementationRequests.$inferSelect;
 export type InsertImplementationRequest = z.infer<typeof insertImplementationRequestSchema>;
