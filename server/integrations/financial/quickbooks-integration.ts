@@ -45,7 +45,7 @@ export class QuickBooksIntegration extends IntegrationService {
     } catch (error) {
       return {
         success: false,
-        error: error.message,
+        error: error instanceof Error ? error.message : 'Unknown error',
         executionTime: Date.now() - startTime
       };
     }
@@ -123,7 +123,7 @@ export class QuickBooksIntegration extends IntegrationService {
       data: {
         syncedExpenses: qbExpenses.length,
         totalExpenseAmount: expenseData.reduce((sum, exp) => sum + exp.amount, 0),
-        categories: [...new Set(expenseData.map(exp => exp.category))]
+        categories: Array.from(new Set(expenseData.map(exp => exp.category)))
       },
       dataPoints: qbExpenses.length
     };
@@ -196,8 +196,8 @@ export class QuickBooksIntegration extends IntegrationService {
       success: true,
       data: {
         syncedVendors: qbVendors.length,
-        newVendors: qbVendors.filter(v => !v.Id).length,
-        updatedVendors: qbVendors.filter(v => v.Id).length
+        newVendors: qbVendors.filter((v: any) => !v.Id).length,
+        updatedVendors: qbVendors.filter((v: any) => v.Id).length
       },
       dataPoints: qbVendors.length
     };
@@ -209,7 +209,7 @@ export class QuickBooksIntegration extends IntegrationService {
       CustomerRef: { value: invoice.customerId || "1" },
       TxnDate: invoice.date,
       DueDate: invoice.dueDate,
-      Line: invoice.lineItems.map(item => ({
+      Line: invoice.lineItems.map((item: any) => ({
         Amount: item.amount,
         DetailType: "SalesItemLineDetail",
         SalesItemLineDetail: {
@@ -291,7 +291,7 @@ export class QuickBooksIntegration extends IntegrationService {
       return {
         healthy: false,
         responseTime: Date.now() - startTime,
-        lastError: error.message
+        lastError: error instanceof Error ? error.message : 'Unknown error'
       };
     }
   }
