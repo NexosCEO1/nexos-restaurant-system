@@ -38,6 +38,22 @@ const claudeService = new ClaudeIntelligenceService();
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
 
+  // Health check endpoint - responds quickly for deployment health checks
+  app.get('/health', (req, res) => {
+    res.status(200).json({ status: 'healthy', timestamp: new Date().toISOString() });
+  });
+
+  // Root health check for deployment
+  app.get('/', (req, res, next) => {
+    // Quick health check response for deployment validation
+    if (req.get('user-agent')?.toLowerCase().includes('health') || 
+        req.query.health === 'check') {
+      return res.status(200).json({ status: 'ok', service: 'NEXOS' });
+    }
+    // Otherwise continue to normal routing
+    next();
+  });
+
   // Domain-based routing middleware with enhanced debugging
   app.use((req, res, next) => {
     const host = req.get('host');
