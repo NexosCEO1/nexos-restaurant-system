@@ -27,6 +27,7 @@ import dashboardRoutes from './routes/dashboardRoutes';
 import { registerAuthRoutes } from "./routes/authRoutes";
 import { registerMasterAdminRoutes } from "./routes/masterAdminRoutes";
 import adminSubscriptionRoutes from "./routes/adminSubscriptionRoutes";
+import { registerEnterpriseIntegrationRoutes } from "./routes/enterpriseIntegrationRoutes";
 import { sendContactEmail, sendTestEmail } from "./sendgrid";
 import ClaudeIntelligenceService from "./ai-automation/claude-intelligence-service";
 
@@ -545,6 +546,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Dashboard routes
   app.use('/api/dashboard', dashboardRoutes);
+
+  // Enterprise Integration Management Routes
+  registerEnterpriseIntegrationRoutes(app);
 
   // 🧠 Claude AI Intelligence Routes for NEXOS Enterprise
   
