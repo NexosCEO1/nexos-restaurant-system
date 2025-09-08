@@ -103,19 +103,29 @@ export class EnterpriseIntegrationHub {
 
       return result;
     } catch (error) {
-      console.error(`Integration ${integrationName} failed:`, error);
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      console.error(`Integration ${integrationName} failed:`, errorMessage);
       
-      // Log integration failure
-      await this.logIntegrationActivity({
-        integration: integrationName,
-        operation,
-        storeId,
-        success: false,
-        error: error.message,
-        timestamp: new Date()
-      });
+      // Log integration failure with proper error handling
+      try {
+        await this.logIntegrationActivity({
+          integration: integrationName,
+          operation,
+          storeId,
+          success: false,
+          error: errorMessage,
+          timestamp: new Date()
+        });
+      } catch (logError) {
+        console.error('Failed to log integration activity:', logError instanceof Error ? logError.message : logError);
+      }
 
-      throw error;
+      // Return error response instead of throwing to prevent unhandled rejections
+      return {
+        success: false,
+        error: errorMessage,
+        executionTime: Date.now() - 1000 // Rough estimate
+      };
     }
   }
 
@@ -139,7 +149,7 @@ export class EnterpriseIntegrationHub {
           name,
           status: 'error',
           lastCheck: new Date(),
-          error: error.message
+          error: error instanceof Error ? error.message : 'Unknown error'
         });
       }
     }
