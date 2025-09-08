@@ -133,7 +133,7 @@ export class EnterpriseIntegrationHub {
   async getIntegrationHealth(): Promise<IntegrationHealthReport> {
     const healthChecks = [];
 
-    for (const [name, integration] of this.integrations) {
+    for (const [name, integration] of Array.from(this.integrations.entries())) {
       try {
         const health = await integration.healthCheck();
         healthChecks.push({
@@ -192,7 +192,7 @@ export class EnterpriseIntegrationHub {
         results.push({ ...operation, result, success: true });
         successCount++;
       } catch (error) {
-        results.push({ ...operation, error: error.message, success: false });
+        results.push({ ...operation, error: error instanceof Error ? error.message : 'Unknown error', success: false });
         errorCount++;
       }
     }
