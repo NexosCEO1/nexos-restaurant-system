@@ -548,7 +548,11 @@ export class UniversalPOSManager {
       })
     );
 
-    const results = healthChecks.map(check => check.status === 'fulfilled' ? check.value : { error: check.reason });
+    const results = healthChecks.map(check => 
+      check.status === 'fulfilled' 
+        ? check.value 
+        : { error: check.reason, status: 'error', storeId: 'unknown', posSystem: 'unknown' }
+    );
     
     return {
       overall: results.every(r => r.status === 'healthy') ? 'healthy' : 'degraded',
@@ -561,12 +565,12 @@ export class UniversalPOSManager {
 
   private getSystemSummary(results: any[]) {
     const systemCounts = results.reduce((acc, result) => {
-      const system = result.posSystem || 'unknown';
+      const system = result?.posSystem || 'unknown';
       if (!acc[system]) {
         acc[system] = { total: 0, healthy: 0 };
       }
       acc[system].total++;
-      if (result.status === 'healthy') {
+      if (result?.status === 'healthy') {
         acc[system].healthy++;
       }
       return acc;
