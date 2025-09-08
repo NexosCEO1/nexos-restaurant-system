@@ -6,8 +6,8 @@ export abstract class IntegrationService {
   abstract name: string;
   abstract rateLimit: number; // requests per minute
 
-  abstract async execute(operation: string, data: any, storeId?: string): Promise<IntegrationResult>;
-  abstract async healthCheck(): Promise<HealthCheckResult>;
+  abstract execute(operation: string, data: any, storeId?: string): Promise<IntegrationResult>;
+  abstract healthCheck(): Promise<HealthCheckResult>;
   abstract getRateLimit(): number;
 }
 
@@ -130,7 +130,7 @@ export class IntegrationAuthManager {
   }
 
   private getEnvKeyForIntegration(integrationName: string): string {
-    const keyMap = {
+    const keyMap: Record<string, string> = {
       'quickbooks': 'QUICKBOOKS_CLIENT_ID',
       'adp': 'ADP_CLIENT_ID',
       'paychex': 'PAYCHEX_API_KEY',
