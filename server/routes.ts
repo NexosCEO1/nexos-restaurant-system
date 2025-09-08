@@ -581,7 +581,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Log security event for AI usage tracking
       securityMonitoring.logSecurityEvent({
-        eventType: 'ai_analysis',
+        eventType: 'system_operation',
         severity: 'low',
         details: {
           type: 'customer_feedback',
@@ -616,7 +616,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Log high-value AI usage for enterprise tracking
       securityMonitoring.logSecurityEvent({
-        eventType: 'ai_executive_report',
+        eventType: 'system_operation',
         severity: 'medium',
         details: {
           storeId,
@@ -645,7 +645,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Log strategic intelligence usage
       securityMonitoring.logSecurityEvent({
-        eventType: 'ai_market_analysis',
+        eventType: 'system_operation',
         severity: 'medium',
         details: {
           industry,
@@ -681,7 +681,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Log profit optimization analysis
       securityMonitoring.logSecurityEvent({
-        eventType: 'ai_menu_optimization',
+        eventType: 'system_operation',
         severity: 'medium',
         details: {
           storeId,
@@ -733,7 +733,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Log data intelligence usage
       securityMonitoring.logSecurityEvent({
-        eventType: 'ai_data_insights',
+        eventType: 'system_operation',
         severity: 'low',
         details: {
           dataType,
@@ -764,7 +764,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Log operational AI assistance (higher priority for critical situations)
       const logLevel = urgency === 'critical' ? 'high' : urgency === 'high' ? 'medium' : 'low';
       securityMonitoring.logSecurityEvent({
-        eventType: 'ai_operational_guidance',
+        eventType: 'system_operation',
         severity: logLevel,
         details: {
           urgency,
