@@ -1,4 +1,4 @@
-import { IntegrationService, IntegrationResult, HealthCheckResult } from '../enterprise-integration-hub';
+import { IntegrationService, IntegrationResult, HealthCheckResult } from '../base/integration-base';
 
 // QuickBooks Online Integration for NEXOS Enterprise
 // Automated financial reporting and accounting synchronization

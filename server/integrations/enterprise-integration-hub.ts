@@ -1,6 +1,17 @@
 // NEXOS Enterprise Integration Hub - Universal Platform Connector
 // Manages all third-party integrations for 10,000+ restaurant locations
 
+import {
+  IntegrationService,
+  IntegrationResult,
+  IntegrationActivity,
+  IntegrationHealthReport,
+  BatchOperation,
+  BatchIntegrationResult,
+  RateLimiter,
+  IntegrationAuthManager
+} from './base/integration-base';
+
 export class EnterpriseIntegrationHub {
   private integrations: Map<string, IntegrationService> = new Map();
   private rateLimiters: Map<string, RateLimiter> = new Map();
@@ -8,43 +19,37 @@ export class EnterpriseIntegrationHub {
 
   constructor() {
     this.authManager = new IntegrationAuthManager();
-    this.initializeIntegrations();
     console.log('🚀 Enterprise Integration Hub: INITIALIZED');
     console.log('🔗 Universal Platform Connector: ACTIVE');
     console.log('📈 Scalable to 10,000+ locations worldwide');
+    // Integrations will be initialized lazily when first accessed
   }
 
-  private initializeIntegrations() {
-    // Financial Systems
-    this.registerIntegration('quickbooks', new QuickBooksIntegration());
-    this.registerIntegration('xero', new XeroIntegration());
-    
-    // Payroll Systems
-    this.registerIntegration('adp', new ADPIntegration());
-    this.registerIntegration('paychex', new PaychexIntegration());
-    
-    // Enhanced Vendor Systems
-    this.registerIntegration('pfg_enhanced', new PFGEnhancedIntegration());
-    this.registerIntegration('sysco', new SyscoIntegration());
-    
-    // Delivery Platforms
-    this.registerIntegration('doordash', new DoorDashIntegration());
-    this.registerIntegration('ubereats', new UberEatsIntegration());
-    this.registerIntegration('grubhub', new GrubHubIntegration());
-    
-    // Analytics & Intelligence
-    this.registerIntegration('google_analytics', new GoogleAnalyticsIntegration());
-    this.registerIntegration('google_ads', new GoogleAdsIntegration());
-    
-    // HR & Workforce Management
-    this.registerIntegration('bamboohr', new BambooHRIntegration());
-    this.registerIntegration('when_i_work', new WhenIWorkIntegration());
-    
-    // Customer Engagement
-    this.registerIntegration('mailchimp', new MailchimpIntegration());
-    this.registerIntegration('twilio', new TwilioIntegration());
-    
-    console.log(`✅ Registered ${this.integrations.size} enterprise integrations`);
+  private async ensureIntegrationLoaded(integrationName: string): Promise<void> {
+    if (this.integrations.has(integrationName)) {
+      return; // Already loaded
+    }
+
+    try {
+      let integrationClass: any;
+      
+      // Lazy load specific integrations only when needed
+      switch (integrationName) {
+        case 'quickbooks':
+          const { QuickBooksIntegration } = await import('./financial/quickbooks-integration');
+          integrationClass = QuickBooksIntegration;
+          break;
+        default:
+          throw new Error(`Integration '${integrationName}' not available`);
+      }
+
+      const service = new integrationClass();
+      this.registerIntegration(integrationName, service);
+      console.log(`✅ Lazy loaded integration: ${integrationName}`);
+    } catch (error) {
+      console.error(`❌ Failed to load integration '${integrationName}':`, error instanceof Error ? error.message : error);
+      throw error;
+    }
   }
 
   private registerIntegration(name: string, service: IntegrationService) {
@@ -60,9 +65,12 @@ export class EnterpriseIntegrationHub {
     storeId?: string
   ): Promise<IntegrationResult> {
     try {
+      // Ensure integration is loaded before using it
+      await this.ensureIntegrationLoaded(integrationName);
+      
       const integration = this.integrations.get(integrationName);
       if (!integration) {
-        throw new Error(`Integration '${integrationName}' not found`);
+        throw new Error(`Integration '${integrationName}' not found after loading`);
       }
 
       // Rate limiting protection
@@ -202,165 +210,11 @@ export class EnterpriseIntegrationHub {
   }
 }
 
-// Base integration service interface
-export abstract class IntegrationService {
-  abstract name: string;
-  abstract rateLimit: number; // requests per minute
 
-  abstract async execute(operation: string, data: any, storeId?: string): Promise<IntegrationResult>;
-  abstract async healthCheck(): Promise<HealthCheckResult>;
-  abstract getRateLimit(): number;
-}
-
-// Rate limiter for enterprise-grade API protection
-export class RateLimiter {
-  private requests: number[] = [];
-  private maxRequests: number;
-  private timeWindow: number = 60000; // 1 minute
-
-  constructor(maxRequestsPerMinute: number) {
-    this.maxRequests = maxRequestsPerMinute;
-  }
-
-  canExecute(): boolean {
-    const now = Date.now();
-    this.requests = this.requests.filter(time => now - time < this.timeWindow);
-    
-    if (this.requests.length < this.maxRequests) {
-      this.requests.push(now);
-      return true;
-    }
-    
-    return false;
-  }
-
-  getStatus(): RateLimitStatus {
-    const now = Date.now();
-    this.requests = this.requests.filter(time => now - time < this.timeWindow);
-    
-    return {
-      currentRequests: this.requests.length,
-      maxRequests: this.maxRequests,
-      resetTime: new Date(now + this.timeWindow),
-      canExecute: this.requests.length < this.maxRequests
-    };
-  }
-}
-
-// Enterprise authentication manager
-export class IntegrationAuthManager {
-  private authCache: Map<string, AuthToken> = new Map();
-
-  async validateAuth(integrationName: string, storeId?: string): Promise<boolean> {
-    const cacheKey = `${integrationName}_${storeId || 'global'}`;
-    const cached = this.authCache.get(cacheKey);
-    
-    if (cached && cached.expiresAt > new Date()) {
-      return true;
-    }
-
-    // In real implementation, validate against stored credentials
-    // For now, assume valid if environment variables exist
-    const envKey = this.getEnvKeyForIntegration(integrationName);
-    return !!process.env[envKey];
-  }
-
-  private getEnvKeyForIntegration(integrationName: string): string {
-    const keyMap = {
-      'quickbooks': 'QUICKBOOKS_CLIENT_ID',
-      'adp': 'ADP_CLIENT_ID',
-      'paychex': 'PAYCHEX_API_KEY',
-      'doordash': 'DOORDASH_DEVELOPER_ID',
-      'ubereats': 'UBEREATS_CLIENT_ID',
-      'google_analytics': 'GOOGLE_ANALYTICS_API_KEY',
-      'bamboohr': 'BAMBOOHR_API_KEY',
-      'pfg_enhanced': 'PFG_API_KEY'
-    };
-    
-    return keyMap[integrationName] || `${integrationName.toUpperCase()}_API_KEY`;
-  }
-}
-
-// Type definitions for enterprise integrations
-export interface IntegrationResult {
-  success: boolean;
-  data?: any;
-  error?: string;
-  dataPoints?: number;
-  executionTime?: number;
-}
-
-export interface HealthCheckResult {
-  healthy: boolean;
-  responseTime?: number;
-  errorRate?: number;
-  lastError?: string;
-}
-
-export interface IntegrationActivity {
-  integration: string;
-  operation: string;
-  storeId?: string;
-  success: boolean;
-  executionTime?: number;
-  dataPoints?: number;
-  error?: string;
-  timestamp: Date;
-}
-
-export interface IntegrationHealthReport {
-  overallHealth: 'healthy' | 'degraded' | 'unhealthy';
-  healthyIntegrations: number;
-  totalIntegrations: number;
-  integrations: any[];
-  lastUpdated: Date;
-}
-
-export interface BatchOperation {
-  operation: string;
-  data: any;
-  storeId?: string;
-}
-
-export interface BatchIntegrationResult {
-  integration: string;
-  totalOperations: number;
-  successCount: number;
-  errorCount: number;
-  results: any[];
-  totalExecutionTime: number;
-  averageExecutionTime: number;
-  successRate: number;
-}
-
-export interface AuthToken {
-  token: string;
-  expiresAt: Date;
-  refreshToken?: string;
-}
-
-export interface RateLimitStatus {
-  currentRequests: number;
-  maxRequests: number;
-  resetTime: Date;
-  canExecute: boolean;
-}
-
-// Import placeholder classes (will be implemented next)
-import { QuickBooksIntegration } from './financial/quickbooks-integration';
-import { XeroIntegration } from './financial/xero-integration';
-import { ADPIntegration } from './payroll/adp-integration';
-import { PaychexIntegration } from './payroll/paychex-integration';
-import { PFGEnhancedIntegration } from './vendor/pfg-enhanced-integration';
-import { SyscoIntegration } from './vendor/sysco-integration';
-import { DoorDashIntegration } from './delivery/doordash-integration';
-import { UberEatsIntegration } from './delivery/ubereats-integration';
-import { GrubHubIntegration } from './delivery/grubhub-integration';
-import { GoogleAnalyticsIntegration } from './analytics/google-analytics-integration';
-import { GoogleAdsIntegration } from './analytics/google-ads-integration';
-import { BambooHRIntegration } from './hr/bamboohr-integration';
-import { WhenIWorkIntegration } from './hr/wheniwork-integration';
-import { MailchimpIntegration } from './customer/mailchimp-integration';
-import { TwilioIntegration } from './customer/twilio-integration';
+// Lazy import functions to prevent circular dependencies and startup crashes
+const getQuickBooksIntegration = async () => {
+  const { QuickBooksIntegration } = await import('./financial/quickbooks-integration');
+  return QuickBooksIntegration;
+};
 
 export default EnterpriseIntegrationHub;
