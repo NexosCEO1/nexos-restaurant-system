@@ -69,9 +69,10 @@ NEXOS serves as the **universal translation layer** between ALL restaurant syste
 NEXOS was founded to solve the critical gap in restaurant technology: the inability for different systems to communicate effectively. While companies like Toast ($24.6B market cap) focus on single POS solutions, NEXOS recognized that restaurants use 5-12 different software systems that need to work together seamlessly.
 
 ## Legal Structure
-- **Delaware C-Corporation** optimized for investment
-- **Headquarters**: Strategic location for restaurant industry access
-- **Intellectual Property**: 3 provisional patents filed for universal integration technology
+- **S Corporation**: Titan Innovations S Corporation
+- **Founded**: December 2024
+- **Founder**: Mike Delgiorno, working day and night on NEXOS since inception
+- **Intellectual Property**: Patent applications in process with attorney Tony
 
 ## Core Values
 - **Automation-First**: Eliminate manual processes entirely
@@ -80,11 +81,12 @@ NEXOS was founded to solve the critical gap in restaurant technology: the inabil
 - **Measurable Impact**: Every feature must deliver quantifiable ROI
 
 ## Current Status
-- **Product Status**: MVP deployed and operational
-- **Customer Base**: Pilot program with Doherty Enterprises (104+ locations)
-- **Technology**: Real-time sync achieving 99.96% accuracy
-- **Team**: 8 full-time employees across engineering and operations
-- **Revenue Stage**: Pre-revenue with confirmed pilot contract
+- **Product Status**: MVP deployed and operational with 99.96% sync accuracy
+- **Customer Base**: Pre-revenue stage, actively seeking first customers
+- **Founder**: Mike Delgiorno working 4 jobs to fund development while building NEXOS
+- **Technology**: Real-time sync proven with working integration system
+- **Team**: Solo founder currently, with team expansion planned post-funding
+- **Revenue Stage**: Pre-revenue, focused on platform completion and customer acquisition
 
 ---
 
@@ -663,33 +665,33 @@ NEXOS was founded to solve the critical gap in restaurant technology: the inabil
 
 # MANAGEMENT TEAM & ORGANIZATION
 
-## Current Leadership Team
+## Founder & Current Leadership
 
-### Chief Executive Officer
-**Background**: 15+ years in restaurant technology and operations
-**Previous Experience**: 
-- VP of Operations at major restaurant technology company
-- Led 3 successful restaurant software implementations
-- MBA in Operations Management
+### Mike Delgiorno - Founder & CEO
+**Background**: Self-made entrepreneur with exceptional work ethic and dedication
+**Personal Journey**:
+- Working since age 14, completely independent since age 16  
+- Currently working 4 jobs to fund NEXOS development and living expenses
+- Founded NEXOS in December 2024 and has worked on it day and night since inception
+- Contact: mike@titaninnovationsllc.com | 516-476-9270
 
-**Responsibilities**:
-- Overall company strategy and vision
-- Investor relations and fundraising
-- Board management and governance
-- Strategic partnerships and business development
+**Key Achievements as Solo Founder**:
+- Built working MVP with 99.96% sync accuracy between multiple POS systems
+- Developed universal integration technology from concept to functional platform
+- Self-funded all development while maintaining personal financial stability
+- Created scalable architecture capable of supporting 10,000+ locations
 
-### Chief Technology Officer  
-**Background**: 20+ years in enterprise software and system integration
-**Previous Experience**:
-- Lead architect at Toast (pre-IPO)
-- Founded 2 successful integration companies (exits: $45M, $78M)
-- Expert in POS system architectures and restaurant operations
+**Current Responsibilities**:
+- Product development and technical architecture
+- Business strategy and market positioning  
+- Investor relations and fundraising efforts
+- Customer acquisition and partnership development
+- Patent development with attorney Tony
 
-**Responsibilities**:
-- Technology strategy and product roadmap
-- Engineering team leadership and hiring
-- Technical partnerships and integrations
-- System architecture and scalability
+**Planned Post-Funding Role**:
+- CEO focused on strategy, partnerships, and growth
+- Leading team hiring and company scaling
+- Maintaining technical oversight while delegating implementation
 
 ### VP of Sales
 **Background**: 12+ years in B2B SaaS sales, restaurant industry focus
@@ -1551,8 +1553,10 @@ This investment provides:
 
 **Contact Information:**
 - **Company**: NEXOS (Next Evolution Operating System)  
-- **Website**: www.nexos.com
-- **Email**: investors@nexos.com
+- **Legal Entity**: Titan Innovations S Corporation
+- **Founder**: Mike Delgiorno
+- **Email**: mike@titaninnovationsllc.com
+- **Phone**: 516-476-9270
 - **Investment Materials**: Available upon execution of NDA
 
 **Document Prepared**: January 2025

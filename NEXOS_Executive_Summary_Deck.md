@@ -10,9 +10,9 @@
 
 **Mission**: Eliminate manual processes and create complete automation across the entire restaurant technology ecosystem
 
-**Founded**: 2024 | **Team**: 8 employees | **Status**: MVP deployed, pilot customer active
+**Founded**: December 2024 | **Team**: Solo founder | **Status**: MVP deployed, pre-revenue
 
-**Headquarters**: Strategic US location | **Legal**: Delaware C-Corporation
+**Headquarters**: US | **Legal**: S Corporation (Titan Innovations)
 
 ---
 
@@ -92,20 +92,22 @@
 ## SLIDE 6: TRACTION & VALIDATION
 
 ### Proven Technology
-- **99.96% sync accuracy** in live production
+- **99.96% sync accuracy** in working MVP system
 - **Real-time data processing** across multiple POS systems
 - **Automated vendor ordering** achieving 96.3% accuracy
 - **127% efficiency improvement** vs manual processes
 
-### Customer Validation
-- **Pilot Customer**: Doherty Enterprises (104+ locations)
-- **Documented ROI**: Measurable waste reduction and cost savings
-- **Strong Pipeline**: Multiple enterprise prospects in evaluation
+### Founder Dedication
+- **Solo Founder**: Mike Delgiorno working day and night since December 2024
+- **Self-Funded**: Working 4 jobs to bootstrap development
+- **Patent Process**: Working with attorney Tony on IP protection
+- **Customer Pipeline**: Actively seeking first customers to validate technology
 
 ### Product Status
-- **MVP Deployed**: Operational with real customer data
-- **Core Integrations**: Toast, TRAY POS systems active
-- **Platform Ready**: Scalable architecture for 10,000+ locations
+- **MVP Deployed**: Functional system demonstrating 99.96% sync accuracy
+- **Core Integrations**: Toast, TRAY POS adapters developed and tested
+- **Pre-Revenue**: Actively seeking first paying customers
+- **Platform Ready**: Scalable architecture built for enterprise deployment
 
 ---
 
@@ -150,32 +152,30 @@
 
 ## SLIDE 9: MANAGEMENT TEAM
 
-### Leadership Team
+### Founder & Leadership
 
-**Chief Executive Officer**
-- 15+ years restaurant technology and operations
-- VP Operations at major restaurant tech company
-- Led 3 successful restaurant software implementations
+**Mike Delgiorno - Founder & CEO**
+- Self-made entrepreneur with exceptional dedication and work ethic
+- Working since age 14, independent since age 16
+- Currently working 4 jobs to fund NEXOS development
+- Built working MVP achieving 99.96% sync accuracy as solo founder
+- Working day and night on NEXOS since founding in December 2024
 
-**Chief Technology Officer**  
-- 20+ years enterprise software and system integration
-- Lead architect at Toast (pre-IPO)
-- Founded 2 successful integration companies (exits: $45M, $78M)
+**Current Development Status**
+- Solo founder bootstrapping all development and funding
+- Working with attorney Tony on patent applications
+- Actively seeking first customers while completing platform
 
-**VP of Sales**
-- 12+ years B2B SaaS sales, restaurant industry focus
-- Regional Sales Director at Restaurant365 ($20M ARR managed)
-- Consistent top 10% sales performer
+**Post-Funding Team Building Plan**
+- **CTO**: Hire experienced integration architect (15+ years)
+- **VP Sales**: Restaurant industry B2B SaaS veteran
+- **VP Operations**: Multi-unit restaurant operations expert
+- **Engineering Team**: 8 integration and development specialists
 
-**VP of Operations**
-- 10+ years restaurant operations and process optimization
-- Operations Manager at multi-unit restaurant group (85 locations)
-- Expert in food service automation and waste reduction
-
-### Advisory Board
-- Former CEO of major restaurant chain (500+ locations)
-- Former CTO of successful restaurant technology company (IPO exit)
-- Former Managing Director at top-tier venture capital firm
+### Advisory Board (To Be Recruited)
+- **Target**: Former restaurant chain CEO for industry credibility
+- **Target**: Restaurant technology executive for technical guidance
+- **Target**: B2B SaaS investor for growth strategy and fundraising
 
 ---
 
@@ -260,9 +260,11 @@
 
 ### Contact Information
 **Series A Investment Opportunity**
-- **Email**: investors@nexos.com
+- **Founder**: Mike Delgiorno
+- **Email**: mike@titaninnovationsllc.com
+- **Phone**: 516-476-9270
 - **Amount**: $12M for 25% equity
-- **Use**: 24-month runway to profitability
+- **Use**: 24-month runway to profitability and team building
 - **Expected Return**: 30x multiple, 150% IRR
 
 **Investment materials available upon execution of NDA**

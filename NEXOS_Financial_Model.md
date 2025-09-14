@@ -47,13 +47,15 @@
 
 ### Annual Recurring Revenue (ARR) Build-Up
 
-#### Year 1: $2,400,000
+#### Year 1: $2,400,000 (Starting from $0 - Pre-Revenue)
 | Quarter | New Customers | New Locations | Quarterly ARR | Cumulative ARR |
 |---|---|---|---|---|
-| Q1 | 2 | 33 | $594,000 | $594,000 |
-| Q2 | 2 | 33 | $594,000 | $1,188,000 |
-| Q3 | 2 | 33 | $594,000 | $1,782,000 |
-| Q4 | 2 | 34 | $612,000 | $2,394,000 |
+| Q1 | 1 | 25 | $450,000 | $450,000 |
+| Q2 | 2 | 50 | $900,000 | $1,350,000 |
+| Q3 | 3 | 75 | $1,125,000 | $2,025,000 |
+| Q4 | 2 | 25 | $375,000 | $2,400,000 |
+
+**Note**: Projections assume customer acquisition begins after Series A funding and team building in Q1
 
 #### Year 2: $12,800,000
 | Quarter | New Customers | New Locations | Quarterly ARR | Cumulative ARR |
@@ -447,5 +449,6 @@
 
 *This financial model is based on management projections and market analysis. Actual results may vary materially from these projections. All financial data is in USD and prepared according to GAAP principles.*
 
-**Model Prepared**: January 2025 | **Version**: 1.0 Series A
-**Last Updated**: Current date | **Contact**: investors@nexos.com
+**Model Prepared**: January 2025 | **Version**: 1.0 Series A  
+**Last Updated**: Current date | **Contact**: mike@titaninnovationsllc.com  
+**Founder**: Mike Delgiorno | **Phone**: 516-476-9270
