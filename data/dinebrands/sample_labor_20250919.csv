@@ -1,0 +1,5 @@
+employee_id,employee_name,position,clock_in,clock_out,hours_worked,hourly_rate
+EMP_001,Sarah Johnson,Server,2025-09-19 06:00:00,2025-09-19 14:00:00,8,16.50
+EMP_002,Mike Rodriguez,Cook,2025-09-19 05:30:00,2025-09-19 13:30:00,8,18.00
+EMP_003,Emily Chen,Manager,2025-09-19 07:00:00,2025-09-19 16:00:00,9,22.50
+EMP_004,David Wilson,Host,2025-09-19 10:00:00,2025-09-19 18:00:00,8,15.00

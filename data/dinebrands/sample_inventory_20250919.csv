@@ -1,0 +1,6 @@
+item_id,item_name,category,quantity,unit,cost,last_updated
+IHOP_001,Pancake Mix,Dry Goods,50,lbs,12.50,2025-09-19 06:00:00
+IHOP_002,Syrup - Maple,Condiments,25,bottles,8.99,2025-09-19 06:00:00  
+IHOP_003,Eggs - Grade AA,Dairy,144,count,24.99,2025-09-19 06:00:00
+IHOP_004,Bacon,Meat,10,lbs,45.00,2025-09-19 06:00:00
+IHOP_005,Coffee Beans,Beverages,5,lbs,18.99,2025-09-19 06:00:00

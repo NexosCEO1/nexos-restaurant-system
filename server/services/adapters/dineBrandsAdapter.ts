@@ -1,6 +1,8 @@
 // Dine Brands POS Adapter - Enterprise IHOP/Applebee's Integration
 // Optimized for Dine Brands enterprise operations with enhanced employee management
+// Supports both API and local file data sources
 import { BasePOSAdapter, UniversalSalesData, UniversalInventoryData, UniversalLaborData, POSAdapterFactory } from './basePOSAdapter';
+import { DineBrandsFileProcessor, DineBrandsFileConfig } from '../dineBrandsFileProcessor';
 
 export interface DineBrandsEmployeeClockData {
   employeeId: string;
@@ -76,10 +78,13 @@ export interface DineBrandsKitchenData {
 
 export class DineBrandsAdapter extends BasePOSAdapter {
   private brandSpecificEndpoints: Map<string, string> = new Map();
+  private fileProcessor?: DineBrandsFileProcessor;
+  private useLocalFiles: boolean = false;
   
   constructor() {
     super('dinebrands');
     this.setupBrandEndpoints();
+    this.initializeDataSource();
   }
 
   private setupBrandEndpoints() {
@@ -87,6 +92,36 @@ export class DineBrandsAdapter extends BasePOSAdapter {
     this.brandSpecificEndpoints.set('IHOP', '/api/v3/ihop');
     this.brandSpecificEndpoints.set('Applebee\'s', '/api/v3/applebees');
     this.brandSpecificEndpoints.set('Applebees', '/api/v3/applebees'); // Alt spelling
+  }
+
+  private initializeDataSource() {
+    // Check if we should use local files instead of API
+    const localDataPath = process.env.DINEBRANDS_DATA_PATH || './data/dinebrands';
+    
+    // Configure file processor for common POS export formats
+    const fileConfig: DineBrandsFileConfig = {
+      dataDirectory: localDataPath,
+      salesFilePattern: '*sales*.csv',        // Matches "sample_sales_20250919.csv"
+      inventoryFilePattern: '*inventory*.csv', // Matches "sample_inventory_20250919.csv"
+      laborFilePattern: '*labor*.csv',         // Matches "sample_labor_20250919.csv"
+      fileFormat: (process.env.DINEBRANDS_FILE_FORMAT as 'csv' | 'json') || 'csv',
+      delimiter: ',',
+      encoding: 'utf8'
+    };
+
+    this.fileProcessor = new DineBrandsFileProcessor(fileConfig);
+    
+    // Prefer local files if no API credentials provided
+    this.useLocalFiles = !this.apiKey || this.apiKey === '' || this.apiKey === 'placeholder';
+    
+    if (this.useLocalFiles) {
+      console.log('🗃️ Dine Brands configured for LOCAL FILE integration');
+      console.log(`📁 Data directory: ${localDataPath}`);
+      console.log(`📋 File format: ${fileConfig.fileFormat.toUpperCase()}`);
+      console.log('💡 Place your POS export files in the data directory for automatic processing');
+    } else {
+      console.log('🌐 Dine Brands configured for API integration');
+    }
   }
 
   async validateConnection(): Promise<boolean> {
@@ -113,6 +148,50 @@ export class DineBrandsAdapter extends BasePOSAdapter {
   }
 
   async getSalesData(storeId: string, date: Date): Promise<UniversalSalesData[]> {
+    if (this.useLocalFiles && this.fileProcessor) {
+      return this.getSalesDataFromFiles(storeId, date);
+    } else {
+      return this.getSalesDataFromAPI(storeId, date);
+    }
+  }
+
+  private async getSalesDataFromFiles(storeId: string, date: Date): Promise<UniversalSalesData[]> {
+    try {
+      const storeInfo = await this.getStoreInfo(storeId);
+      const brandName = storeInfo.brandName || 'IHOP';
+      
+      console.log(`💰 Loading Dine Brands sales data from local files for ${brandName} location ${storeId} on ${date.toISOString()}`);
+      
+      const salesFiles = await this.fileProcessor!.getSalesFiles(date);
+      
+      if (salesFiles.length === 0) {
+        console.log(`📁 No sales files found for ${date.toISOString().split('T')[0]}, generating demo data`);
+        return this.generateDineBrandsSalesData(date, brandName, storeId);
+      }
+      
+      // Process all matching files and combine data
+      let allTransactions: any[] = [];
+      
+      for (const fileData of salesFiles) {
+        if (fileData.parseErrors.length === 0 && fileData.data.length > 0) {
+          const transformedData = this.fileProcessor!.transformSalesData(fileData.data, storeId, brandName);
+          allTransactions = allTransactions.concat(transformedData);
+          console.log(`✅ Processed ${fileData.fileName}: ${fileData.recordCount} sales records`);
+        } else {
+          console.warn(`⚠️ Skipping ${fileData.fileName}: ${fileData.parseErrors.join(', ')}`);
+        }
+      }
+      
+      // Convert to universal format
+      return allTransactions.map(transaction => this.transformDineBrandsTransaction(transaction, brandName, storeId));
+      
+    } catch (error) {
+      console.error('❌ Error loading sales data from files:', error);
+      return this.generateDineBrandsSalesData(date, 'IHOP', storeId);
+    }
+  }
+
+  private async getSalesDataFromAPI(storeId: string, date: Date): Promise<UniversalSalesData[]> {
     try {
       const storeInfo = await this.getStoreInfo(storeId);
       const brandName = storeInfo.brandName || 'IHOP';
